@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Luyện thi Chuyển giai đoạn - Cơ khí</title>
     <!-- Font online (nếu có mạng). Khi mất mạng sẽ tự dùng font có sẵn trên máy, giao diện không bị vỡ -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
@@ -75,6 +75,23 @@
 
         .panel-hidden {
             transform: translateX(100%);
+        }
+
+        /* ===== Điện thoại: phiếu trả lời vừa màn hình, nút gạt luôn thấy được ===== */
+        @media (max-width: 768px) {
+            .answer-sheet-column {
+                width: calc(100vw - 44px);   /* chừa 44px bên trái cho nút gạt */
+                max-width: 380px;
+                height: auto;
+                bottom: 0;                   /* không dùng 100vh: tránh bị thanh địa chỉ Safari che */
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+            #panel-toggle { width: 36px; left: -36px; height: 88px; }
+            .bubble-grid { grid-template-columns: 26px 1fr 1fr; gap: 6px; padding: 0.75rem; }
+            .bubble-btn { padding: 8px 2px; font-size: 0.8rem; line-height: 1.2; }
+            .answer-sheet-column .p-4 { padding: 0.75rem; }
+            #submit-btn, #retry-btn { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+            .questions-column { padding: 1rem 2.75rem 1rem 0.75rem; }   /* chừa chỗ cho nút gạt khi phiếu đóng */
         }
 
         #panel-toggle {
@@ -1691,6 +1708,25 @@
     let timeLeft = 900;
     let sidebarOpen = false;
 
+    // Vuốt sang trái để mở phiếu trả lời, vuốt sang phải để đóng (chỉ ở tab Làm bài)
+    (function () {
+        let x0 = null, y0 = null, t0 = 0;
+        document.addEventListener('touchstart', e => {
+            if (e.touches.length !== 1 || currentTab !== 'quiz') { x0 = null; return; }
+            if (e.target.closest && e.target.closest('.tabbar, .q-image-container, input, textarea')) { x0 = null; return; }
+            x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+        }, { passive: true });
+        document.addEventListener('touchend', e => {
+            if (x0 === null) return;
+            const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+            x0 = null;
+            // chỉ tính là vuốt ngang khi đủ dài, đủ nhanh và không phải đang cuộn dọc
+            if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - t0 > 700) return;
+            if (dx < 0 && !sidebarOpen) toggleSidebar();
+            else if (dx > 0 && sidebarOpen) toggleSidebar();
+        }, { passive: true });
+    })();
+
     function toggleSidebar() {
         const sidebar = document.getElementById('answer-sidebar');
         const icon = document.getElementById('toggle-icon');
@@ -1864,7 +1900,9 @@
     document.getElementById('submit-btn').classList.remove('hidden');
     qContainer.scrollTop = 0;
     
-    if(!sidebarOpen) toggleSidebar();
+    const phone = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+    if (phone) { if (sidebarOpen) toggleSidebar(); }
+    else if (!sidebarOpen) toggleSidebar();
     startTimer();
 }
 
