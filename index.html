@@ -209,6 +209,59 @@
         .switch input:checked + span { background: #16a34a; } .switch input:checked + span::before { transform: translateX(20px); }
         .switch input:focus-visible + span { outline: 2px solid #2563eb; outline-offset: 2px; }
         @media (max-width: 720px) { .ea-row { grid-template-columns: 52px 1fr auto; } .ea-chips, .ea-best { grid-column: 2 / -1; } .ea-hist { margin-left: 0; } }
+        .cohort-row { cursor: pointer; background: #f8fafc; }
+        .cohort-row:hover { background: #eff6ff !important; }
+        .cohort-row td { padding: 12px 14px; border-bottom: 1.5px solid #e2e8f0; }
+        .cohort-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+        .cohort-arrow { display: inline-block; font-size: 0.7rem; color: #2563eb; transition: transform .15s; }
+        .cohort-row.open .cohort-arrow { transform: rotate(90deg); }
+        .cohort-name { font-size: 1.05rem; font-weight: 900; color: #0f172a; min-width: 110px; }
+        .cohort-meta { font-size: 0.82rem; color: #475569; white-space: nowrap; }
+        .cohort-member td:first-child { padding-left: 34px; }
+        .cohort-tag { display: inline-block; background: rgba(255,255,255,.18); border-radius: 9999px; padding: 1px 9px; font-weight: 800; }
+        .lang-switch { display: inline-flex; border: 1.5px solid #e2e8f0; border-radius: 9999px; overflow: hidden; background: white; flex-shrink: 0; }
+        .lang-switch button { padding: 4px 10px; font-size: 0.75rem; font-weight: 800; color: #64748b; background: white; }
+        .lang-switch button.on { background: #2563eb; color: white; }
+        html[lang="ja"] .vi-only { display: none; }
+        @media (max-width: 640px) {
+            .user-chip { gap: 5px; }
+            .user-chip .lang-switch button { padding: 3px 6px; font-size: 0.68rem; }
+            .logout-btn { padding: 3px 8px; font-size: 0.72rem; }
+            .sync-dot { width: 7px; height: 7px; }
+        }
+        .cohort-dates { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0 0 20px; font-size: 0.8rem; color: #475569; cursor: default; }
+        .cohort-dates label { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+        .cohort-dates input { border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 3px 6px; font-size: 0.8rem; background: white; }
+        .day-chip { font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 9999px; background: #e0e7ff; color: #3730a3; }
+        .day-chip.soon { background: #fef3c7; color: #b45309; } .day-chip.past { background: #f1f5f9; color: #64748b; }
+        .res-cell { display: flex; flex-direction: column; gap: 4px; cursor: default; }
+        .res-sel { font-size: 0.78rem; font-weight: 700; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 3px 4px; background: white; min-width: 96px; }
+        .res-sel:disabled { opacity: .45; }
+        .res-sel.res-pass { background: #dcfce7; border-color: #86efac; color: #15803d; }
+        .res-sel.res-retake { background: #fef3c7; border-color: #fcd34d; color: #b45309; }
+        .res-sel.res-fail { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
+        .real-badge { font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 9999px; margin-left: 6px; white-space: nowrap; }
+        .real-y { background: #dcfce7; color: #15803d; } .real-w { background: #fef3c7; color: #b45309; } .real-n { background: #fee2e2; color: #b91c1c; }
+        .qe-card { background: white; border: 1.5px solid #e5e7eb; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+        .qe-card:focus-within { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(59,130,246,.12); }
+        .qe-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+        .qe-n { width: 30px; height: 30px; border-radius: 9999px; background: #2563eb; color: white; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .qe-ans { display: flex; gap: 6px; }
+        .qe-ans button { padding: 5px 12px; border: 2px solid #e5e7eb; border-radius: 9999px; font-weight: 700; font-size: 0.82rem; background: white; color: #334155; }
+        .qe-ans button.on-t { background: #10b981; border-color: #10b981; color: white; } .qe-ans button.on-f { background: #ef4444; border-color: #ef4444; color: white; }
+        .qe-del { color: #94a3b8; font-weight: 900; padding: 2px 8px; border-radius: 8px; } .qe-del:hover { color: #b91c1c; background: #fef2f2; }
+        .qe-body { display: grid; grid-template-columns: 1fr 220px; gap: 14px; }
+        .qe-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+        .qe-tag { font-weight: 700; font-size: 0.68rem; color: #2563eb; background: #eff6ff; border-radius: 9999px; padding: 1px 7px; margin-left: 4px; }
+        .qe-warn { font-size: 0.75rem; color: #b45309; margin-top: 4px; font-weight: 600; }
+        .qe-img { border: 2px dashed #cbd5e1; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+            text-align: center; font-size: 0.75rem; color: #64748b; min-height: 150px; padding: 8px; background: #f8fafc; outline: none; position: relative; }
+        .qe-img:focus, .qe-img.drag { border-color: #2563eb; background: #eff6ff; }
+        .qe-img.has { border-style: solid; background: white; }
+        .qe-img img { max-width: 100%; max-height: 190px; object-fit: contain; }
+        .qe-img-del { font-size: 0.72rem; font-weight: 700; color: #b91c1c; margin-top: 4px; }
+        .qe-bulk summary { cursor: pointer; font-weight: 800; color: #1d4ed8; }
+        @media (max-width: 720px) { .qe-body { grid-template-columns: 1fr; } .qe-grid { grid-template-columns: 1fr; } .qe-img { min-height: 100px; } }
         .pending-pill { font-size: 0.7rem; font-weight: 700; padding: 1px 7px; border-radius: 9999px; background: #fef3c7; color: #b45309; }
         .notice { padding: 10px 14px; border-radius: 12px; font-size: 0.875rem; margin-bottom: 1rem; }
         .notice-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; } .notice-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
@@ -304,13 +357,14 @@
         @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
     </style>
     <!-- CSS Tailwind đã được biên dịch sẵn và nhúng trực tiếp => dùng được KHÔNG CẦN MẠNG -->
-    <style id="tailwind-offline">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.visible{visibility:visible}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-3{margin-top:.75rem;margin-bottom:.75rem}.mb-1{margin-bottom:.25rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-2{height:.5rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-\[calc\(100vh-64px\)\]{height:calc(100vh - 64px)}.h-auto{height:auto}.w-2{width:.5rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[220px\]{min-width:220px}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%,to{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-8{border-left-width:8px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-600{--tw-border-opacity:1;border-color:rgb(37 99 235/var(--tw-border-opacity,1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235/var(--tw-border-opacity,1))}.border-green-200{--tw-border-opacity:1;border-color:rgb(187 247 208/var(--tw-border-opacity,1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231/var(--tw-bg-opacity,1))}.bg-green-50{--tw-bg-opacity:1;background-color:rgb(240 253 244/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-0{padding:0}.p-1{padding:.25rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-8{padding:2rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0{padding-bottom:0}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pl-4{padding-left:1rem}.pl-6{padding-left:1.5rem}.pt-1{padding-top:.25rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-widest{letter-spacing:.1em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.text-green-600{--tw-text-opacity:1;color:rgb(22 163 74/var(--tw-text-opacity,1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61/var(--tw-text-opacity,1))}.text-green-800{--tw-text-opacity:1;color:rgb(22 101 52/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-75{opacity:.75}.opacity-80{opacity:.8}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.hover\:bg-blue-50:hover{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.hover\:text-blue-600:hover{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246/var(--tw-border-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
+    <style id="tailwind-offline">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.visible{visibility:visible}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.my-3{margin-top:.75rem;margin-bottom:.75rem}.-mt-2{margin-top:-.5rem}.mb-1{margin-bottom:.25rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-2{height:.5rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-\[calc\(100vh-64px\)\]{height:calc(100vh - 64px)}.h-auto{height:auto}.w-2{width:.5rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[220px\]{min-width:220px}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-7xl{max-width:80rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.flex-shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%,to{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-8{border-left-width:8px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-600{--tw-border-opacity:1;border-color:rgb(37 99 235/var(--tw-border-opacity,1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235/var(--tw-border-opacity,1))}.border-green-200{--tw-border-opacity:1;border-color:rgb(187 247 208/var(--tw-border-opacity,1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235/var(--tw-bg-opacity,1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231/var(--tw-bg-opacity,1))}.bg-green-50{--tw-bg-opacity:1;background-color:rgb(240 253 244/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-0{padding:0}.p-1{padding:.25rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-8{padding:2rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0{padding-bottom:0}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pl-4{padding-left:1rem}.pl-6{padding-left:1.5rem}.pt-1{padding-top:.25rem}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-widest{letter-spacing:.1em}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.text-green-600{--tw-text-opacity:1;color:rgb(22 163 74/var(--tw-text-opacity,1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61/var(--tw-text-opacity,1))}.text-green-800{--tw-text-opacity:1;color:rgb(22 101 52/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-75{opacity:.75}.opacity-80{opacity:.8}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-sm{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.hover\:bg-blue-50:hover{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.hover\:text-blue-600:hover{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246/var(--tw-border-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>
 </head>
 <body>
 
 <!-- ===== MÀN HÌNH ĐĂNG NHẬP ===== -->
 <div id="login-screen" class="login-screen">
     <form class="login-card" onsubmit="event.preventDefault(); doLogin();">
+        <div class="flex justify-end -mt-2 mb-1"><div class="lang-switch" title="Ngôn ngữ / 言語"><button type="button" data-lang="vi" onclick="setLang('vi')">VI</button><button type="button" data-lang="ja" onclick="setLang('ja')">日本語</button></div></div>
         <div class="text-center mb-5">
             <div class="text-4xl mb-2">🛠️</div>
             <h1 class="text-2xl font-black text-slate-800">Luyện thi Chuyển giai đoạn</h1>
@@ -348,6 +402,7 @@
         <div id="tab-admin" class="tab-btn hidden" onclick="switchTab('admin')">👥 Quản Lý Học Viên</div>
     </div>
     <div class="user-chip">
+        <div class="lang-switch" title="Ngôn ngữ / 言語"><button type="button" data-lang="vi" onclick="setLang('vi')">VI</button><button type="button" data-lang="ja" onclick="setLang('ja')">日本語</button></div>
         <span id="sync-dot" class="sync-dot" title=""></span>
         <span id="user-name" class="font-bold text-slate-700 text-sm whitespace-nowrap"></span>
         <button class="logout-btn" onclick="doLogout()" title="Đăng xuất">⎋ Thoát</button>
@@ -400,7 +455,7 @@
 
 <!-- ===== QUẢN LÝ HỌC VIÊN (chỉ admin) ===== -->
 <div id="view-admin" class="hidden overflow-y-auto h-[calc(100vh-64px)] bg-slate-50">
-    <div class="max-w-6xl mx-auto px-6 py-8">
+    <div class="max-w-7xl mx-auto px-6 py-8">
         <div id="admin-list-pane">
             <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
                 <div>
@@ -415,12 +470,14 @@
             </div>
             <div id="admin-stats" class="adm-stats"></div>
 
+            <datalist id="cohort-list"></datalist>
             <form id="add-form" class="adm-panel hidden" onsubmit="event.preventDefault(); submitAddStudent();">
                 <h2 class="text-lg font-black text-slate-800 mb-3">＋ Thêm học viên mới</h2>
                 <div class="adm-form-grid">
+                    <div><label class="login-label" for="f-cohort">Khóa</label><input id="f-cohort" class="login-input" list="cohort-list" inputmode="numeric" placeholder="VD: 20"></div>
                     <div><label class="login-label" for="f-name">Họ và tên *</label><input id="f-name" class="login-input" required placeholder="VD: NGUYEN VAN A"></div>
                     <div><label class="login-label" for="f-dob">Ngày tháng năm sinh</label><input id="f-dob" class="login-input" type="date"></div>
-                    <div><label class="login-label" for="f-id">ID đăng nhập *</label><input id="f-id" class="login-input" required autocapitalize="off" spellcheck="false" placeholder="VD: hv01"></div>
+                    <div><label class="login-label" for="f-id">ID đăng nhập *</label><input id="f-id" class="login-input" required autocapitalize="off" spellcheck="false" placeholder="VD: hv01" oninput="suggestCohortFromId()"></div>
                     <div><label class="login-label" for="f-pass">Mật khẩu *</label>
                         <div class="flex gap-2"><input id="f-pass" class="login-input" required placeholder="Mật khẩu"><button type="button" class="adm-btn whitespace-nowrap" onclick="document.getElementById('f-pass').value = randomPass()">🎲 Tạo</button></div></div>
                     <div class="adm-span2"><label class="login-label" for="f-note">Ghi chú / đánh giá ban đầu</label><textarea id="f-note" class="login-input" rows="2" placeholder="Không bắt buộc"></textarea></div>
@@ -434,7 +491,7 @@
 
             <div class="adm-panel p-0 overflow-x-auto">
                 <table class="adm-table">
-                    <thead><tr><th>ID</th><th>Họ tên</th><th>Ngày sinh</th><th class="num">Lượt làm</th><th class="num">TB 5 lần gần nhất</th><th class="num">Cao nhất</th><th class="num">Đề đã đạt</th><th class="num">Đề được mở</th><th>Lần gần nhất</th><th>Đánh giá tiến độ</th><th></th></tr></thead>
+                    <thead><tr><th>ID</th><th>Họ tên</th><th>Ngày sinh</th><th class="num">Lượt làm</th><th class="num">TB 5 lần gần nhất</th><th class="num">Cao nhất</th><th class="num">Đề đã đạt</th><th class="num">Đề được mở</th><th>Kết quả thi</th><th>Lần gần nhất</th><th>Đánh giá tiến độ</th><th></th></tr></thead>
                     <tbody id="admin-tbody"></tbody>
                 </table>
             </div>
@@ -446,11 +503,15 @@
 <div id="view-exams" class="hidden overflow-y-auto h-[calc(100vh-64px)] bg-slate-50">
     <div class="max-w-5xl mx-auto px-6 py-8">
         <div id="exam-list-pane">
-            <h1 class="text-3xl font-black mb-2 text-slate-800 border-l-8 border-blue-600 pl-4 uppercase">Đề thi theo bộ</h1>
+            <div class="flex flex-wrap items-end justify-between gap-3">
+                <h1 class="text-3xl font-black mb-2 text-slate-800 border-l-8 border-blue-600 pl-4 uppercase">Đề thi theo bộ</h1>
+                <button id="exam-add-btn" class="adm-btn adm-btn-primary hidden" onclick="openExamEditor()">＋ Thêm đề mới</button>
+            </div>
             <p id="exam-intro" class="text-slate-500 text-sm mb-6 pl-6">Chọn một đề để làm bài với đúng 20 câu hỏi và thứ tự như đề thi thật (không ngẫu nhiên). Đạt khi đúng từ 85% (17/20 câu).</p>
             <div id="exam-groups"></div>
         </div>
         <div id="exam-review-pane" class="hidden"></div>
+        <div id="exam-editor-pane" class="hidden"></div>
     </div>
 </div>
 
@@ -1820,7 +1881,7 @@
             <span class="text-xs font-bold uppercase tracking-widest opacity-70">Đề thi</span>
             <span class="text-xl font-black">${ex.id}</span>
             ${ex.alias ? `<span class="text-sm opacity-80">(${ex.alias})</span>` : ''}
-            <span class="text-sm opacity-80 japanese-text">${ex.subj} · ${ex.subvi} · ${ex.qs.length} câu</span>
+            <span class="text-sm opacity-80 japanese-text">${ex.subj ? `${ex.subj}<span class="vi-only"> · ${ex.subvi}</span> · ` : ''}${ex.qs.length} câu</span>
             <span class="flex-1"></span>
             <button onclick="switchTab('exams')">← Danh sách đề</button>
             <button onclick="initQuiz()">🎲 Đề ngẫu nhiên</button>`;
@@ -1862,7 +1923,7 @@
                         </div>
                     <div id="detail-${i}" class="detail-body hidden mt-3 space-y-2">
                         <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg">
-                            <p class="text-blue-800 text-sm font-bold mb-1">DỊCH:</p>
+                            <p class="text-blue-800 text-sm font-bold mb-1" data-i18n>DỊCH:</p>
                             <p class="text-gray-700 font-medium">${item.v}</p>
                         </div>
                         <div id="expl-box-${i}" class="p-3 rounded-lg text-sm border"></div>
@@ -1948,8 +2009,8 @@
             const explBox = document.getElementById(`expl-box-${i}`);
             explBox.className = `p-3 rounded-lg text-sm border ${isCorrect ? 'bg-green-50 border-green-200 text-green-800' : 'bg-red-50 border-red-200 text-red-800'}`;
             explBox.innerHTML = `
-                <p class="font-bold mb-1">GIẢI THÍCH:</p>
-                <p>Đáp án đúng: <strong>${item.a ? '正しい (Đúng)' : '誤り (Sai)'}</strong></p>
+                <p class="font-bold mb-1" data-i18n>GIẢI THÍCH:</p>
+                <p data-i18n>Đáp án đúng: <strong>${item.a ? '正しい (Đúng)' : '誤り (Sai)'}</strong></p>
                 <p class="mt-1">${item.e}</p>
             `;
         });
@@ -2522,13 +2583,14 @@
     function resultKey() { return RESULT_KEY + '_' + (session && session.user ? session.user.id : 'guest'); }
 
     function examQuestions(ex) {
-        return ex.qs.map(q => ({ ...q, img: q.img ? EXAM_DATA.IMG[q.img] : null }));
+        return ex.qs.map(q => ({ ...q, img: q.img ? (EXAM_DATA.IMG[q.img] || 'data:image/png;base64,') : null }));
     }
 
-    function startExam(id) {
+    function startExam(id, imagesReady) {
         const ex = EXAM_DATA.EXAMS.find(e => e.id === id);
         if (!ex) return;
         if (!allowedExams().includes(id)) { toast('Đề này chưa được giáo viên mở'); return; }
+        if (ex.custom && !imagesReady) { ensureExamImages(id).then(() => startExam(id, true)); return; }
         quizMode = { type: 'exam', id };
         currentQuiz = examQuestions(ex);   // giữ nguyên thứ tự câu như đề gốc
         switchTab('quiz');
@@ -2538,6 +2600,8 @@
     function renderExamList() {
         document.getElementById('exam-list-pane').classList.remove('hidden');
         document.getElementById('exam-review-pane').classList.add('hidden');
+        document.getElementById('exam-editor-pane').classList.add('hidden');
+        document.getElementById('exam-add-btn').classList.toggle('hidden', !isAdmin());
         const results = loadExamResults();
         if (session && session.role === 'student') {   // điểm theo lịch sử trên máy chủ (đồng bộ mọi thiết bị)
             Object.keys(results).forEach(k => delete results[k]);
@@ -2554,7 +2618,7 @@
         EXAM_GROUPS.forEach(g0 => {
             const g = { ...g0, ids: g0.ids.filter(id => allowed.includes(id)) };
             if (!g.ids.length) return;
-            html += `<h2 class="text-lg font-bold text-blue-700 mt-6 mb-3 border-b pb-2 japanese-text">${g.title}</h2>
+            html += (g.title ? `<h2 class="text-lg font-bold text-blue-700 mt-6 mb-3 border-b pb-2 japanese-text">${g.title}</h2>` : '<div class="mt-6"></div>') + `
                      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">`;
             g.ids.forEach(id => {
                 const ex = EXAM_DATA.EXAMS.find(e => e.id === id);
@@ -2568,7 +2632,7 @@
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <div class="exam-code">${ex.id}</div>
-                            <div class="text-xs text-slate-500 mt-1 japanese-text">${ex.subj} · ${ex.subvi}</div>
+                            ${ex.subj ? `<div class="text-xs text-slate-500 mt-1 japanese-text">${ex.subj}<span class="vi-only"> · ${ex.subvi}</span></div>` : ''}
                         </div>
                         ${ex.alias ? `<span class="exam-alias">= ${ex.alias}</span>` : ''}
                     </div>
@@ -2580,6 +2644,9 @@
                         <button class="exam-btn bg-blue-600 hover:bg-blue-700 text-white" onclick="startExam('${ex.id}')">▶ Làm bài</button>
                         ${isAdmin() ? `<button class="exam-btn bg-white hover:bg-blue-50 text-blue-700 border-2 border-blue-200" onclick="showExamReview('${ex.id}')">📄 Đề &amp; đáp án</button>` : ''}
                     </div>
+                    ${isAdmin() && ex.custom ? `<div class="flex gap-2">
+                        <button class="adm-btn adm-btn-sm flex-1" onclick="openExamEditor('${ex.id}')">✏️ Sửa đề</button>
+                        <button class="adm-btn adm-btn-sm adm-btn-danger" onclick="deleteCustomExam('${ex.id}')">🗑 Xóa</button></div>` : ''}
                 </div>`;
             });
             html += `</div>`;
@@ -2588,8 +2655,9 @@
     }
 
     // Xem toàn bộ đề kèm đáp án, dịch, giải thích (không tính giờ)
-    function showExamReview(id) {
+    function showExamReview(id, imagesReady) {
         const ex = EXAM_DATA.EXAMS.find(e => e.id === id);
+        if (ex && ex.custom && !imagesReady) { ensureExamImages(id).then(() => showExamReview(id, true)); return; }
         const pane = document.getElementById('exam-review-pane');
         document.getElementById('exam-list-pane').classList.add('hidden');
         pane.classList.remove('hidden');
@@ -2598,7 +2666,7 @@
                 <span class="text-xs font-bold uppercase tracking-widest opacity-70">Đề &amp; đáp án</span>
                 <span class="text-xl font-black">${ex.id}</span>
                 ${ex.alias ? `<span class="text-sm opacity-80">(${ex.alias})</span>` : ''}
-                <span class="text-sm opacity-80 japanese-text">${ex.subj} · ${ex.qs.length} câu</span>
+                <span class="text-sm opacity-80 japanese-text">${ex.subj ? ex.subj + ' · ' : ''}${ex.qs.length} câu</span>
                 <span class="flex-1"></span>
                 <button onclick="renderExamList()">← Danh sách đề</button>
                 <button onclick="startExam('${ex.id}')">▶ Làm bài</button>
@@ -2628,7 +2696,7 @@
     // Mật khẩu admin & mật khẩu học viên được kiểm tra trên máy chủ, không nằm trong file này.
     //
     // ▼▼▼ DÁN URL WEB APP (…/exec) VÀO GIỮA HAI DẤU NHÁY BÊN DƯỚI ▼▼▼
-    const API_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbxNDkSqf-LHgcHfOIK769mmemIUFqi-AUexnCMxyQjM9aqv5-F_69xDhWH17khUxQUwxw/exec';
+    const API_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbzAWKPmeEDZQKng44AsE1EKw2sMorOLWWgpLINpun-gaUlMCx5R4u5ehn2vsQh2wLiaYg/exec';
     // ▲▲▲──────────────────────────────────────────────────────────▲▲▲
 
     const LS = {
@@ -2735,6 +2803,7 @@
         updateExamTabVisibility();
         initQuiz();
         switchTab(isAdmin ? 'admin' : 'quiz');
+        loadCustomExams();
         if (!isAdmin) {
             syncQueue();
             // tải lịch sử + quyền mới nhất; nếu học viên chưa bắt đầu làm thì tạo lại đề theo lịch sử đầy đủ
@@ -2809,7 +2878,7 @@
         const d = document.getElementById('sync-dot'); if (!d || !session) return;
         const n = pendingCount();
         d.className = 'sync-dot ' + (session.role === 'admin' ? 'ok' : n ? 'pending' : (session.offline ? 'off' : 'ok'));
-        d.title = n ? `${n} kết quả đang chờ gửi lên máy chủ` : (session.offline ? 'Đang ngoại tuyến' : 'Đã đồng bộ');
+        d.title = tr(n ? `${n} kết quả đang chờ gửi lên máy chủ` : (session.offline ? 'Đang ngoại tuyến' : 'Đã đồng bộ'));
     }
 
     function toast(msg) {
@@ -2849,7 +2918,7 @@
         if (weak.length) parts.push(`Hay sai nhất: ${weak.slice(0, 2).map(w => w.cat.replace(/^\d+\.\s*/, '')).join(', ')}.`);
         if (cls === 'eval-ready' && passedExams < totalExams) parts.push('Nên làm nốt các đề theo bộ còn lại.');
         if (cls === 'eval-weak') parts.push('Nên ôn lại Thư viện câu hỏi & Từ vựng trước khi làm đề tiếp.');
-        return { n, avg5, best: Math.max(...rs.map(pct)), passedExams, label, cls, icon, text: parts.join(' '), weak, last: rs[n - 1], trend, bestByExam, sorted: rs };
+        return { n, avg5, best: Math.max(...rs.map(pct)), passedExams, label, cls, icon, text: parts.map(x => `<span>${x}</span>`).join(' '), weak, last: rs[n - 1], trend, bestByExam, sorted: rs };
     }
     function evalBadge(ev) { return `<span class="eval-badge ${ev.cls}">${ev.icon} ${ev.label}</span>`; }
 
@@ -2982,7 +3051,7 @@
         try {
             const r = await api('listAll');
             if (!r.ok) throw new Error(r.error);
-            adminData = { students: r.students, results: r.results, loadedAt: new Date().toISOString() };
+            adminData = { students: r.students, results: r.results, cohorts: r.cohorts || [], loadedAt: new Date().toISOString() };
             LS.set(K_ADMIN_CACHE, adminData);
             st.textContent = `🟢 Đã kết nối Google Sheets · cập nhật lúc ${fmtTime(adminData.loadedAt)}`;
         } catch (e) {
@@ -3008,16 +3077,145 @@
             <div class="adm-stat"><div class="v">${evs.filter(x => x.ev.cls === 'eval-ready').length}</div><div class="k">Sẵn sàng thi</div></div>
             <div class="adm-stat"><div class="v">${evs.filter(x => x.ev.cls === 'eval-weak').length}</div><div class="k">Cần kèm thêm</div></div>`;
         const tb = document.getElementById('admin-tbody');
-        if (!S.length) { tb.innerHTML = '<tr><td colspan="11" class="text-center text-slate-400 py-8">Chưa có học viên. Bấm "＋ Thêm học viên" để bắt đầu.</td></tr>'; return; }
-        tb.innerHTML = evs.map(({ s, ev }) => `
-            <tr onclick="showStudent('${escHtml(s.id)}')">
+        document.getElementById('cohort-list').innerHTML = cohortsOf(S).filter(c => c).map(c => `<option value="${escHtml(c)}">`).join('');
+        if (!S.length) { tb.innerHTML = '<tr><td colspan="12" class="text-center text-slate-400 py-8">Chưa có học viên. Bấm "＋ Thêm học viên" để bắt đầu.</td></tr>'; return; }
+        const open = LS.get(K_COHORT_OPEN, {});
+        let html = '';
+        cohortsOf(S).forEach(c => {
+            const grp = evs.filter(x => (x.s.cohort || '') === c);
+            const key = c || '_none';
+            const isOpen = !!open[key];
+            const rs = grp.flatMap(x => resultsOf(x.s.id));
+            const avg = rs.length ? rs.reduce((t, r) => t + pct(r), 0) / rs.length : null;
+            const ready = grp.filter(x => x.ev.cls === 'eval-ready').length, weak = grp.filter(x => x.ev.cls === 'eval-weak').length;
+            const autoBtn = !c && grp.some(x => /\d+$/.test(x.s.id))
+                ? `<button class="adm-btn adm-btn-sm" onclick="event.stopPropagation(); autoAssignCohorts()">⚡ Xếp khóa theo số cuối ID</button>` : '';
+            html += `
+            <tr class="cohort-row ${isOpen ? 'open' : ''}" onclick="toggleCohort('${escHtml(key)}')">
+                <td colspan="12">
+                    <div class="cohort-head">
+                        <span class="cohort-arrow">▶</span>
+                        <span class="cohort-name">${c ? `Khóa ${escHtml(c)}` : 'Chưa xếp khóa'}</span>
+                        <span class="cohort-meta"><b>${grp.length}</b> học viên</span>
+                        <span class="cohort-meta"><b>${rs.length}</b> lượt làm</span>
+                        <span class="cohort-meta">Điểm TB <b>${avg === null ? '—' : avg.toFixed(0) + '%'}</b></span>
+                        ${ready ? `<span class="eval-badge eval-ready">🟢 ${ready} sẵn sàng thi</span>` : ''}
+                        ${weak ? `<span class="eval-badge eval-weak">🔴 ${weak} cần kèm thêm</span>` : ''}
+                        ${c ? realSummary(grp.map(x => x.s)) : ''}
+                        <span class="flex-1"></span>${autoBtn}
+                    </div>
+                    ${c ? cohortDates(c) : ''}
+                </td>
+            </tr>`;
+            if (isOpen) html += grp.map(({ s, ev }) => `
+            <tr class="cohort-member" onclick="showStudent('${escHtml(s.id)}')">
                 <td class="font-bold text-blue-700">${escHtml(s.id)}</td><td class="font-semibold">${escHtml(s.name)}</td><td class="whitespace-nowrap">${fmtDob(s.dob)}</td>
                 <td class="num">${ev.n}</td><td class="num">${ev.avg5 === null ? '—' : ev.avg5.toFixed(0) + '%'}</td><td class="num">${ev.best === null ? '—' : ev.best.toFixed(0) + '%'}</td>
                 <td class="num">${ev.passedExams}/${EXAM_DATA.EXAMS.length}</td>
                 <td class="num">${(s.exams || []).length ? `<b class="text-blue-700">${(s.exams || []).length}</b>/${EXAM_DATA.EXAMS.length}` : '<span class="text-slate-400">ẩn</span>'}</td>
+                <td>${realResultCell(s)}</td>
                 <td class="whitespace-nowrap text-xs">${ev.last ? fmtTime(ev.last.time) + '<br><span class="text-slate-500">' + escHtml(ev.last.examId) + ' · ' + ev.last.score + '/' + ev.last.total + '</span>' : '—'}</td>
                 <td>${evalBadge(ev)}</td><td class="text-right"><span class="text-blue-600 font-bold text-xs whitespace-nowrap">Chi tiết ›</span></td>
             </tr>`).join('');
+        });
+        tb.innerHTML = html;
+    }
+
+    // ---------- KẾT QUẢ THI THẬT & NGÀY THI ----------
+    const REAL1 = [['', '— Đợt 1 —'], ['pass', 'Đậu'], ['retake', 'Thi lại'], ['fail', 'Rớt']];
+    const REAL2 = [['', '— Đợt 2 —'], ['pass', 'Đậu'], ['fail', 'Rớt']];
+    function realState(s) {
+        if (s.exam1 === 'pass') return 'pass1';
+        if (s.exam1 === 'retake') return s.exam2 === 'pass' ? 'pass2' : s.exam2 === 'fail' ? 'fail' : 'retake';
+        if (s.exam1 === 'fail') return 'fail';
+        return '';
+    }
+    function realResultCell(s) {
+        const sid = escHtml(s.id);
+        const opt = (list, v) => list.map(([k, t]) => `<option value="${k}" ${k === (v || '') ? 'selected' : ''}>${t}</option>`).join('');
+        return `<div class="res-cell" onclick="event.stopPropagation()">
+            <select class="res-sel res-${s.exam1 || 'none'}" title="Kết quả thi đợt 1" onchange="saveRealResult('${sid}', 'exam1', this.value)">${opt(REAL1, s.exam1)}</select>
+            <select class="res-sel res-${s.exam2 || 'none'}" title="Kết quả thi đợt 2 (thi lại)" ${s.exam1 === 'retake' ? '' : 'disabled'} onchange="saveRealResult('${sid}', 'exam2', this.value)">${opt(REAL2, s.exam2)}</select>
+        </div>`;
+    }
+    function realBadge(s) {
+        const st = realState(s);
+        const map = { pass1: ['y', 'Đậu đợt 1'], pass2: ['y', 'Đậu đợt 2'], retake: ['w', 'Chờ thi lại'], fail: ['n', 'Rớt'] };
+        return st ? `<span class="real-badge real-${map[st][0]}">${map[st][1]}</span>` : '';
+    }
+    function realSummary(list) {
+        const c = { pass: 0, retake: 0, fail: 0 };
+        list.forEach(s => { const st = realState(s); if (st === 'pass1' || st === 'pass2') c.pass++; else if (st) c[st]++; });
+        if (!c.pass && !c.retake && !c.fail) return '';
+        return `${c.pass ? `<span class="real-badge real-y">Đậu ${c.pass}</span>` : ''}${c.retake ? `<span class="real-badge real-w">Chờ thi lại ${c.retake}</span>` : ''}${c.fail ? `<span class="real-badge real-n">Rớt ${c.fail}</span>` : ''}`;
+    }
+    function cohortInfo(c) { return (adminData.cohorts || []).find(x => x.cohort === c) || { cohort: c, examDate: '', retakeDate: '' }; }
+    function daysTo(d) {
+        if (!d) return null;
+        const t = new Date(d + 'T00:00:00'), now = new Date(); now.setHours(0, 0, 0, 0);
+        return Math.round((t - now) / 86400000);
+    }
+    function dayChip(d) {
+        const n = daysTo(d); if (n === null) return '';
+        if (n > 0) return `<span class="day-chip ${n <= 14 ? 'soon' : ''}">còn ${n} ngày</span>`;
+        if (n === 0) return `<span class="day-chip soon">hôm nay</span>`;
+        return `<span class="day-chip past">đã thi</span>`;
+    }
+    function cohortDates(c) {
+        const ci = cohortInfo(c), k = escHtml(c);
+        return `<div class="cohort-dates" onclick="event.stopPropagation()">
+            <label>📅 Ngày thi chính <input type="date" value="${escHtml(ci.examDate || '')}" onchange="saveCohortDate('${k}', 'examDate', this.value)"></label>${dayChip(ci.examDate)}
+            <label>🔁 Ngày thi lại <input type="date" value="${escHtml(ci.retakeDate || '')}" onchange="saveCohortDate('${k}', 'retakeDate', this.value)"></label>${dayChip(ci.retakeDate)}
+        </div>`;
+    }
+    async function saveCohortDate(c, field, value) {
+        const ci = { ...cohortInfo(c) }; ci[field] = value;
+        try {
+            const r = await api('saveCohort', { cohort: ci });
+            if (!r.ok) return alert(r.error);
+            adminData.cohorts = (adminData.cohorts || []).filter(x => x.cohort !== c).concat([ci]);
+            LS.set(K_ADMIN_CACHE, adminData); renderAdmin(); toast('✓ Đã lưu ngày thi');
+        } catch (e) { alert(e.message); }
+    }
+    async function saveRealResult(id, field, value) {
+        const s = adminData.students.find(x => x.id === id); if (!s) return;
+        const patch = { id, [field]: value };
+        if (field === 'exam1' && value !== 'retake') patch.exam2 = '';   // không thi lại thì xóa kết quả đợt 2
+        try {
+            const r = await api('updateStudent', { student: patch });
+            if (!r.ok) return alert(r.error);
+            Object.assign(s, patch); LS.set(K_ADMIN_CACHE, adminData); renderAdmin(); toast('✓ Đã lưu kết quả thi');
+        } catch (e) { alert(e.message); renderAdmin(); }
+    }
+
+    // ---------- KHÓA TU NGHIỆP SINH ----------
+    const K_COHORT_OPEN = 'lt_cohort_open';
+    function normCohort(v) { return String(v || '').trim().replace(/^khóa\s*/i, '').replace(/^k/i, ''); }
+    // danh sách khóa: số lớn (khóa mới) ở trên, "chưa xếp khóa" ở cuối
+    function cohortsOf(S) {
+        const set = [...new Set(S.map(s => s.cohort || ''))];
+        return set.sort((a, b) => (a === '') - (b === '') || (parseFloat(b) || 0) - (parseFloat(a) || 0) || String(a).localeCompare(String(b)));
+    }
+    function toggleCohort(key) {
+        const open = LS.get(K_COHORT_OPEN, {}); open[key] = !open[key]; LS.set(K_COHORT_OPEN, open); renderAdmin();
+    }
+    function suggestCohortFromId() {
+        const c = document.getElementById('f-cohort'); if (c.value.trim()) return;
+        const m = document.getElementById('f-id').value.trim().match(/(\d{1,3})$/);
+        if (m) c.placeholder = `VD: ${m[1]} (theo ID)`;
+    }
+    // Học viên chưa có khóa: lấy số ở cuối ID làm khóa (NhuY20 → Khóa 20)
+    async function autoAssignCohorts() {
+        const list = adminData.students.filter(s => !s.cohort && /\d+$/.test(s.id)).map(s => ({ s, c: String(parseInt(s.id.match(/(\d+)$/)[1], 10)) }));
+        if (!list.length) return;
+        if (!confirm('Xếp khóa theo số cuối ID cho ' + list.length + ' học viên?\n\n' + list.map(x => `${x.s.id} → Khóa ${x.c}`).join('\n'))) return;
+        let ok = 0;
+        for (const x of list) {
+            try { const r = await api('updateStudent', { student: { id: x.s.id, cohort: x.c } }); if (r.ok) { x.s.cohort = x.c; ok++; } } catch (e) {}
+        }
+        const open = LS.get(K_COHORT_OPEN, {}); list.forEach(x => open[x.c] = true); LS.set(K_COHORT_OPEN, open);
+        toast(`✓ Đã xếp khóa cho ${ok}/${list.length} học viên`);
+        await adminReload();
     }
 
     function showStudent(id) {
@@ -3030,7 +3228,7 @@
             <div class="exam-banner">
                 <span class="text-xs font-bold uppercase tracking-widest opacity-70">Học viên</span>
                 <span class="text-xl font-black">${escHtml(s.name)}</span>
-                <span class="text-sm opacity-80">ID: ${escHtml(s.id)} · Ngày sinh: ${fmtDob(s.dob)}</span>
+                <span class="text-sm opacity-80">${s.cohort ? `<span class="cohort-tag">Khóa ${escHtml(s.cohort)}</span> ` : ''}ID: ${escHtml(s.id)} · Ngày sinh: ${fmtDob(s.dob)}</span>${realBadge(s)}
                 <span class="flex-1"></span><button onclick="renderAdmin()">← Danh sách</button>
             </div>
             <div class="adm-stats">
@@ -3055,6 +3253,7 @@
                 <h2 class="font-black text-slate-800 mb-3">⚙️ Thông tin tài khoản</h2>
                 <div class="adm-form-grid">
                     <div><label class="login-label" for="e-name">Họ và tên</label><input id="e-name" class="login-input" value="${escHtml(s.name)}"></div>
+                    <div><label class="login-label" for="e-cohort">Khóa</label><input id="e-cohort" class="login-input" list="cohort-list" inputmode="numeric" value="${escHtml(s.cohort || '')}" placeholder="VD: 20"></div>
                     <div><label class="login-label" for="e-dob">Ngày sinh</label><input id="e-dob" class="login-input" type="date" value="${escHtml(s.dob || '')}"></div>
                     <div><label class="login-label" for="e-pass">Mật khẩu mới (để trống nếu không đổi)</label><input id="e-pass" class="login-input" placeholder="••••"></div>
                 </div>
@@ -3075,7 +3274,7 @@
 
     async function submitAddStudent() {
         const v = id => document.getElementById(id).value.trim();
-        const student = { name: v('f-name'), dob: v('f-dob'), id: v('f-id'), pass: v('f-pass'), note: v('f-note') };
+        const student = { name: v('f-name'), dob: v('f-dob'), id: v('f-id'), pass: v('f-pass'), note: v('f-note'), cohort: normCohort(v('f-cohort')) };
         const err = document.getElementById('add-error'); const btn = document.getElementById('add-submit');
         btn.disabled = true; btn.textContent = 'Đang lưu…';
         try {
@@ -3097,7 +3296,7 @@
     function saveNote(id) { adminUpdate({ id, note: document.getElementById('d-note').value }, '✓ Đã lưu nhận xét'); }
     function saveStudentInfo(id) {
         const pass = document.getElementById('e-pass').value.trim();
-        adminUpdate({ id, name: document.getElementById('e-name').value.trim(), dob: document.getElementById('e-dob').value, ...(pass ? { pass } : {}) },
+        adminUpdate({ id, name: document.getElementById('e-name').value.trim(), dob: document.getElementById('e-dob').value, cohort: normCohort(document.getElementById('e-cohort').value), ...(pass ? { pass } : {}) },
             pass ? `✓ Đã lưu — mật khẩu mới: ${pass}` : '✓ Đã lưu thông tin');
     }
     async function deleteStudent(id) {
@@ -3250,7 +3449,8 @@
             </div>
             <p class="text-xs text-slate-500 mb-3">Bật công tắc để học viên thấy và làm được đề đó trong tab "Đề Thi Theo Bộ". Khi chưa mở đề nào, tab này được ẩn với học viên.</p>`;
         EXAM_GROUPS.forEach(g => {
-            html += `<p class="ea-group japanese-text">${g.title}</p>`;
+            if (!g.ids.length) return;
+            html += g.title ? `<p class="ea-group japanese-text">${g.title}</p>` : '<div class="ea-group"></div>';
             g.ids.forEach(id => {
                 const ex = EXAM_DATA.EXAMS.find(e => e.id === id);
                 const att = byExam[id] || [];
@@ -3311,8 +3511,624 @@
         catch (e) { alert(e.message); }
     }
 
+
+//*********************************************************************************************************************************
+    // CHUYỂN NGÔN NGỮ VIỆT ⇄ NHẬT cho tiêu đề, nhãn, nút (nội dung câu hỏi / dịch / giải thích / từ vựng giữ nguyên)
+    const I18N_JA = {
+  // ---- thanh tab / chung
+  "Làm Bài Kiểm Tra": "テスト", "Đề Thi Theo Bộ": "過去問セット", "Thư Viện Câu Hỏi": "問題集", "Từ Vựng & Ngữ Pháp": "語彙・文法",
+  "Kết Quả Của Tôi": "自分の成績", "Quản Lý Học Viên": "実習生管理", "Thoát": "ログアウト", "Đăng xuất": "ログアウト",
+  "Quản trị viên": "管理者", "Đã đồng bộ": "同期済み", "Đang ngoại tuyến": "オフライン",
+  // ---- đăng nhập
+  "Luyện thi Chuyển giai đoạn": "技能検定 学科試験対策", "Đăng nhập để làm bài & lưu kết quả": "ログインして受験・結果を保存",
+  "Mật khẩu": "パスワード", "Nhập ID": "IDを入力", "Nhập mật khẩu": "パスワードを入力", "Đăng nhập": "ログイン", "Đang đăng nhập…": "ログイン中…",
+  "Máy chủ": "サーバー", "URL Web app (Google Apps Script)": "Webアプリ URL（Google Apps Script）", "Lưu & kiểm tra": "保存して接続確認",
+  "Dùng mặc định": "既定に戻す", "Chỉ cần nhập khi chưa gắn URL vào file. Cài đặt này lưu trên máy này": "ファイルにURLが未設定の場合のみ入力。この設定はこの端末に保存されます",
+  "Đã cài máy chủ": "サーバー設定済み", "Chưa cài máy chủ": "サーバー未設定",
+  "Sai ID hoặc mật khẩu": "IDまたはパスワードが違います", "Vui lòng nhập ID và mật khẩu": "IDとパスワードを入力してください",
+  "Chưa cài đặt máy chủ (URL Google Apps Script)": "サーバー（Google Apps Script のURL）が未設定です",
+  "Chưa cài đặt máy chủ. Bấm \"⚙️ Máy chủ\" để nhập URL Google Apps Script": "サーバーが未設定です。「⚙️ サーバー」から Google Apps Script のURLを入力してください",
+  "Không kết nối được máy chủ (kiểm tra mạng).": "サーバーに接続できません（ネット接続を確認してください）。",
+  "Không kết nối được máy chủ (kiểm tra mạng)": "サーバーに接続できません（ネット接続を確認してください）",
+  "Máy chủ trả về dữ liệu không hợp lệ. Kiểm tra lại URL": "サーバーの応答が不正です。URLを確認してください",
+  "Máy chủ phản hồi lỗi": "サーバーエラー", "Kết nối máy chủ thành công": "サーバー接続に成功しました",
+  "URL phải bắt đầu bằng https://script.google.com/": "URLは https://script.google.com/ で始まる必要があります",
+  "Đang ngoại tuyến — kết quả sẽ tự đồng bộ khi có mạng": "オフラインです — ネット接続時に結果を自動送信します",
+  "Phiên đăng nhập hết hạn — hãy đăng nhập lại để gửi kết quả": "ログインの有効期限が切れました — 再ログインして結果を送信してください",
+  "Phiên đăng nhập hết hạn, vui lòng đăng nhập lại": "ログインの有効期限が切れました。再ログインしてください",
+  // ---- làm bài
+  "Đề ngẫu nhiên": "ランダム出題", "Đề thi": "試験", "Danh sách đề": "セット一覧", "Chọn đề theo bộ": "セットを選ぶ",
+  "20 câu trộn từ thư viện câu hỏi": "問題集からランダムに20問",
+  "NỘP BÀI": "提出", "LÀM BÀI MỚI": "新しいテスト", "LÀM LẠI ĐỀ NÀY": "もう一度受ける", "Thời gian còn lại": "残り時間",
+  "KẾT QUẢ: ĐẠT": "結果：合格", "KẾT QUẢ: CHƯA ĐẠT": "結果：不合格",
+  "Mở tất cả giải thích": "解説をすべて開く", "Thu gọn tất cả giải thích": "解説をすべて閉じる",
+  "Xem dịch & giải thích": "訳と解説を見る", "Ẩn dịch & giải thích": "訳と解説を閉じる",
+  "Trả lời đúng": "正解", "Trả lời sai": "不正解", "Chưa chọn": "未回答",
+  "DỊCH": "訳", "GIẢI THÍCH": "解説", "Đáp án đúng": "正答",
+  "正しい (Đúng)": "正しい", "誤り (Sai)": "誤り", "○ 正しい (Đúng)": "○ 正しい", "× 誤り (Sai)": "× 誤り",
+  "Không tải được hình": "画像を読み込めません", "cần kết nối mạng để xem hình minh họa)": "図の表示にはネット接続が必要です)",
+  "Đã lưu kết quả lên máy chủ": "結果をサーバーに保存しました", "Đề này chưa được giáo viên mở": "このセットはまだ公開されていません",
+  // ---- đề theo bộ
+  "Đề thi theo bộ": "過去問セット", "Làm bài": "受験する", "Đề & đáp án": "問題と正答", "Chưa làm": "未受験", "chưa làm": "未受験",
+  "Đề & đáp án:": "問題と正答",
+  "Chọn một đề để làm bài với đúng 20 câu hỏi và thứ tự như đề thi thật (không ngẫu nhiên). Đạt khi đúng từ 85% (17/20 câu)": "セットを選ぶと、本番と同じ20問・同じ順番で受験できます（ランダムではありません）。85％（20問中17問）以上で合格",
+  "Admin xem được tất cả đề. Học viên chỉ thấy các đề được mở trong trang Quản lý học viên. Mỗi đề có đúng câu hỏi và thứ tự như đề thi thật; đạt khi đúng từ 85% (17/20 câu)": "管理者はすべてのセットを閲覧できます。実習生には「実習生管理」で公開したセットのみ表示されます。各セットは本番と同じ問題・順番で、85％（20問中17問）以上で合格です",
+  "Các đề dưới đây được giáo viên mở cho bạn. Mỗi đề có đúng câu hỏi và thứ tự như đề thi thật; đạt khi đúng từ 85% (17/20 câu)": "指導者が公開したセットです。本番と同じ問題・順番で、85％（20問中17問）以上で合格です",
+  "Chưa có đề nào được mở": "公開されているセットはありません",
+  // ---- thư viện / từ vựng
+  "Thư viện câu hỏi ôn tập": "復習用問題集", "Từ vựng & Ngữ pháp": "語彙・文法", "Tổng hợp từ toàn bộ câu hỏi trong đề luyện thi": "全問題から抽出した語彙と文法",
+  "Từ vựng": "語彙", "Ngữ pháp": "文法", "Tất cả": "すべて", "Tìm: kanji, hiragana, tiếng Việt": "検索：漢字・ひらがな・ベトナム語",
+  "Máy móc & bộ phận máy": "機械・部品", "Dụng cụ cắt & đồ gá": "刃物・治具", "Đo lường": "測定", "Vật liệu": "材料", "Gia công": "加工",
+  "Nhiệt luyện": "熱処理", "Bản vẽ": "製図", "An toàn lao động": "安全作業",
+  "Không tìm thấy từ vựng phù hợp": "該当する語彙がありません", "Không tìm thấy cấu trúc phù hợp": "該当する文法がありません",
+  // ---- quản lý học viên
+  "Quản lý học viên": "実習生管理", "Tải lại": "再読み込み", "Xuất CSV": "CSV出力", "Thêm học viên": "実習生を追加", "Thêm học viên mới": "新しい実習生を追加",
+  "Đang tải dữ liệu từ máy chủ…": "サーバーからデータを読み込み中…", "Đang tải…": "読み込み中…",
+  "Học viên": "実習生", "Lượt làm bài": "受験回数", "Tỉ lệ đạt": "合格率", "Sẵn sàng thi": "受験準備OK", "Cần kèm thêm": "要フォロー",
+  "Khá — sắp đạt": "もう少しで合格", "Đang tiến bộ": "上達中", "Chưa làm bài": "未受験",
+  "Khóa": "期生", "Họ và tên": "氏名", "Ngày tháng năm sinh": "生年月日", "ID đăng nhập": "ログインID", "Tạo": "自動生成",
+  "Ghi chú / đánh giá ban đầu": "メモ・初期評価", "Không bắt buộc": "任意", "Hủy": "キャンセル", "Lưu học viên": "保存", "Đang lưu…": "保存中…",
+  "VD: NGUYEN VAN A": "例：NGUYEN VAN A",
+  "Họ tên": "氏名", "Ngày sinh": "生年月日", "Lượt làm": "受験回数", "TB 5 lần gần nhất": "直近5回平均", "Cao nhất": "最高点",
+  "Đề đã đạt": "合格セット", "Đề được mở": "公開セット", "Lần gần nhất": "最終受験", "Đánh giá tiến độ": "進捗評価", "Chi tiết": "詳細", "ẩn": "非公開",
+  "Chưa xếp khóa": "期生 未設定", "học viên": "名", "lượt làm": "回受験", "Điểm TB": "平均点", "Xếp khóa theo số cuối ID": "ID末尾の番号で期生を設定",
+  "Chưa có học viên. Bấm \"＋ Thêm học viên\" để bắt đầu": "実習生が登録されていません。「＋ 実習生を追加」から登録してください",
+  "Danh sách": "一覧", "Bộ đề thi thử": "模擬試験セット", "Mở tất cả": "すべて公開", "Đóng tất cả": "すべて非公開",
+  "Bật công tắc để học viên thấy và làm được đề đó trong tab \"Đề Thi Theo Bộ\". Khi chưa mở đề nào, tab này được ẩn với học viên": "スイッチをオンにすると、実習生は「過去問セット」タブでそのセットを受験できます。公開セットがない場合、このタブは実習生に表示されません",
+  "Cho phép học viên làm đề này": "このセットを実習生に公開", "Đang mở": "公開中", "Đang ẩn": "非公開",
+  "Lần": "回", "Thời gian": "日時", "Điểm": "得点", "Kết quả": "結果", "Thời gian làm": "所要時間", "Câu sai": "間違えた問題",
+  "Không sai câu nào": "全問正解", "bỏ trống": "未回答", "ĐẠT": "合格", "CHƯA ĐẠT": "不合格", "Đạt": "合格", "Đề": "セット",
+  "Nhận xét của giáo viên (chỉ admin xem)": "指導者コメント（管理者のみ閲覧）", "Lưu nhận xét": "コメントを保存",
+  "VD: Nắm chắc phần đo lường, cần ôn thêm bản vẽ": "例：測定は理解できている。製図の復習が必要",
+  "Biểu đồ điểm": "得点の推移", "Biểu đồ tiến độ": "得点の推移", "Danh sách các câu sai": "間違えた問題一覧", "sai nhiều nhất ở trên)": "間違いが多い順）",
+  "Lịch sử làm bài": "受験履歴", "Thông tin tài khoản": "アカウント情報", "Mật khẩu mới (để trống nếu không đổi)": "新しいパスワード（変更しない場合は空欄）",
+  "Xóa học viên": "実習生を削除", "Lưu thông tin": "情報を保存", "Đề theo bộ đã đạt": "合格したセット", "lần sai": "回間違い",
+  "Đáp án: ○ Đúng": "正答：○ 正しい", "Đáp án: × Sai": "正答：× 誤り", "Đ/A ○": "正答 ○", "Đ/A ×": "正答 ×",
+  "Ngẫu nhiên": "ランダム", "Chưa có câu sai nào": "間違えた問題はありません", "Chưa có kết quả": "結果はまだありません",
+  "Cần ít nhất 2 lần làm bài để vẽ biểu đồ": "グラフ表示には2回以上の受験が必要です", "Chưa có dữ liệu câu sai": "間違いのデータはまだありません",
+  "Học viên chưa làm bài kiểm tra nào": "まだテストを受けていません", "Điểm ổn định so với các lần đầu": "初回と比べて安定しています",
+  "Nên làm nốt các đề theo bộ còn lại": "残りのセットにも挑戦しましょう",
+  "Nên ôn lại Thư viện câu hỏi & Từ vựng trước khi làm đề tiếp": "次の受験の前に問題集と語彙を復習しましょう",
+  "Điểm cao nhất từng đề": "セット別の最高点", "Kết quả của tôi": "自分の成績", "chờ gửi": "送信待ち", "Gửi ngay": "今すぐ送信", "Cập nhật": "更新",
+  "Đã lưu nhận xét": "コメントを保存しました", "Đã lưu thông tin": "情報を保存しました", "Đã xóa học viên": "実習生を削除しました",
+  "Đã mở tất cả đề": "すべてのセットを公開しました", "Đã ẩn tất cả đề": "すべてのセットを非公開にしました",
+  "Không lưu được": "保存できませんでした", "(đã xóa)": "（削除済み）", "Khác": "その他",
+  // lỗi từ máy chủ
+  "Cần nhập đủ Họ tên, ID và Mật khẩu": "氏名・ID・パスワードを入力してください",
+  "ID chỉ gồm chữ không dấu, số, dấu . _ - (2–30 ký tự)": "IDは半角英数字と . _ - のみ（2〜30文字）",
+  "ID này đã được dùng cho admin": "このIDは管理者用です", "Không tìm thấy học viên": "実習生が見つかりません", "Không có quyền": "権限がありません",
+  "Học viên sẽ không đăng nhập được nữa. Lịch sử kết quả vẫn được giữ trong Google Sheets": "この実習生はログインできなくなります。受験履歴は Google Sheets に残ります",
+  // ---- ngày thi & kết quả thi
+  "Kết quả thi": "検定結果", "Đậu": "合格", "Thi lại": "再受験", "Rớt": "不合格", "Đậu đợt 1": "1回目で合格", "Đậu đợt 2": "2回目で合格",
+  "Chờ thi lại": "再受験待ち", "Ngày thi chính": "本試験日", "Ngày thi lại": "再試験日", "hôm nay": "本日", "đã thi": "実施済み",
+  "Đã lưu ngày thi": "試験日を保存しました", "Đã lưu kết quả thi": "検定結果を保存しました", "Thiếu tên khóa": "期生が未入力です",
+  "Kết quả thi đợt 1": "検定結果（1回目）", "Kết quả thi đợt 2 (thi lại)": "検定結果（2回目・再受験）",
+  // ---- trình nhập đề
+  "Thêm đề mới": "新しいセットを追加", "Sửa đề": "セットを編集", "Mã đề": "セット番号", "Tên khác": "別名", "Loại đề": "種別",
+  "旋盤作業 · Tiện": "旋盤作業", "フライス盤作業 · Phay": "フライス盤作業", "マシニングセンタ作業 · Trung tâm gia công": "マシニングセンタ作業", "数値制御旋盤作業 · Tiện CNC": "数値制御旋盤作業",
+  "Dán nhanh nhiều câu cùng lúc": "複数の問題をまとめて貼り付け",
+  "Mỗi dòng một câu. Có thể ghi đáp án ở đầu hoặc cuối dòng bằng ○ / × (VD: \"○ これは せんばんです。\"). Số thứ tự đầu dòng sẽ tự bỏ": "1行に1問。行頭または行末に ○ / × を付けると正答として設定されます（例：「○ これは　せんばんです。」）。行頭の番号は自動で除去されます",
+  "Tách thành câu hỏi": "問題に分割", "Bấm vào ô câu hỏi rồi nhấn": "問題文の欄をクリックして",
+  "để dán hình cho câu đó, hoặc kéo thả / chọn file ảnh. Hình được tự nén nhỏ trước khi lưu": "を押すとその問題に画像を貼り付けられます。ドラッグ＆ドロップやファイル選択も可能です。画像は保存前に自動で圧縮されます",
+  "Câu hỏi tiếng Nhật": "問題文（日本語）", "tự động": "自動", "đã sửa tay": "手動修正",
+  "Câu có chữ Kanji — romaji phần Kanji cần tự gõ lại": "漢字が含まれています — 漢字部分のローマ字は手入力してください",
+  "Dịch tiếng Việt": "ベトナム語訳", "Chủ đề": "分野", "Giải thích (không bắt buộc)": "解説（任意）",
+  "Dán hình (Ctrl+V)": "画像を貼り付け（Ctrl+V）", "hoặc kéo thả vào đây": "またはここにドラッグ", "Chọn file": "ファイルを選択", "Bỏ hình": "画像を削除",
+  "Xóa câu này": "この問題を削除", "Thêm câu": "問題を追加", "Lưu đề": "セットを保存", "Xóa": "削除", "Đề tự thêm": "追加したセット",
+  "Cần nhập mã đề": "セット番号を入力してください", "Đề chưa có câu hỏi nào": "問題がまだありません", "Chỉ nhận file hình ảnh": "画像ファイルのみ対応しています",
+  "Đang tải hình của đề…": "画像を読み込み中…", "Nội dung đề quá dài, hãy rút gọn phần giải thích": "内容が長すぎます。解説を短くしてください",
+  "Mã đề chỉ gồm chữ không dấu, số, dấu . _ - (tối đa 30 ký tự)": "セット番号は半角英数字と . _ - のみ（30文字以内）",
+  "Học viên sẽ không làm đề này được nữa. Kết quả đã làm vẫn được giữ": "実習生はこのセットを受験できなくなります。受験済みの結果は残ります"
+};
+    const I18N_PATTERNS = [
+  [/^Đợt (\d)$/, '$1回目'],
+  [/^Đợt (\d) —$/, '$1回目 —'],
+  [/^Đậu (\d+)$/, '合格 $1'], [/^Chờ thi lại (\d+)$/, '再受験待ち $1'], [/^Rớt (\d+)$/, '不合格 $1'],
+  [/^còn (\d+) ngày$/, 'あと$1日'],
+  [/^Đã nhập (\d+)\/(\d+) câu$/, '入力済み $1/$2問'],
+  [/^Mã đề "(.+)" trùng với đề có sẵn$/, 'セット番号「$1」は既存のセットと重複しています'],
+  [/^Mã đề "(.+)" đã tồn tại$/, 'セット番号「$1」はすでに使われています'],
+  [/^Câu (\d+) chưa chọn đáp án ○ \/ ×$/, '問$1の正答（○ / ×）が未選択です'],
+  [/^Đề có (\d+) câu \(đề thi thật có 20 câu\). Vẫn lưu$/, '問題数が$1問です（本番は20問）。保存しますか'],
+  [/^Đã lưu đề (.+) \((\d+) câu\)$/, 'セット $1 を保存しました（$2問）'],
+  [/^Xóa đề "(.+)"$/, 'セット「$1」を削除しますか'],
+  [/^Đã xóa đề (.+)$/, 'セット $1 を削除しました'],
+  [/^Ghi đè (\d+) câu đầu bằng nội dung vừa dán$/, '先頭の$1問を貼り付けた内容で上書きしますか'],
+  [/^Đã tách (\d+) câu$/, '$1問に分割しました'],
+  [/^Đã dán hình cho câu (\d+)$/, '問$1に画像を貼り付けました'],
+  [/^Xóa câu (\d+)$/, '問$1を削除しますか'],
+  [/^Hình câu (\d+)$/, '問$1の図'],
+
+  [/^(\d+) câu$/, '$1問'],
+  [/^(\d+) hình$/, '図$1点'],
+  [/^(?:Tiện|Phay|Trung tâm gia công) · (\d+) câu$/, '$1問'],
+  [/^(?:Tiện|Phay|Trung tâm gia công) \(bộ ([\d.]+)\)$/, '$1シリーズ'],
+  [/^Tiện \(năm (\d+)\)$/, '$1年'],
+  [/^(\d+)\. (.+?) \((.+)\)$/, '$1. $2'],
+  [/^Khóa (.+)$/, '$1期生'],
+  [/^(\d+) sẵn sàng thi$/, '受験準備OK $1名'],
+  [/^(\d+) cần kèm thêm$/, '要フォロー $1名'],
+  [/^VD: (\d+) \(theo ID\)$/, '例：$1（IDより）'],
+  [/^VD: (.+)$/, '例：$1'],
+  [/^Câu (\d+)$/, '問$1'],
+  [/^Lần (\d+)$/, '$1回目'],
+  [/^Lần (\d+) · (.+)$/, '$1回目 · $2'],
+  [/^(.+) — Ngẫu nhiên: (.+)$/, '$1 — ランダム：$2'],
+  [/^Cao nhất: (\d+\/\d+) · (\d+) lần$/, '最高 $1 · $2回'],
+  [/^(\d+) lần$/, '$1回'], [/^lần$/, '回'],
+  [/^Đạt (\d+)%$/, '合格ライン $1%'],
+  [/^Xem lịch sử (\d+) lần làm đề (.+)$/, '$2 の受験履歴（$1回）を見る'],
+  [/^đã mở (\d+)\/(\d+) đề$/, '公開中 $1/$2 セット'],
+  [/^(\d+) lần bỏ trống$/, '未回答 $1回'],
+  [/^Xem thêm (\d+) câu$/, 'さらに$1問を表示'],
+  [/^Câu thư viện đã gặp \((\d+)%\)$/, '出題済みの問題（$1%）'],
+  [/^Câu đã gặp \((\d+)%\)$/, '出題済みの問題（$1%）'],
+  [/^(\d+) câu khác nhau đã từng sai · tính trên toàn bộ (\d+) lượt làm bài$/, '間違えたことのある問題 $1問 · 全$2回の受験から集計'],
+  [/^câu mới chưa từng gặp · Đã gặp (\d+)\/(\d+) câu trong thư viện \((\d+)%\)$/, '問が初出題 · 出題済み $1/$2問（$3%）'],
+  [/^Bạn đã gặp hết (\d+) câu trong thư viện 🎉 — đề này ưu tiên các câu gặp ít nhất$/, '問題集の全$1問を出題済み 🎉 — 出題回数の少ない問題を優先しています'],
+  [/^(\d+) lượt làm bài, điểm TB 5 lần gần nhất (\d+)%$/, '受験$1回、直近5回の平均$2%'],
+  [/^Điểm tăng (\d+) điểm % so với các lần đầu$/, '初回と比べて$1ポイント上昇'],
+  [/^Điểm giảm (\d+) điểm % so với các lần đầu — cần chú ý$/, '初回と比べて$1ポイント低下 — 要注意'],
+  [/^Đã đạt (\d+)\/(\d+) đề theo bộ$/, 'セット合格 $1/$2'],
+  [/^Hay sai nhất: (.+)$/, (m) => '間違いが多い分野：' + m[1].replace(/\s*\([^)]*\)/g, '')],
+  [/^ID: (.+) · Ngày sinh: (.+)$/, 'ID：$1 · 生年月日：$2'],
+  [/^Đã kết nối Google Sheets · cập nhật lúc (.+)$/, 'Google Sheets 接続済み · 更新 $1'],
+  [/^(.+) · cập nhật (.+)$/, '$1 · 更新 $2'],
+  [/^(\d+) kết quả đang chờ gửi lên máy chủ$/, '送信待ちの結果 $1件'],
+  [/^(\d+) kết quả đang chờ gửi lên máy chủ \(sẽ tự gửi khi có mạng\)$/, '送信待ちの結果 $1件（ネット接続時に自動送信）'],
+  [/^Đã thêm (.+) — ID: (.+) \/ MK: (.+)$/, '$1 を追加しました — ID：$2 / PW：$3'],
+  [/^Đã xếp khóa cho (\d+)\/(\d+) học viên$/, '$1/$2名の期生を設定しました'],
+  [/^Đã mở đề (.+) cho (.+)$/, '$2 に $1 を公開しました'],
+  [/^Đã ẩn đề (.+) với (.+)$/, '$2 への $1 の公開を停止しました'],
+  [/^Đã lưu — mật khẩu mới: (.+)$/, '保存しました — 新しいパスワード：$1'],
+  [/^Giáo viên đã mở đề: (.+)$/, '新しいセットが公開されました：$1'],
+  [/^ID "(.+)" đã tồn tại$/, 'ID「$1」はすでに使われています'],
+  [/^Đề gốc thiếu trang (\d+) → chỉ có (\d+) câu \((.+)\)$/, '原本の$1ページ目が欠落のため$2問のみ（$3）'],
+  [/^Bạn còn (\d+) câu chưa chọn. Vẫn muốn nộp bài$/, '未回答が$1問あります。提出しますか'],
+  [/^Còn (\d+) kết quả chưa gửi lên máy chủ \(sẽ tự gửi lần đăng nhập sau\). Vẫn đăng xuất$/, '未送信の結果が$1件あります（次回ログイン時に送信）。ログアウトしますか'],
+  [/^Xóa học viên "(.+)" \(ID: (.+)\)$/, '実習生「$1」（ID：$2）を削除しますか'],
+  [/^Xếp khóa theo số cuối ID cho (\d+) học viên$/, '$1名の期生をID末尾の番号で設定しますか'],
+  [/^(.+) → Khóa (.+)$/, '$1 → $2期生'],
+  [/^(.+?) Admin cần có mạng để đăng nhập$/, (m) => tr(m[1]) + ' 管理者のログインにはネット接続が必要です'],
+  [/^(.+?) Lần đầu đăng nhập trên máy này cần có mạng$/, (m) => tr(m[1]) + ' この端末での初回ログインにはネット接続が必要です'],
+  [/^(.+?) Đang hiển thị dữ liệu lưu lúc (.+)$/, (m) => tr(m[1]) + ' ' + m[2] + ' 時点の保存データを表示中'],
+  [/^Đáp án đúng: (.+)$/, '正答：$1']
+];
+    const K_LANG = 'lt_lang';
+    let LANG = 'vi';
+    // vùng chứa NỘI DUNG học (không dịch)
+    const I18N_SKIP = 'script, style, textarea, [data-noi18n], .vocab-card, .gram-card, .question-card p, .detail-body p, .wq-row p, .ea-wrong .japanese-text, #full-list-content p, #exam-review-pane p';
+    const ORIG = new WeakMap();      // text node → chữ tiếng Việt gốc
+    const ORIG_ATTR = new WeakMap(); // element → { placeholder, title } gốc
+
+    function trCore(core) {
+        if (Object.prototype.hasOwnProperty.call(I18N_JA, core)) return I18N_JA[core];
+        for (const [re, out] of I18N_PATTERNS) { const m = core.match(re); if (m) return typeof out === 'function' ? out(m) : out.replace(/\$(\d)/g, (_, i) => m[i]); }
+        return null;
+    }
+    // giữ nguyên emoji/ký hiệu ở đầu-cuối, chỉ dịch phần chữ ở giữa
+    function tr(text) {
+        if (LANG !== 'ja' || !text || !/[A-Za-zÀ-ỹ]/.test(text)) return text;
+        const full = text.trim();
+        if (Object.prototype.hasOwnProperty.call(I18N_JA, full)) return text.replace(full, I18N_JA[full]);
+        const m = text.match(/^([\s\S]*?)([A-Za-zÀ-ỹĐđ0-9][\s\S]*?)([\s:：*›…!?. ]*)$/);
+        if (!m) return text;
+        const out = trCore(m[2].replace(/\s+/g, ' ').trim());
+        return out === null ? text : m[1] + out + m[3].replace(/\./g, '。').replace(/\?/g, '？');
+    }
+    function trMsg(msg) { return String(msg).split('\n').map(tr).join('\n'); }
+
+    function i18nApply(root) {
+        if (!root) return;
+        const skipEl = el => el && el.closest && !el.closest('[data-i18n]') && el.closest(I18N_SKIP);
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        const nodes = []; let n; while ((n = walker.nextNode())) nodes.push(n);
+        if (root.nodeType === 3) nodes.push(root);
+        nodes.forEach(node => {
+            const parent = node.parentElement; if (!parent || skipEl(parent)) return;
+            const orig = ORIG.has(node) ? ORIG.get(node) : node.nodeValue;
+            if (LANG === 'ja') {
+                const t = tr(orig);
+                if (t !== orig) { ORIG.set(node, orig); if (node.nodeValue !== t) node.nodeValue = t; }
+            } else if (ORIG.has(node)) { node.nodeValue = ORIG.get(node); ORIG.delete(node); }
+        });
+        const els = root.querySelectorAll ? root.querySelectorAll('[placeholder], [title]') : [];
+        els.forEach(el => {
+            if (el.closest && el.closest(I18N_SKIP.replace('textarea, ', ''))) return;   // ô nhập: vẫn dịch chữ gợi ý
+            const o = ORIG_ATTR.get(el) || { placeholder: el.getAttribute('placeholder'), title: el.getAttribute('title') };
+            ORIG_ATTR.set(el, o);
+            ['placeholder', 'title'].forEach(a => { if (o[a] !== null) el.setAttribute(a, LANG === 'ja' ? tr(o[a]) : o[a]); });
+        });
+    }
+
+    let i18nObserver = null;
+    function setLang(lang) {
+        LANG = lang === 'ja' ? 'ja' : 'vi';
+        try { localStorage.setItem(K_LANG, LANG); } catch (e) {}
+        document.documentElement.lang = LANG;
+        document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
+        i18nApply(document.body);
+        if (typeof updateSyncDot === 'function') updateSyncDot();
+        if (!i18nObserver) {
+            // nội dung vẽ lại sau này (đổi tab, nộp bài, thông báo…) cũng được dịch
+            i18nObserver = new MutationObserver(muts => {
+                if (LANG !== 'ja') return;
+                muts.forEach(m => m.addedNodes.forEach(nd => {
+                    if (nd.nodeType === 1) i18nApply(nd);
+                    else if (nd.nodeType === 3 && nd.parentElement) i18nApply(nd.parentElement);
+                }));
+            });
+            i18nObserver.observe(document.body, { childList: true, subtree: true });
+        }
+    }
+    // hộp thoại xác nhận / cảnh báo cũng theo ngôn ngữ đang chọn
+    (function () {
+        const c = window.confirm.bind(window), a = window.alert.bind(window);
+        window.confirm = m => c(trMsg(m));
+        window.alert = m => a(trMsg(m));
+    })();
+    function initLang() { let l = 'vi'; try { l = localStorage.getItem(K_LANG) || 'vi'; } catch (e) {} setLang(l); }
+
+
+//*********************************************************************************************************************************
+    // ROMAJI TỰ ĐỘNG (Hepburn, kiểu các đề có sẵn: "Kore wa senban de kakō dekimasu.")
+    const KANA = {
+        'あ':'a','い':'i','う':'u','え':'e','お':'o','か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko','さ':'sa','し':'shi','す':'su','せ':'se','そ':'so',
+        'た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to','な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no','は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho',
+        'ま':'ma','み':'mi','む':'mu','め':'me','も':'mo','や':'ya','ゆ':'yu','よ':'yo','ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro','わ':'wa','を':'o','ん':'n',
+        'が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go','ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo','だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do',
+        'ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo','ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po','ゔ':'vu',
+        'ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o','ゃ':'ya','ゅ':'yu','ょ':'yo','ゎ':'wa'
+    };
+    const KANA2 = {
+        'きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho','ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo',
+        'ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo','みゃ':'mya','みゅ':'myu','みょ':'myo','りゃ':'rya','りゅ':'ryu','りょ':'ryo','ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo',
+        'じゃ':'ja','じゅ':'ju','じょ':'jo','ぢゃ':'ja','ぢゅ':'ju','ぢょ':'jo','びゃ':'bya','びゅ':'byu','びょ':'byo','ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo',
+        'しぇ':'she','じぇ':'je','ちぇ':'che','てぃ':'ti','でぃ':'di','とぅ':'tu','ふぁ':'fa','ふぃ':'fi','ふぇ':'fe','ふぉ':'fo','うぃ':'wi','うぇ':'we','うぉ':'wo',
+        'ゔぁ':'va','ゔぃ':'vi','ゔぇ':'ve','ゔぉ':'vo'
+    };
+    const MACRON = { a: 'ā', i: 'ī', u: 'ū', e: 'ē', o: 'ō' };
+    const PARTICLES = ['では', 'には', 'とは', 'からは', 'までは', 'から', 'まで', 'より', 'は', 'が', 'を', 'に', 'で', 'の', 'も', 'と', 'へ'];
+    const NOT_PARTICLE = ['もの', 'この', 'その', 'あの', 'どの', 'ので', 'のに', 'なに', 'ほか', 'ねじ'];
+    // đuôi động từ / です tách thành từ riêng: かこうできます → kakō dekimasu, ものです → mono desu
+    const VERB_TAILS = ['ではありません', 'でした', 'です', 'しました', 'しません', 'します', 'できません', 'できます', 'できる', 'される', 'されます', 'する', 'した', 'して'];
+
+    function kanaWord(w) {
+        // katakana → hiragana (giữ ー để kéo dài nguyên âm)
+        w = w.replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+        let out = '', i = 0, dbl = false;
+        while (i < w.length) {
+            const two = w.substr(i, 2), ch = w[i];
+            let syl = null, len = 1;
+            if (KANA2[two]) { syl = KANA2[two]; len = 2; }
+            else if (ch === 'っ' || ch === 'ッ') { dbl = true; i++; continue; }
+            else if (ch === 'ー') {
+                const v = out.slice(-1); if (MACRON[v]) out = out.slice(0, -1) + MACRON[v];
+                i++; continue;
+            }
+            else if (KANA[ch] !== undefined) syl = KANA[ch];
+            if (syl === null) { out += ch; i++; dbl = false; continue; }
+            if (dbl) { out += syl.startsWith('ch') ? 't' : syl[0]; dbl = false; }
+            // ん trước nguyên âm / y → n'
+            if (out.endsWith('n') && w[i - 1] === 'ん' && /^[aiueoy]/.test(syl)) out += "'";
+            // nguyên âm dài: ou / oo → ō, uu → ū
+            const last = out.slice(-1);
+            if ((last === 'o' && (syl === 'u' || syl === 'o')) || (last === 'u' && syl === 'u')) { out = out.slice(0, -1) + MACRON[last]; i += len; continue; }
+            out += syl; i += len;
+        }
+        return out;
+    }
+    const PART_R = { 'は': 'wa', 'を': 'o', 'へ': 'e', 'では': 'de wa', 'には': 'ni wa', 'とは': 'to wa', 'からは': 'kara wa', 'までは': 'made wa' };
+    const NOUN_TAILS = ['こと', 'とき', 'ところ', 'もの', 'ため'];
+    // tách 1 cụm (giữa 2 khoảng trắng) thành: thân + đuôi động từ + danh từ phụ + trợ từ
+    function splitPieces(core) {
+        let part = '', noun = '', verb = '';
+        if (/[ぁ-ゟ]$/.test(core) && !NOT_PARTICLE.includes(core) && !/(もの|この|その|あの|どの|ので|のに)$/.test(core)) {
+            for (const p of PARTICLES) {
+                if (core.length > p.length && core.endsWith(p)) {
+                    if (p[0] === 'と' && core.slice(0, -p.length).endsWith('こ')) continue;   // こと + は
+                    part = p; core = core.slice(0, -p.length); break;
+                }
+            }
+        }
+        for (const n of NOUN_TAILS) if (core.length > n.length && core.endsWith(n)) { noun = n; core = core.slice(0, -n.length); break; }
+        for (const v of VERB_TAILS) {
+            if (core.length > v.length && core.endsWith(v)) {
+                const before = core.slice(0, -v.length);
+                // する/します/した…: chỉ tách sau danh từ Hán-Nhật (かこう する, かくにん します), không tách まわして
+                if (/^[しすさ]/.test(v) && !/[ōūēn]$/.test(kanaWord(before)) && !/[ァ-ヺー]$/.test(before)) continue;
+                verb = v; core = before; break;
+            }
+        }
+        return [core, verb, noun, part ? '\u0000' + part : ''];
+    }
+    function kanaPiece(x) {
+        if (x[0] === '\u0000') { const p = x.slice(1); return PART_R[p] || kanaWord(p); }
+        return x === 'ではありません' ? 'de wa arimasen' : kanaWord(x);
+    }
+    function toRomaji(jp) {
+        if (!jp) return '';
+        let t = jp.replace(/[！-～]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+            .replace(/　/g, ' ').replace(/、/g, ', ').replace(/。/g, '. ').replace(/・/g, ' ').replace(/「|」|『|』/g, '"');
+        const words = t.split(/\s+/).filter(x => x);
+        const res = words.map(w => {
+            const m = w.match(/^([\s\S]*?)([.,!?:;"()]*)$/);
+            return splitPieces(m[1]).filter(x => x).map(kanaPiece).join(' ') + m[2];
+        });
+        let r = res.join(' ').replace(/\s+([.,!?])/g, '$1').replace(/\s{2,}/g, ' ').trim();
+        if (core1(r)) r = r.charAt(0).toUpperCase() + r.slice(1);
+        return r;
+        function core1(x) { return /^[a-zāīūēō]/.test(x); }
+    }
+    const hasKanji = s => /[一-鿿]/.test(s || '');
+
+    // Đoán chủ đề theo từ khóa (có thể chọn lại)
+    const CAT_RULES = [[8, ['ひょうしき', 'さぎょうを', 'ふくそう', 'てぶくろ', 'あんぜん', 'グラインダ', 'ロープ', 'ようせつ', 'うでまくり', 'そうじ', 'かいてんちゅう', 'フォークリフト']],
+        [7, ['せいず', 'きごう', 'ずめん', 'かくほう']], [5, ['たんそこう', 'ちゅうてつ', 'FC', 'S45C', 'アルミ', 'やきいれ', 'やきなまし']],
+        [4, ['ノギス', 'マイクロメータ', 'デプスゲージ', 'スケール', 'ぶんどき', 'スコヤ', 'そくてい', 'トースカン', 'けがき', 'あおたけ', 'ハイトゲージ']],
+        [6, ['かいてんすう', 'せっさくそくど', 'きりこみ', 'おくり', 'けずり', 'せっさく', 'リーマ', 'まもう', 'きりくず', 'NC', 'プログラム', 'マシニング']],
+        [3, ['バイト', 'チャック', 'ドリル', 'エンドミル', 'チップ', 'センタ', 'アーバ', 'バイス', 'フライスとは', 'がわフライス', 'しょうめんフライス']],
+        [2, ['フライスばん', 'フライス']], [1, ['せんばん', 'しんおしだい', 'はものだい']]];
+    function allCats() { return [...new Set(rawData.map(q => q.cat))].sort(); }
+    function guessCat(q) {
+        const cats = allCats();
+        for (const [n, kw] of CAT_RULES) if (kw.some(k => (q || '').includes(k))) { const c = cats.find(x => x.startsWith(n + '.')); if (c) return c; }
+        return cats[0];
+    }
+
+//*********************************************************************************************************************************
+    // ĐỀ TỰ THÊM — lưu trên Google Sheets, dùng như đề có sẵn
+    const K_CUSTOM = 'lt_custom_exams', K_IMGCACHE = 'lt_img_';
+    const CUSTOM_GROUP = { title: '', ids: [] };   // đề mới: hiển thị ở cuối, không có tiêu đề nhóm
+    EXAM_GROUPS.push(CUSTOM_GROUP);
+
+    function applyCustomExams(list) {
+        // bỏ các đề tự thêm cũ rồi gắn danh sách mới
+        for (let i = EXAM_DATA.EXAMS.length - 1; i >= 0; i--) if (EXAM_DATA.EXAMS[i].custom) EXAM_DATA.EXAMS.splice(i, 1);
+        const builtIn = new Set(EXAM_DATA.EXAMS.map(e => e.id));
+        (list || []).filter(e => e && e.id && !builtIn.has(e.id)).forEach(e => EXAM_DATA.EXAMS.push({ ...e, custom: true }));
+        ALL_EXAM_IDS.length = 0; EXAM_DATA.EXAMS.forEach(e => ALL_EXAM_IDS.push(e.id));
+        CUSTOM_GROUP.ids = EXAM_DATA.EXAMS.filter(e => e.custom).map(e => e.id);
+        _qIndex = null;
+    }
+    async function loadCustomExams() {
+        applyCustomExams(LS.get(K_CUSTOM, []));
+        try {
+            const r = await api('listExams', {}, 20000);
+            if (r.ok) { LS.set(K_CUSTOM, r.exams); applyCustomExams(r.exams); }
+        } catch (e) { /* ngoại tuyến: dùng bản lưu trên máy */ }
+        if (session) updateExamTabVisibility();
+        if (currentTab === 'exams' && !document.getElementById('exam-list-pane').classList.contains('hidden')) renderExamList();
+    }
+    async function ensureExamImages(id) {
+        const ex = EXAM_DATA.EXAMS.find(e => e.id === id); if (!ex || !ex.custom) return;
+        const need = ex.qs.filter(q => q.img && !EXAM_DATA.IMG[q.img]);
+        if (!need.length) return;
+        const cached = LS.get(K_IMGCACHE + id, null);
+        if (cached) Object.assign(EXAM_DATA.IMG, cached);
+        if (!ex.qs.some(q => q.img && !EXAM_DATA.IMG[q.img])) return;
+        try {
+            toast('Đang tải hình của đề…');
+            const r = await api('getExamImages', { examId: id }, 30000);
+            if (r.ok) { Object.assign(EXAM_DATA.IMG, r.images); LS.set(K_IMGCACHE + id, r.images); }
+        } catch (e) { /* không có mạng: hiển thị khung "Không tải được hình" */ }
+    }
+
+    // ---------- TRÌNH NHẬP ĐỀ ----------
+    let qe = null;   // { originalId, rows: [{ q, r, rManual, v, e, a, cat, img }] }
+    const blankRow = () => ({ q: '', r: '', rManual: false, v: '', e: '', a: null, cat: '', img: null });
+
+    async function openExamEditor(id) {
+        if (!isAdmin()) return;
+        let ex = id ? EXAM_DATA.EXAMS.find(e => e.id === id && e.custom) : null;
+        if (ex) await ensureExamImages(ex.id);
+        qe = ex ? {
+            originalId: ex.id, id: ex.id, alias: ex.alias || '',
+            rows: ex.qs.map(q => ({ q: q.q, r: q.r, rManual: q.r !== toRomaji(q.q), v: q.v || '', e: q.e || '', a: q.a, cat: q.cat || guessCat(q.q), img: q.img ? EXAM_DATA.IMG[q.img] || null : null }))
+        } : { originalId: '', id: '', alias: '', rows: Array.from({ length: 20 }, blankRow) };
+        document.getElementById('exam-list-pane').classList.add('hidden');
+        document.getElementById('exam-review-pane').classList.add('hidden');
+        const pane = document.getElementById('exam-editor-pane'); pane.classList.remove('hidden');
+        renderExamEditor();
+        document.getElementById('view-exams').scrollTop = 0;
+    }
+    function closeExamEditor() { qe = null; document.getElementById('exam-editor-pane').classList.add('hidden'); renderExamList(); }
+
+    function renderExamEditor() {
+        const pane = document.getElementById('exam-editor-pane');
+        pane.innerHTML = `
+            <div class="exam-banner">
+                <span class="text-xl font-black">${qe.originalId ? '✏️ Sửa đề' : '＋ Thêm đề mới'}</span>
+                ${qe.originalId ? `<span class="text-sm opacity-80">${escHtml(qe.originalId)}</span>` : ''}
+                <span class="flex-1"></span><button onclick="closeExamEditor()">← Danh sách đề</button>
+            </div>
+            <div class="adm-panel">
+                <div class="adm-form-grid">
+                    <div><label class="login-label" for="qe-id">Mã đề *</label><input id="qe-id" class="login-input" value="${escHtml(qe.id)}" placeholder="VD: 2025-B" oninput="qe.id = this.value"></div>
+                    <div><label class="login-label" for="qe-alias">Tên khác</label><input id="qe-alias" class="login-input" value="${escHtml(qe.alias)}" placeholder="Không bắt buộc" oninput="qe.alias = this.value"></div>
+                </div>
+            </div>
+            <details class="adm-panel qe-bulk">
+                <summary>⚡ Dán nhanh nhiều câu cùng lúc</summary>
+                <p class="text-xs text-slate-500 my-2">Mỗi dòng một câu. Có thể ghi đáp án ở đầu hoặc cuối dòng bằng ○ / × (VD: "○ これは　せんばんです。"). Số thứ tự đầu dòng sẽ tự bỏ.</p>
+                <textarea id="qe-bulk" class="login-input japanese-text" rows="6" placeholder="1. ○ これは　せんばんで　かこうできます。&#10;2. × ノギスでは　ふかさを　はかれません。"></textarea>
+                <div class="flex justify-end mt-2"><button class="adm-btn adm-btn-primary" onclick="qeBulkApply()">Tách thành câu hỏi</button></div>
+            </details>
+            <p class="text-xs text-slate-500 mb-3">💡 Bấm vào ô câu hỏi rồi nhấn <b>Ctrl+V</b> để dán hình cho câu đó, hoặc kéo thả / chọn file ảnh. Hình được tự nén nhỏ trước khi lưu.</p>
+            <div id="qe-list">${qe.rows.map((r, i) => qeCardHtml(i)).join('')}</div>
+            <div class="flex flex-wrap gap-2 items-center mt-4 mb-10">
+                <button class="adm-btn" onclick="qeAddRow()">＋ Thêm câu</button>
+                <span id="qe-count" class="text-sm text-slate-500"></span>
+                <span class="flex-1"></span>
+                <button class="adm-btn" onclick="closeExamEditor()">Hủy</button>
+                <button id="qe-save" class="adm-btn adm-btn-primary" onclick="saveExamEditor()">💾 Lưu đề</button>
+            </div>`;
+        qeUpdateCount();
+    }
+    function qeCardHtml(i) {
+        const r = qe.rows[i], cats = allCats();
+        return `<div class="qe-card" id="qe-card-${i}" data-i="${i}">
+            <div class="qe-head">
+                <span class="qe-n">${i + 1}</span>
+                <div class="qe-ans">
+                    <button type="button" class="${r.a === true ? 'on-t' : ''}" onclick="qeSetAns(${i}, true)">○ 正しい (Đúng)</button>
+                    <button type="button" class="${r.a === false ? 'on-f' : ''}" onclick="qeSetAns(${i}, false)">× 誤り (Sai)</button>
+                </div>
+                <span class="flex-1"></span>
+                <button type="button" class="qe-del" title="Xóa câu này" onclick="qeRemoveRow(${i})">✕</button>
+            </div>
+            <div class="qe-body">
+                <div class="qe-main">
+                    <label class="login-label">Câu hỏi tiếng Nhật</label>
+                    <textarea class="login-input japanese-text qe-q" rows="2" placeholder="VD: これは　せんばんで　かこうできます。" oninput="qeInputQ(${i}, this.value)">${escHtml(r.q)}</textarea>
+                    <label class="login-label">Romaji <span class="qe-tag" id="qe-rtag-${i}">${r.rManual ? 'đã sửa tay' : 'tự động'}</span></label>
+                    <input class="login-input qe-r" id="qe-r-${i}" value="${escHtml(r.r)}" oninput="qeInputR(${i}, this.value)">
+                    <p class="qe-warn ${hasKanji(r.q) ? '' : 'hidden'}" id="qe-warn-${i}">⚠️ Câu có chữ Kanji — romaji phần Kanji cần tự gõ lại.</p>
+                    <div class="qe-grid">
+                        <div><label class="login-label">Dịch tiếng Việt</label><input class="login-input" value="${escHtml(r.v)}" oninput="qe.rows[${i}].v = this.value"></div>
+                        <div><label class="login-label">Chủ đề</label><select class="login-input" onchange="qe.rows[${i}].cat = this.value; qe.rows[${i}].catManual = true">
+                            ${cats.map(c => `<option ${c === (r.cat || guessCat(r.q)) ? 'selected' : ''}>${escHtml(c)}</option>`).join('')}</select></div>
+                    </div>
+                    <label class="login-label">Giải thích (không bắt buộc)</label>
+                    <textarea class="login-input" rows="1" oninput="qe.rows[${i}].e = this.value">${escHtml(r.e)}</textarea>
+                </div>
+                <div class="qe-img ${r.img ? 'has' : ''}" id="qe-img-${i}" tabindex="0"
+                     ondragover="event.preventDefault(); this.classList.add('drag')" ondragleave="this.classList.remove('drag')"
+                     ondrop="event.preventDefault(); this.classList.remove('drag'); qeDropFile(${i}, event)">${qeImgInner(i)}</div>
+            </div>
+        </div>`;
+    }
+    function qeImgInner(i) {
+        const img = qe.rows[i].img;
+        if (img) return `<img src="${img}" alt="Hình câu ${i + 1}"><button type="button" class="qe-img-del" onclick="qeSetImg(${i}, null)">✕ Bỏ hình</button>`;
+        return `<span class="text-2xl">🖼️</span><span>Dán hình (Ctrl+V)<br>hoặc kéo thả vào đây</span>
+            <label class="adm-btn adm-btn-sm mt-1">Chọn file<input type="file" accept="image/*" class="hidden" onchange="qeDropFile(${i}, { target: this })"></label>`;
+    }
+    function qeUpdateCount() {
+        const n = qe.rows.filter(r => r.q.trim()).length, el = document.getElementById('qe-count');
+        if (el) el.textContent = `Đã nhập ${n}/${qe.rows.length} câu`;
+    }
+    function qeInputQ(i, v) {
+        const r = qe.rows[i]; r.q = v;
+        if (!r.rManual) { r.r = toRomaji(v); document.getElementById('qe-r-' + i).value = r.r; }
+        document.getElementById('qe-warn-' + i).classList.toggle('hidden', !hasKanji(v));
+        if (!r.catManual) r.cat = guessCat(v);
+        qeUpdateCount();
+    }
+    function qeInputR(i, v) {
+        const r = qe.rows[i]; r.r = v; r.rManual = v.trim() !== '' && v !== toRomaji(r.q);
+        document.getElementById('qe-rtag-' + i).textContent = r.rManual ? 'đã sửa tay' : 'tự động';
+        if (!v.trim()) { r.rManual = false; }
+    }
+    function qeSetAns(i, a) {
+        qe.rows[i].a = a;
+        const b = document.querySelectorAll(`#qe-card-${i} .qe-ans button`);
+        b[0].className = a === true ? 'on-t' : ''; b[1].className = a === false ? 'on-f' : '';
+    }
+    function qeSetImg(i, data) { qe.rows[i].img = data; const z = document.getElementById('qe-img-' + i); z.innerHTML = qeImgInner(i); z.classList.toggle('has', !!data); }
+    function qeAddRow() { qe.rows.push(blankRow()); renderExamEditor(); document.getElementById('qe-card-' + (qe.rows.length - 1)).scrollIntoView({ block: 'center' }); }
+    function qeRemoveRow(i) {
+        const r = qe.rows[i];
+        if ((r.q || r.img) && !confirm(`Xóa câu ${i + 1}?`)) return;
+        qe.rows.splice(i, 1); renderExamEditor();
+    }
+    async function qeDropFile(i, ev) {
+        const f = (ev.dataTransfer && ev.dataTransfer.files[0]) || (ev.target && ev.target.files && ev.target.files[0]);
+        if (!f || !/^image\//.test(f.type)) return toast('Chỉ nhận file hình ảnh');
+        qeSetImg(i, await compressImage(f));
+    }
+    // dán hình bằng Ctrl+V vào câu đang chọn
+    let qeActive = 0;
+    document.addEventListener('focusin', e => { const c = e.target.closest && e.target.closest('.qe-card'); if (c) qeActive = +c.dataset.i; });
+    document.addEventListener('paste', async e => {
+        if (!qe || document.getElementById('exam-editor-pane').classList.contains('hidden')) return;
+        const items = [...((e.clipboardData && e.clipboardData.items) || [])];
+        const it = items.find(x => x.kind === 'file' && /^image\//.test(x.type));
+        if (!it) return;
+        e.preventDefault();
+        const c = document.activeElement && document.activeElement.closest && document.activeElement.closest('.qe-card');
+        const i = c ? +c.dataset.i : qeActive;
+        qeSetImg(i, await compressImage(it.getAsFile()));
+        toast(`✓ Đã dán hình cho câu ${i + 1}`);
+    });
+
+    // nén hình: tối đa 640px, chọn JPEG hoặc PNG (cái nào nhỏ hơn)
+    function compressImage(file, maxW = 640) {
+        return new Promise((resolve, reject) => {
+            const fr = new FileReader();
+            fr.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const k = Math.min(1, maxW / img.width), w = Math.round(img.width * k), h = Math.round(img.height * k);
+                    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+                    const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(img, 0, 0, w, h);
+                    const jpg = cv.toDataURL('image/jpeg', 0.82), png = cv.toDataURL('image/png');
+                    resolve(png.length < jpg.length ? png : jpg);
+                };
+                img.onerror = reject; img.src = fr.result;
+            };
+            fr.onerror = reject; fr.readAsDataURL(file);
+        });
+    }
+
+    function qeBulkApply() {
+        const lines = document.getElementById('qe-bulk').value.split(/\r?\n/).map(x => x.trim()).filter(x => x);
+        if (!lines.length) return;
+        if (qe.rows.some(r => r.q.trim()) && !confirm(`Ghi đè ${lines.length} câu đầu bằng nội dung vừa dán?`)) return;
+        lines.forEach((line, i) => {
+            let t = line.replace(/^[(（]?\s*[0-9０-９]+\s*[.)．、）:：]?\s*/, ''), a = null;
+            const mark = /^[○〇◯oO]\s*|\s*[○〇◯]$/, markF = /^[×✕xX✖]\s*|\s*[×✕✖]$/;
+            if (/^[○〇◯]|[○〇◯]$/.test(t)) { a = true; t = t.replace(mark, ''); }
+            else if (/^[×✕✖]|[×✕✖]$/.test(t)) { a = false; t = t.replace(markF, ''); }
+            while (qe.rows.length <= i) qe.rows.push(blankRow());
+            const r = qe.rows[i]; r.q = t.trim(); r.r = toRomaji(r.q); r.rManual = false; r.cat = guessCat(r.q); if (a !== null) r.a = a;
+        });
+        renderExamEditor(); toast(`✓ Đã tách ${lines.length} câu`);
+    }
+
+    async function saveExamEditor() {
+        const id = (qe.id || '').trim();
+        if (!id) return alert('Cần nhập mã đề');
+        if (!/^[A-Za-z0-9_.\- ]{1,30}$/.test(id)) return alert('Mã đề chỉ gồm chữ không dấu, số, dấu . _ - (tối đa 30 ký tự)');
+        if (EXAM_DATA.EXAMS.some(e => e.id === id && !e.custom)) return alert(`Mã đề "${id}" trùng với đề có sẵn`);
+        const rows = qe.rows.filter(r => r.q.trim());
+        if (!rows.length) return alert('Đề chưa có câu hỏi nào');
+        const noAns = rows.findIndex(r => r.a !== true && r.a !== false);
+        if (noAns >= 0) return alert(`Câu ${qe.rows.indexOf(rows[noAns]) + 1} chưa chọn đáp án ○ / ×`);
+        if (rows.length !== 20 && !confirm(`Đề có ${rows.length} câu (đề thi thật có 20 câu). Vẫn lưu?`)) return;
+        const images = {}, tag = id.replace(/[^\w-]/g, '_');
+        const qs = rows.map((r, k) => {
+            let img = null;
+            if (r.img) { img = `${tag}_${k + 1}_${Date.now().toString(36)}`; images[img] = r.img; }
+            return { n: k + 1, q: r.q.trim(), r: (r.r || toRomaji(r.q)).trim(), v: r.v.trim(), e: r.e.trim() || (r.a ? 'Đúng.' : 'Sai.'), a: r.a, cat: r.cat || guessCat(r.q), img };
+        });
+        const old = qe.originalId ? EXAM_DATA.EXAMS.find(e => e.id === qe.originalId) : null;
+        const exam = { id, alias: (qe.alias || '').trim(), qs, createdAt: old && old.createdAt || new Date().toISOString() };
+        const btn = document.getElementById('qe-save'); btn.disabled = true; btn.textContent = 'Đang lưu…';
+        try {
+            const r = await api('saveExam', { exam, images, originalId: qe.originalId }, 60000);
+            if (!r.ok) return alert(r.error);
+            Object.assign(EXAM_DATA.IMG, images); LS.set(K_IMGCACHE + id, images);
+            if (qe.originalId && qe.originalId !== id) LS.del(K_IMGCACHE + qe.originalId);
+            toast(`✓ Đã lưu đề ${id} (${qs.length} câu)`);
+            qe = null; document.getElementById('exam-editor-pane').classList.add('hidden');
+            await loadCustomExams(); renderExamList();
+        } catch (e) { alert(e.message); }
+        finally { if (btn) { btn.disabled = false; btn.textContent = '💾 Lưu đề'; } }
+    }
+    async function deleteCustomExam(id) {
+        if (!confirm(`Xóa đề "${id}"?\nHọc viên sẽ không làm đề này được nữa. Kết quả đã làm vẫn được giữ.`)) return;
+        try {
+            const r = await api('deleteExam', { id }); if (!r.ok) return alert(r.error);
+            LS.del(K_IMGCACHE + id); toast('Đã xóa đề ' + id);
+            await loadCustomExams(); renderExamList();
+        } catch (e) { alert(e.message); }
+    }
+
     // ---------- KHỞI ĐỘNG ----------
     function appInit() {
+        initLang();
+        applyCustomExams(LS.get(K_CUSTOM, []));
         updateServerLabel();
         session = LS.get(K_SESSION, null);
         if (session && session.token) enterApp();
