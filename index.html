@@ -275,6 +275,14 @@
         .photo-row { display: flex; align-items: center; gap: 14px; margin: 6px 0 4px; order: -1; }
         .adm-table td, .adm-table th { padding-left: 9px; padding-right: 9px; }
         .name-cell { min-width: 150px; }
+        .adm-wrap { max-width: 1760px; margin: 0 auto; padding: 2rem 1.5rem; }
+        @media (max-width: 640px) { .adm-wrap { padding: 1rem .75rem; } }
+        #admin-tbody .name-cell .font-semibold, #admin-tbody .name-ja { white-space: nowrap; }
+        /* ảnh học viên: chỉ chuột / chạm vào để phóng to */
+        .avatar-zoom { position: relative; display: inline-flex; flex-shrink: 0; cursor: zoom-in; }
+        .avatar-pop { position: fixed; z-index: 200; width: 220px; height: 220px; border-radius: 18px; object-fit: cover; pointer-events: none;
+            border: 4px solid white; box-shadow: 0 20px 50px rgba(15,23,42,.35); background: white; opacity: 0; transform: scale(.85); transition: opacity .15s, transform .15s; }
+        .avatar-pop.show { opacity: 1; transform: scale(1); }
         .pending-pill { font-size: 0.7rem; font-weight: 700; padding: 1px 7px; border-radius: 9999px; background: #fef3c7; color: #b45309; }
         .notice { padding: 10px 14px; border-radius: 12px; font-size: 0.875rem; margin-bottom: 1rem; }
         .notice-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; } .notice-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; }
@@ -468,7 +476,7 @@
 
 <!-- ===== QUẢN LÝ HỌC VIÊN (chỉ admin) ===== -->
 <div id="view-admin" class="hidden overflow-y-auto h-[calc(100vh-64px)] bg-slate-50">
-    <div class="max-w-7xl mx-auto px-6 py-8">
+    <div class="adm-wrap">
         <div id="admin-list-pane">
             <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
                 <div>
@@ -2749,6 +2757,7 @@
         finally { clearTimeout(t); }
         let j; try { j = await res.json(); } catch (err) { const e = new Error('Máy chủ trả về dữ liệu không hợp lệ. Kiểm tra lại URL.'); e.network = true; throw e; }
         if (j.auth === false) { const e = new Error(j.error); e.auth = true; throw e; }
+        if (j && Array.isArray(j.results)) normResults(j.results);
         return j;
     }
 
@@ -2915,7 +2924,27 @@
     // ---------- ĐÁNH GIÁ TIẾN ĐỘ (tự động) ----------
     const PASS_RATE = 0.85;
     function pct(r) { return r.total ? r.score / r.total * 100 : 0; }
+    // Google Sheets (định dạng ngày kiểu VN) có thể tự đổi mã đề "11-1", "9-2"… thành ngày → khôi phục lại
+    function normResults(list) {
+        (list || []).forEach(r => {
+            if (!r) return;
+            const id = String(r.examId || '');
+            if (/GMT|^\d{4}-\d{2}-\d{2}T/.test(id) && !EXAM_DATA.EXAMS.some(e => e.id === id)) {
+                const d = new Date(id);
+                if (!isNaN(d)) {
+                    const cands = [`${d.getDate()}-${d.getMonth() + 1}`, `${d.getMonth() + 1}-${d.getDate()}`, `${d.getDate()}.${d.getMonth() + 1}`, `${d.getMonth() + 1}.${d.getDate()}`];
+                    const hit = cands.find(c => EXAM_DATA.EXAMS.some(e => e.id === c || e.alias === c));
+                    if (hit) { const e = EXAM_DATA.EXAMS.find(e => e.id === hit || e.alias === hit); r.examId = e.id; }
+                }
+            }
+            const t = String(r.time || '');
+            if (t && !/^\d{4}-\d{2}-\d{2}T/.test(t)) { const d = new Date(t); if (!isNaN(d)) r.time = d.toISOString(); }
+        });
+        return list;
+    }
+
     function evaluate(results) {
+        normResults(results);
         const rs = [...results].sort((a, b) => String(a.time).localeCompare(String(b.time)));
         const n = rs.length;
         const base = { n, avg5: null, best: null, passedExams: 0, label: 'Chưa làm bài', cls: 'eval-none', icon: '⚪', text: 'Học viên chưa làm bài kiểm tra nào.', weak: [], last: null, trend: null, bestByExam: {} };
@@ -3091,6 +3120,7 @@
     function resultsOf(id) { return adminData.results.filter(r => r.studentId === id); }
 
     function renderAdmin() {
+        if (typeof avatarPop !== 'undefined') avatarPop.hide();
         document.getElementById('admin-detail-pane').classList.add('hidden');
         document.getElementById('admin-list-pane').classList.remove('hidden');
         const S = adminData.students, R = adminData.results;
@@ -3128,7 +3158,7 @@
             </tr>`;
             if (isOpen) html += grp.map(({ s, ev }) => `
             <tr class="cohort-member" onclick="showStudent('${escHtml(s.id)}')">
-                <td class="font-bold text-blue-700">${escHtml(s.id)}</td><td><div class="name-cell">${avatarHtml(s, 34)}<div><div class="font-semibold">${escHtml(s.name)}</div>${s.nameJa ? `<div class="name-ja japanese-text">${escHtml(s.nameJa)}</div>` : ''}</div></div></td><td class="whitespace-nowrap">${fmtDob(s.dob)}</td>
+                <td class="font-bold text-blue-700">${escHtml(s.id)}</td><td><div class="name-cell">${avatarHtml(s, 34, true)}<div><div class="font-semibold">${escHtml(s.name)}</div>${s.nameJa ? `<div class="name-ja japanese-text">${escHtml(s.nameJa)}</div>` : ''}</div></div></td><td class="whitespace-nowrap">${fmtDob(s.dob)}</td>
                 <td class="num">${ev.n}</td><td class="num">${ev.avg5 === null ? '—' : ev.avg5.toFixed(0) + '%'}</td><td class="num">${ev.best === null ? '—' : ev.best.toFixed(0) + '%'}</td>
                 <td class="num">${ev.passedExams}/${EXAM_DATA.EXAMS.length}</td>
                 <td class="num">${(s.exams || []).length ? `<b class="text-blue-700">${(s.exams || []).length}</b>/${EXAM_DATA.EXAMS.length}` : '<span class="text-slate-400">ẩn</span>'}</td>
@@ -3142,9 +3172,35 @@
 
     // ---------- ẢNH HỌC VIÊN ----------
     let addPhoto = '';
-    function avatarHtml(s, size) {
+    // phóng to ảnh học viên khi chỉ chuột (máy tính) hoặc chạm (điện thoại)
+    const avatarPop = (() => {
+        let pop = null, timer = null;
+        function show(img) {
+            if (!pop) { pop = document.createElement('img'); pop.className = 'avatar-pop'; pop.alt = ''; document.body.appendChild(pop); }
+            pop.src = img.src;
+            const r = img.getBoundingClientRect(), W = 220, gap = 12, vw = window.innerWidth, vh = window.innerHeight;
+            let left = r.right + gap, top = r.top + r.height / 2 - W / 2;
+            if (left + W > vw - 8) left = r.left - gap - W;
+            if (left < 8) { left = Math.max(8, Math.min(vw - W - 8, r.left + r.width / 2 - W / 2)); top = r.bottom + gap; if (top + W > vh - 8) top = r.top - gap - W; }
+            top = Math.max(8, Math.min(vh - W - 8, top));
+            pop.style.left = left + 'px'; pop.style.top = top + 'px';
+            requestAnimationFrame(() => pop.classList.add('show'));
+        }
+        function hide() { clearTimeout(timer); if (pop) pop.classList.remove('show'); }
+        document.addEventListener('mouseover', e => { const a = e.target.closest && e.target.closest('img.avatar-zoom'); if (a) show(a); });
+        document.addEventListener('mouseout', e => { const a = e.target.closest && e.target.closest('img.avatar-zoom'); if (a && !a.contains(e.relatedTarget)) hide(); });
+        // điện thoại: chạm vào ảnh → phóng to 2,5 giây (không mở trang chi tiết)
+        document.addEventListener('click', e => {
+            const a = e.target.closest && e.target.closest('img.avatar-zoom');
+            if (a && window.matchMedia('(hover: none)').matches) { e.stopPropagation(); e.preventDefault(); show(a); clearTimeout(timer); timer = setTimeout(hide, 2500); }
+        }, true);
+        window.addEventListener('scroll', hide, true);
+        return { hide };
+    })();
+
+    function avatarHtml(s, size, zoom) {
         size = size || 32;
-        if (s.photo && /^data:image\//.test(s.photo)) return `<img class="avatar" src="${s.photo}" alt="" style="width:${size}px;height:${size}px">`;
+        if (s.photo && /^data:image\//.test(s.photo)) return `<img class="avatar${zoom ? ' avatar-zoom' : ''}" src="${s.photo}" alt="" style="width:${size}px;height:${size}px">`;
         const words = String(s.name || '?').trim().split(/\s+/), ini = (words[words.length - 1] || '?').charAt(0).toUpperCase();
         let h = 0; for (const ch of String(s.id || s.name || '')) h = (h * 31 + ch.charCodeAt(0)) % 360;
         return `<span class="avatar avatar-ini" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.42)}px;background:hsl(${h} 65% 88%);color:hsl(${h} 45% 30%)">${escHtml(ini)}</span>`;
@@ -3286,6 +3342,7 @@
     }
 
     function showStudent(id) {
+        if (typeof avatarPop !== 'undefined') avatarPop.hide();
         const s = adminData.students.find(x => x.id === id); if (!s) return;
         const ev = evaluate(resultsOf(id));
         const cov = coverage(seenStatsFrom(resultsOf(id)));
@@ -3293,7 +3350,7 @@
         document.getElementById('admin-list-pane').classList.add('hidden'); pane.classList.remove('hidden');
         pane.innerHTML = `
             <div class="exam-banner">
-                ${avatarHtml(s, 48)}
+                ${avatarHtml(s, 48, true)}
                 <span class="flex flex-col leading-tight"><span class="text-xl font-black">${escHtml(s.name)}</span>${s.nameJa ? `<span class="text-sm opacity-80 japanese-text">${escHtml(s.nameJa)}</span>` : ''}</span>
                 <span class="text-sm opacity-80">${s.cohort ? `<span class="cohort-tag">Khóa ${escHtml(s.cohort)}</span> ` : ''}ID: ${escHtml(s.id)} · Ngày sinh: ${fmtDob(s.dob)}</span>${realBadge(s)}
                 <span class="flex-1"></span><button onclick="renderAdmin()">← Danh sách</button>
