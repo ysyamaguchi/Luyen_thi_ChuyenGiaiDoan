@@ -222,13 +222,44 @@
         /* Cuộn cả trang cho các tab Đề theo bộ / Thư viện / Từ vựng / Quản lý */
         body.page-scroll { height: auto; min-height: 100%; overflow-y: auto; overflow-x: hidden; }
         body.page-scroll .topbar { position: sticky; top: 0; z-index: 50; }
-        body.page-scroll #view-admin, body.page-scroll #view-exams, body.page-scroll #view-vocab,
+        body.page-scroll #view-sched, body.page-scroll #view-admin, body.page-scroll #view-exams, body.page-scroll #view-vocab,
         body.page-scroll #view-list, body.page-scroll #view-me { height: auto; min-height: calc(100vh - 64px); overflow: visible; }
         .questions-column, .bubble-grid { -webkit-overflow-scrolling: touch; }
         .lang-switch { display: inline-flex; border: 1.5px solid #e2e8f0; border-radius: 9999px; overflow: hidden; background: white; flex-shrink: 0; }
         .lang-switch button { padding: 4px 10px; font-size: 0.75rem; font-weight: 800; color: #64748b; background: white; }
         .lang-switch button.on { background: #2563eb; color: white; }
         html[lang="ja"] .vi-only { display: none; }
+        html:not([lang="ja"]) .ja-only { display: none; }
+        /* ---- Lịch học ---- */
+        .sched-legend { display: flex; flex-wrap: wrap; gap: 8px; }
+        .sc-chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 12px; border-radius: 10px; font-weight: 900; font-size: .9rem; border: 2px solid #e2e8f0; background: white; color: #0f172a; }
+        .sc-chip small { font-weight: 600; font-size: .72rem; color: #475569; }
+        button.sc-chip { cursor: pointer; } button.sc-chip.on { border-color: #2563eb; box-shadow: 0 0 0 3px #bfdbfe; }
+        .sc-study { background: #fef08a !important; } .sc-ot { background: #fff; } .sc-no { background: #f1f5f9 !important; color: #64748b; }
+        .sc-in { background: #f5a3f0 !important; } .sc-off { background: #fdba74 !important; } .sc-erase { background: #fff; color: #b91c1c; }
+        .sched-today { background: white; border: 2px solid #bfdbfe; border-radius: 14px; padding: 12px 16px; margin-bottom: 1rem; font-size: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .sched-add { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+        .sched-add input { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 7px 10px; font-weight: 700; background: white; }
+        .sched-month { background: white; border: 1.5px solid #e5e7eb; border-radius: 16px; margin-bottom: 1rem; overflow: hidden; }
+        .sched-mhead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; cursor: pointer; user-select: none; }
+        .sched-mhead:hover { background: #f8fafc; }
+        .sched-month.open .cohort-arrow { transform: rotate(90deg); }
+        .sched-scroll { overflow-x: auto; border-top: 1.5px solid #e5e7eb; -webkit-overflow-scrolling: touch; }
+        .sched-table { border-collapse: separate; border-spacing: 0; font-size: .8rem; min-width: 100%; }
+        .sched-table th, .sched-table td { border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; text-align: center; padding: 0; height: 40px; min-width: 38px; }
+        .sched-table th { background: #f8fafc; font-weight: 800; color: #334155; line-height: 1.1; padding: 4px 0; }
+        .sched-table th .wd { display: block; font-size: .65rem; font-weight: 700; color: #64748b; }
+        .sched-table th.red { background: #dc2626; color: white; } .sched-table th.red .wd { color: #fee2e2; }
+        .sched-table th.today { box-shadow: inset 0 -4px 0 #2563eb; }
+        .sched-table td.red { background: #fecaca; }
+        .sched-table td.sc { font-weight: 800; }
+        .sched-table .sched-name { position: sticky; left: 0; z-index: 2; background: white; text-align: left; padding: 4px 10px; min-width: 190px; box-shadow: 1px 0 0 #e2e8f0; }
+        .sched-table th.sched-name { background: #f8fafc; z-index: 3; }
+        .sched-table tr.is-me td.sched-name { background: #eff6ff; box-shadow: inset 4px 0 0 #2563eb, 1px 0 0 #e2e8f0; }
+        .sched-table.editable td.sc { cursor: cell; user-select: none; }
+        .sched-table.editable td.sc:hover { outline: 2px solid #2563eb; outline-offset: -2px; }
+        .sched-table.editable th:not(.sched-name):not(.red) { cursor: pointer; }
+        @media (max-width: 640px) { .sched-table .sched-name { min-width: 130px; } .sched-table .name-ja { display: none; } }
         @media (max-width: 640px) {
             .user-chip { gap: 5px; }
             .user-chip .lang-switch button { padding: 3px 6px; font-size: 0.68rem; }
@@ -275,6 +306,11 @@
         .photo-row { display: flex; align-items: center; gap: 14px; margin: 6px 0 4px; order: -1; }
         .adm-table td, .adm-table th { padding-left: 9px; padding-right: 9px; }
         .name-cell { min-width: 150px; }
+        #view-admin.adm-ro .admin-only { display: none !important; }
+        #view-admin.adm-ro .cohort-member { cursor: default; }
+        .cohort-member.is-me { background: #eff6ff; } .cohort-member.is-me td:first-child, .cohort-member.is-me td.me-first { box-shadow: inset 4px 0 0 #2563eb; }
+        .me-tag { font-size: 0.68rem; font-weight: 800; color: #1d4ed8; background: #dbeafe; border-radius: 9999px; padding: 1px 7px; margin-left: 6px; vertical-align: middle; }
+        .ro-date { font-weight: 700; color: #0f172a; margin-left: 4px; }
         .adm-wrap { max-width: 1760px; margin: 0 auto; padding: 2rem 1.5rem; }
         @media (max-width: 640px) { .adm-wrap { padding: 1rem .75rem; } }
         #admin-tbody .name-cell .font-semibold, #admin-tbody .name-ja { white-space: nowrap; }
@@ -420,6 +456,7 @@
         <div id="tab-list" class="tab-btn" onclick="switchTab('list')">📚 Thư Viện Câu Hỏi</div>
         <div id="tab-vocab" class="tab-btn" onclick="switchTab('vocab')">📖 Từ Vựng &amp; Ngữ Pháp</div>
         <div id="tab-me" class="tab-btn hidden" onclick="switchTab('me')">📈 Kết Quả Của Tôi</div>
+        <div id="tab-sched" class="tab-btn hidden" onclick="switchTab('sched')">📅 Lịch Học</div>
         <div id="tab-admin" class="tab-btn hidden" onclick="switchTab('admin')">👥 Quản Lý Học Viên</div>
     </div>
     <div class="user-chip">
@@ -474,24 +511,29 @@
     <div class="max-w-5xl mx-auto px-6 py-8" id="me-content"></div>
 </div>
 
+<!-- ===== LỊCH HỌC (theo khóa) ===== -->
+<div id="view-sched" class="hidden overflow-y-auto h-[calc(100vh-64px)] bg-slate-50">
+    <div class="adm-wrap" id="sched-content"></div>
+</div>
+
 <!-- ===== QUẢN LÝ HỌC VIÊN (chỉ admin) ===== -->
 <div id="view-admin" class="hidden overflow-y-auto h-[calc(100vh-64px)] bg-slate-50">
     <div class="adm-wrap">
         <div id="admin-list-pane">
             <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
                 <div>
-                    <h1 class="text-3xl font-black text-slate-800 border-l-8 border-blue-600 pl-4 uppercase">Quản lý học viên</h1>
+                    <h1 id="admin-title" class="text-3xl font-black text-slate-800 border-l-8 border-blue-600 pl-4 uppercase">Quản lý học viên</h1>
                     <p id="admin-server-status" class="text-sm text-slate-500 mt-1 pl-6"></p>
                 </div>
                 <div class="flex gap-2 flex-wrap">
                     <button class="adm-btn" onclick="adminReload()">↻ Tải lại</button>
-                    <button class="adm-btn" onclick="exportCsv()">⬇ Xuất CSV</button>
-                    <button class="adm-btn adm-btn-primary" onclick="toggleAddForm(true)">＋ Thêm học viên</button>
+                    <button class="adm-btn admin-only" onclick="exportCsv()">⬇ Xuất CSV</button>
+                    <button class="adm-btn adm-btn-primary admin-only" onclick="toggleAddForm(true)">＋ Thêm học viên</button>
                 </div>
             </div>
 
             <datalist id="cohort-list"></datalist>
-            <form id="add-form" class="adm-panel hidden" onsubmit="event.preventDefault(); submitAddStudent();">
+            <form id="add-form" class="adm-panel hidden admin-only" onsubmit="event.preventDefault(); submitAddStudent();">
                 <h2 class="text-lg font-black text-slate-800 mb-3">＋ Thêm học viên mới</h2>
                 <div class="adm-form-grid">
                     <div><label class="login-label" for="f-cohort">Khóa</label><input id="f-cohort" class="login-input" list="cohort-list" inputmode="numeric" placeholder="VD: 20"></div>
@@ -522,7 +564,7 @@
 
             <div class="adm-panel p-0 overflow-x-auto">
                 <table class="adm-table">
-                    <thead><tr><th>ID</th><th>Họ tên</th><th>Ngày sinh</th><th class="num">Lượt làm</th><th class="num">TB 5 lần gần nhất</th><th class="num">Cao nhất</th><th class="num">Đề đã đạt</th><th class="num">Đề được mở</th><th>Kết quả thi</th><th>Lần gần nhất</th><th>Đánh giá tiến độ</th><th></th></tr></thead>
+                    <thead><tr><th class="admin-only">ID</th><th>Họ tên</th><th class="admin-only">Ngày sinh</th><th class="num">Lượt làm</th><th class="num">TB 5 lần gần nhất</th><th class="num">Cao nhất</th><th class="num">Đề đã đạt</th><th class="num">Đề được mở</th><th>Kết quả thi</th><th>Lần gần nhất</th><th>Đánh giá tiến độ</th><th class="admin-only"></th></tr></thead>
                     <tbody id="admin-tbody"></tbody>
                 </table>
             </div>
@@ -1834,14 +1876,15 @@
 
     let currentTab = 'quiz';
     function switchTab(tab) {
-        if (tab === 'admin' && !(session && session.role === 'admin')) return;   // chỉ admin mới mở được
+        if ((tab === 'admin' || tab === 'sched') && !session) return;   // admin: quản lý; học viên: bảng tổng hợp chỉ xem
         if (tab === 'me') return;   // kết quả học tập chỉ admin xem (trong tab Quản lý học viên)
         if (tab === 'exams' && !(isAdmin() || allowedExams().length)) return;   // học viên chưa được mở đề nào
+        if (currentTab === 'sched' && tab !== 'sched' && typeof schedFlush === 'function') schedFlush();
         currentTab = tab;
         // ngoài tab Làm bài: cả trang cuộn tự nhiên (ổn định trên mọi trình duyệt điện thoại)
         document.body.classList.toggle('page-scroll', tab !== 'quiz');
         window.scrollTo(0, 0);
-        ['quiz', 'exams', 'list', 'vocab', 'me', 'admin'].forEach(t => {
+        ['quiz', 'exams', 'list', 'vocab', 'me', 'sched', 'admin'].forEach(t => {
             document.getElementById('view-' + t).classList.toggle('hidden', tab !== t);
             document.getElementById('tab-' + t).classList.toggle('active', tab === t);
         });
@@ -1852,6 +1895,7 @@
         if(tab === 'exams') { renderExamList(); refreshProfile(); }
         if(tab === 'me') renderMyResults(true);
         if(tab === 'admin') adminReload();
+        if(tab === 'sched') schedReload();
     }
 
     function startTimer() {
@@ -2738,7 +2782,7 @@
         set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
         del(k) { try { localStorage.removeItem(k); } catch (e) {} },
     };
-    const K_SESSION = 'lt_session', K_API = 'lt_api_url', K_CRED = 'lt_cred_', K_QUEUE = 'lt_queue_', K_CACHE = 'lt_mycache_', K_ADMIN_CACHE = 'lt_admin_cache';
+    const K_SESSION = 'lt_session', K_API = 'lt_api_url', K_CRED = 'lt_cred_', K_QUEUE = 'lt_queue_', K_CACHE = 'lt_mycache_', K_ADMIN_CACHE = 'lt_admin_cache', K_BOARD_CACHE = 'lt_board_';
     let session = null;          // { role: 'admin'|'student', user: {id,name,dob}, token, offline? }
     let adminData = { students: [], results: [], loadedAt: null };
 
@@ -2832,7 +2876,9 @@
         document.getElementById('login-screen').classList.add('hidden');
         const isAdmin = session.role === 'admin';
         document.getElementById('user-name').innerHTML = (isAdmin ? '🔑 ' : (session.user.photo ? avatarHtml(session.user, 24) + ' ' : '👤 ')) + escHtml(session.user.name);
-        document.getElementById('tab-admin').classList.toggle('hidden', !isAdmin);
+        document.getElementById('tab-admin').classList.remove('hidden');   // học viên: bảng tổng hợp (chỉ xem)
+        document.getElementById('tab-sched').classList.remove('hidden');
+        document.getElementById('tab-admin').textContent = isAdmin ? '👥 Quản Lý Học Viên' : '👥 Bảng Tổng Hợp';
         document.getElementById('tab-me').classList.add('hidden');   // học viên không xem tổng hợp kết quả
         if (!isAdmin) { adminData = { students: [], results: [], loadedAt: null }; }
         updateExamTabVisibility();
@@ -3101,20 +3147,26 @@
 
     // ---------- TAB "QUẢN LÝ HỌC VIÊN" (admin) ----------
     async function adminReload() {
-        const st = document.getElementById('admin-server-status');
+        const ok = await fetchBoard(document.getElementById('admin-server-status'));
+        if (ok !== false) renderAdmin();
+    }
+    // tải dữ liệu chung (admin: toàn bộ; học viên: khóa của mình) — dùng cho tab Quản lý / Bảng tổng hợp / Lịch học
+    async function fetchBoard(st) {
+        st = st || { textContent: '' };
         st.textContent = 'Đang tải dữ liệu từ máy chủ…';
+        const cacheKey = isAdmin() ? K_ADMIN_CACHE : K_BOARD_CACHE + session.user.id;
         try {
-            const r = await api('listAll');
+            const r = await api(isAdmin() ? 'listAll' : 'cohortBoard');
             if (!r.ok) throw new Error(r.error);
-            adminData = { students: r.students, results: r.results, cohorts: r.cohorts || [], loadedAt: new Date().toISOString() };
-            LS.set(K_ADMIN_CACHE, adminData);
+            adminData = { students: r.students, results: r.results, cohorts: r.cohorts || [], schedules: r.schedules || [], myCohort: r.myCohort || '', loadedAt: new Date().toISOString() };
+            LS.set(cacheKey, adminData);
             st.textContent = `🟢 Đã kết nối Google Sheets · cập nhật lúc ${fmtTime(adminData.loadedAt)}`;
         } catch (e) {
-            if (e.auth) { toast(e.message); doLogout(); return; }
-            const c = LS.get(K_ADMIN_CACHE, null); if (c) adminData = c;
+            if (e.auth) { toast(e.message); doLogout(); return false; }
+            const c = LS.get(cacheKey, null); if (c) adminData = c;
             st.textContent = `🔴 ${e.message}` + (c ? ` Đang hiển thị dữ liệu lưu lúc ${fmtTime(c.loadedAt)}.` : '');
         }
-        renderAdmin();
+        return true;
     }
 
     function resultsOf(id) { return adminData.results.filter(r => r.studentId === id); }
@@ -3123,11 +3175,14 @@
         if (typeof avatarPop !== 'undefined') avatarPop.hide();
         document.getElementById('admin-detail-pane').classList.add('hidden');
         document.getElementById('admin-list-pane').classList.remove('hidden');
+        const ro = !isAdmin();
+        document.getElementById('view-admin').classList.toggle('adm-ro', ro);
+        document.getElementById('admin-title').textContent = ro ? 'Bảng tổng hợp' : 'Quản lý học viên';
         const S = adminData.students, R = adminData.results;
         const evs = S.map(s => ({ s, ev: evaluate(resultsOf(s.id)) }));
         const tb = document.getElementById('admin-tbody');
         document.getElementById('cohort-list').innerHTML = cohortsOf(S).filter(c => c).map(c => `<option value="${escHtml(c)}">`).join('');
-        if (!S.length) { tb.innerHTML = '<tr><td colspan="12" class="text-center text-slate-400 py-8">Chưa có học viên. Bấm "＋ Thêm học viên" để bắt đầu.</td></tr>'; return; }
+        if (!S.length) { tb.innerHTML = `<tr><td colspan="12" class="text-center text-slate-400 py-8">${ro ? 'Chưa có dữ liệu.' : 'Chưa có học viên. Bấm "＋ Thêm học viên" để bắt đầu.'}</td></tr>`; return; }
         const open = LS.get(K_COHORT_OPEN, {});
         let html = '';
         cohortsOf(S).forEach(c => {
@@ -3137,7 +3192,7 @@
             const rs = grp.flatMap(x => resultsOf(x.s.id));
             const avg = rs.length ? rs.reduce((t, r) => t + pct(r), 0) / rs.length : null;
             const ready = grp.filter(x => x.ev.cls === 'eval-ready').length, weak = grp.filter(x => x.ev.cls === 'eval-weak').length;
-            const autoBtn = !c && grp.some(x => /\d+$/.test(x.s.id))
+            const autoBtn = !ro && !c && grp.some(x => /\d+$/.test(x.s.id))
                 ? `<button class="adm-btn adm-btn-sm" onclick="event.stopPropagation(); autoAssignCohorts()">⚡ Xếp khóa theo số cuối ID</button>` : '';
             html += `
             <tr class="cohort-row ${isOpen ? 'open' : ''}" onclick="toggleCohort('${escHtml(key)}')">
@@ -3153,21 +3208,259 @@
                         ${c ? realSummary(grp.map(x => x.s)) : ''}
                         <span class="flex-1"></span>${autoBtn}
                     </div>
-                    ${c ? cohortDates(c) : ''}
+                    ${c ? (ro ? cohortDatesRO(c) : cohortDates(c)) : ''}
                 </td>
             </tr>`;
             if (isOpen) html += grp.map(({ s, ev }) => `
-            <tr class="cohort-member" onclick="showStudent('${escHtml(s.id)}')">
-                <td class="font-bold text-blue-700">${escHtml(s.id)}</td><td><div class="name-cell">${avatarHtml(s, 34, true)}<div><div class="font-semibold">${escHtml(s.name)}</div>${s.nameJa ? `<div class="name-ja japanese-text">${escHtml(s.nameJa)}</div>` : ''}</div></div></td><td class="whitespace-nowrap">${fmtDob(s.dob)}</td>
+            <tr class="cohort-member${s.me ? ' is-me' : ''}" ${ro ? '' : `onclick="showStudent('${escHtml(s.id)}')"`}>
+                <td class="font-bold text-blue-700 admin-only">${escHtml(s.id)}</td><td class="me-first"><div class="name-cell">${avatarHtml(s, 34, true)}<div><div class="font-semibold">${escHtml(s.name)}${s.me ? '<span class="me-tag">Bạn</span>' : ''}</div>${s.nameJa ? `<div class="name-ja japanese-text">${escHtml(s.nameJa)}</div>` : ''}</div></div></td><td class="whitespace-nowrap admin-only">${fmtDob(s.dob)}</td>
                 <td class="num">${ev.n}</td><td class="num">${ev.avg5 === null ? '—' : ev.avg5.toFixed(0) + '%'}</td><td class="num">${ev.best === null ? '—' : ev.best.toFixed(0) + '%'}</td>
                 <td class="num">${ev.passedExams}/${EXAM_DATA.EXAMS.length}</td>
                 <td class="num">${(s.exams || []).length ? `<b class="text-blue-700">${(s.exams || []).length}</b>/${EXAM_DATA.EXAMS.length}` : '<span class="text-slate-400">ẩn</span>'}</td>
-                <td>${realResultCell(s)}</td>
+                <td>${ro ? (realBadge(s) || '<span class="text-slate-400">—</span>') : realResultCell(s)}</td>
                 <td class="whitespace-nowrap text-xs">${ev.last ? fmtTime(ev.last.time) + '<br><span class="text-slate-500">' + escHtml(ev.last.examId) + ' · ' + ev.last.score + '/' + ev.last.total + '</span>' : '—'}</td>
-                <td>${evalBadge(ev)}</td><td class="text-right"><span class="text-blue-600 font-bold text-xs whitespace-nowrap">Chi tiết ›</span></td>
+                <td>${evalBadge(ev)}</td><td class="text-right admin-only"><span class="text-blue-600 font-bold text-xs whitespace-nowrap">Chi tiết ›</span></td>
             </tr>`).join('');
         });
         tb.innerHTML = html;
+    }
+
+    // ---------- LỊCH HỌC (theo khóa, mỗi tháng 1 bảng) ----------
+    const SCHED_CODES = [
+        { c: '勉強', cls: 'sc-study', vi: 'Học' },
+        { c: '3', cls: 'sc-ot', vi: 'Tăng ca 3 tiếng' },
+        { c: '−', cls: 'sc-no', vi: 'Không tăng ca' },
+        { c: '振出', cls: 'sc-in', vi: 'Đi làm bù' },
+        { c: '振休', cls: 'sc-off', vi: 'Nghỉ bù' },
+    ];
+    const K_SCHED_OPEN = 'lt_sched_open', K_SCHED_COHORT = 'lt_sched_cohort';
+    let schedBrush = '勉強';
+    const schedTimers = {}, schedSaving = {};
+    function scCls(code) { const x = SCHED_CODES.find(k => k.c === code); return x ? x.cls : ''; }
+    function ymNow() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; }
+    function ymAdd(ym, n) { const [y, m] = ym.split('-').map(Number); const d = new Date(y, m - 1 + n, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; }
+    function ymLabel(ym) { const [y, m] = ym.split('-').map(Number); return `Tháng ${m}/${y}`; }
+    function daysIn(ym) { const [y, m] = ym.split('-').map(Number); return new Date(y, m, 0).getDate(); }
+    function weekday(ym, d) { const [y, m] = ym.split('-').map(Number); return new Date(y, m - 1, d).getDay(); }
+    const WD_VI = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'], WD_JA = ['日', '月', '火', '水', '木', '金', '土'];
+    function schedOf(c, ym) { return (adminData.schedules || []).find(x => x.cohort === c && x.month === ym); }
+    function isRedDay(sc, ym, d) { const w = weekday(ym, d); return w === 0 || w === 6 || (sc.holidays || []).includes(d); }
+    function schedCohorts() {
+        if (!isAdmin()) return adminData.myCohort ? [adminData.myCohort] : [];
+        return cohortsOf(adminData.students || []).filter(c => c);
+    }
+    function schedCurrentCohort() {
+        const list = schedCohorts(); if (!list.length) return '';
+        const saved = LS.get(K_SCHED_COHORT, '');
+        return list.includes(saved) ? saved : list[0];
+    }
+    function schedMonthOpen(c, ym, months) {
+        const open = LS.get(K_SCHED_OPEN, {}), k = c + '|' + ym;
+        if (k in open) return open[k];
+        const now = ymNow();
+        if (months.includes(now)) return ym === now;
+        const next = months.find(m => m > now);   // chưa có tháng này: mở tháng sắp tới gần nhất (hoặc tháng mới nhất)
+        return ym === (next || months[months.length - 1]);
+    }
+
+    let schedAutoScroll = false;
+    async function schedReload() {
+        await schedFlush();
+        schedAutoScroll = true;
+        const ok = await fetchBoard(document.getElementById('sched-status'));
+        if (ok !== false) renderSched();
+    }
+
+    function renderSched() {
+        const box = document.getElementById('sched-content'); if (!box) return;
+        const admin = isAdmin();
+        const cohorts = schedCohorts(), c = schedCurrentCohort();
+        let head = `
+            <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+                <div>
+                    <h1 class="text-3xl font-black text-slate-800 border-l-8 border-blue-600 pl-4 uppercase">Lịch học</h1>
+                    <p id="sched-status" class="text-sm text-slate-500 mt-1 pl-6">${document.getElementById('sched-status') ? document.getElementById('sched-status').innerHTML : ''}</p>
+                </div>
+                <div class="flex gap-2 flex-wrap items-center">
+                    ${admin && cohorts.length ? `<select class="adm-btn" onchange="LS.set(K_SCHED_COHORT, this.value); renderSched()">${cohorts.map(x => `<option value="${escHtml(x)}" ${x === c ? 'selected' : ''}>Khóa ${escHtml(x)}</option>`).join('')}</select>` : ''}
+                    <button class="adm-btn" onclick="schedReload()">↻ Tải lại</button>
+                </div>
+            </div>`;
+        if (!c) {
+            box.innerHTML = head + `<div class="adm-panel text-slate-500">${admin ? 'Chưa có khóa nào. Hãy xếp khóa cho học viên ở tab Quản lý học viên.' : 'Bạn chưa được xếp vào khóa nào.'}</div>`;
+            return;
+        }
+        const studs = (adminData.students || []).filter(s => (s.cohort || '') === c);
+        const months = (adminData.schedules || []).filter(x => x.cohort === c).map(x => x.month).sort();
+        // hôm nay (học viên)
+        let today = '';
+        const me = studs.find(s => s.me), now = new Date(), sNow = schedOf(c, ymNow());
+        if (!admin && me && sNow) {
+            const code = ((sNow.cells || {})[me.id] || {})[now.getDate()] || '';
+            const info = SCHED_CODES.find(k => k.c === code);
+            today = `<div class="sched-today">📌 Hôm nay <b>${now.getDate()}/${now.getMonth() + 1}</b>: ${code ? `<span class="sc-chip ${info.cls}">${escHtml(code)}</span> <span>${info.vi}</span>` : '<span class="text-slate-500">không có lịch</span>'}</div>`;
+        }
+        const legend = `<div class="sched-legend">${SCHED_CODES.map(k => admin
+            ? `<button type="button" class="sc-chip ${k.cls} ${schedBrush === k.c ? 'on' : ''}" onclick="schedBrush='${k.c}'; renderSched()" title="${k.vi}">${k.c}<small>${k.vi}</small></button>`
+            : `<span class="sc-chip ${k.cls}">${k.c}<small>${k.vi}</small></span>`).join('')}
+            ${admin ? `<button type="button" class="sc-chip sc-erase ${schedBrush === '' ? 'on' : ''}" onclick="schedBrush=''; renderSched()">⌫<small>Xóa ô</small></button>` : ''}
+            </div>
+            ${admin ? `<p class="text-xs text-slate-500 mt-2">Chọn loại ô ở trên rồi bấm (hoặc kéo chuột) vào lịch. Bấm lại ô đã có cùng loại để xóa. Bấm vào số ngày để đánh dấu ngày nghỉ.</p>` : ''}`;
+        const addBar = admin ? `
+            <div class="sched-add">
+                <input type="month" id="sched-new-month" value="${months.length ? ymAdd(months[months.length - 1], 1) : ymNow()}">
+                <button class="adm-btn adm-btn-primary" onclick="schedAddMonth('${escHtml(c)}')">＋ Thêm tháng</button>
+            </div>` : '';
+        const body = months.length ? months.slice().reverse().map(ym => schedMonthHtml(c, ym, studs, months)).join('')
+            : `<div class="adm-panel text-slate-500">${admin ? 'Chưa có lịch. Chọn tháng rồi bấm "＋ Thêm tháng".' : 'Chưa có lịch học.'}</div>`;
+        box.innerHTML = head + today + `<div class="adm-panel">${legend}</div>` + addBar + body;
+        if (schedAutoScroll) {   // tháng hiện tại: cuộn ngang tới hôm nay
+            schedAutoScroll = false;
+            const m = box.querySelector(`.sched-month[data-ym="${ymNow()}"]`), th = m && m.querySelector('th.today'), sc = m && m.querySelector('.sched-scroll');
+            if (th && sc) sc.scrollLeft = Math.max(0, th.offsetLeft - m.querySelector('th.sched-name').offsetWidth - 2 * th.offsetWidth);
+        }
+    }
+
+    function schedMonthHtml(c, ym, studs, months) {
+        const admin = isAdmin(), sc = schedOf(c, ym), n = daysIn(ym), open = schedMonthOpen(c, ym, months);
+        const k = escHtml(c), now = new Date(), isNow = ym === ymNow();
+        const me = studs.find(s => s.me);
+        let sum = '';
+        if (me) { const row = (sc.cells || {})[me.id] || {}; const st = Object.values(row).filter(v => v === '勉強').length; sum = `<span class="cohort-meta">Bạn có ${st} buổi học</span>`; }
+        else { const st = Object.values(sc.cells || {}).reduce((t, row) => t + Object.values(row).filter(v => v === '勉強').length, 0); sum = `<span class="cohort-meta">${st} buổi học</span>`; }
+        let html = `<div class="sched-month ${open ? 'open' : ''}" data-ym="${ym}">
+            <div class="sched-mhead" onclick="schedToggle('${k}', '${ym}')">
+                <span class="cohort-arrow">▶</span><span class="cohort-name">${ymLabel(ym)}</span>${isNow ? '<span class="day-chip soon">Tháng này</span>' : ''}${sum}
+                <span class="flex-1"></span>
+                ${admin ? `<button class="adm-btn adm-btn-sm" onclick="event.stopPropagation(); schedCopyPrev('${k}', '${ym}')">📋 Sao chép từ tháng trước</button>
+                <button class="adm-btn adm-btn-sm adm-btn-danger" onclick="event.stopPropagation(); schedDeleteMonth('${k}', '${ym}')">🗑</button>` : ''}
+            </div>`;
+        if (!open) return html + '</div>';
+        const days = Array.from({ length: n }, (_, i) => i + 1);
+        html += `<div class="sched-scroll"><table class="sched-table ${admin ? 'editable' : ''}"><thead><tr><th class="sched-name">Họ tên</th>${days.map(d => {
+            const w = weekday(ym, d), red = isRedDay(sc, ym, d), td = isNow && d === now.getDate();
+            return `<th class="${red ? 'red' : ''} ${td ? 'today' : ''}" ${admin && w !== 0 && w !== 6 ? `onclick="schedToggleHoliday('${k}', '${ym}', ${d})" title="Đánh dấu / bỏ ngày nghỉ"` : ''}>${d}<span class="wd"><span class="vi-only">${WD_VI[w]}</span><span class="ja-only">${WD_JA[w]}</span></span></th>`;
+        }).join('')}</tr></thead><tbody>`;
+        if (!studs.length) html += `<tr><td class="sched-name text-slate-400" colspan="${n + 1}">Khóa này chưa có học viên.</td></tr>`;
+        studs.forEach(s => {
+            const row = (sc.cells || {})[s.id] || {};
+            html += `<tr class="${s.me ? 'is-me' : ''}"><td class="sched-name"><div class="name-cell">${avatarHtml(s, 26, true)}<div><div class="font-semibold">${escHtml(s.name)}${s.me ? '<span class="me-tag">Bạn</span>' : ''}</div>${s.nameJa ? `<div class="name-ja japanese-text">${escHtml(s.nameJa)}</div>` : ''}</div></div></td>${days.map(d => {
+                const v = row[d] || '';
+                return `<td class="sc ${scCls(v)} ${isRedDay(sc, ym, d) ? 'red' : ''}" data-c="${k}" data-ym="${ym}" data-sid="${escHtml(s.id)}" data-d="${d}" data-noi18n>${escHtml(v)}</td>`;
+            }).join('')}</tr>`;
+        });
+        return html + '</tbody></table></div></div>';
+    }
+
+    function schedToggle(c, ym) {
+        const months = (adminData.schedules || []).filter(x => x.cohort === c).map(x => x.month).sort();
+        const open = LS.get(K_SCHED_OPEN, {}); open[c + '|' + ym] = !schedMonthOpen(c, ym, months); LS.set(K_SCHED_OPEN, open); renderSched();
+    }
+
+    // --- tô ô: chuột kéo được, điện thoại bấm từng ô ---
+    let schedPaint = null;   // { value }
+    function schedApply(td, value) {
+        const sc = schedOf(td.dataset.c, td.dataset.ym); if (!sc) return;
+        const sid = td.dataset.sid, d = td.dataset.d;
+        sc.cells = sc.cells || {}; const row = sc.cells[sid] = sc.cells[sid] || {};
+        if ((row[d] || '') === value) return;
+        if (value) row[d] = value; else delete row[d];
+        td.textContent = value;
+        SCHED_CODES.forEach(k => td.classList.remove(k.cls)); if (value) td.classList.add(scCls(value));
+        schedQueueSave(sc);
+    }
+    function schedCellFrom(e) { const t = e.target.closest && e.target.closest('.sched-table.editable td.sc'); return t; }
+    document.addEventListener('pointerdown', e => {
+        const td = schedCellFrom(e); if (!td || !isAdmin()) return;
+        const cur = td.textContent.trim();
+        const value = schedBrush && cur === schedBrush ? '' : schedBrush;   // bấm lại cùng loại → xóa
+        if (e.pointerType === 'mouse') { e.preventDefault(); schedPaint = { value }; schedApply(td, value); }
+        else schedPaint = { value, touch: true, td, x: e.clientX, y: e.clientY };
+    });
+    document.addEventListener('pointerover', e => {
+        if (!schedPaint || schedPaint.touch) return;
+        const td = schedCellFrom(e); if (td) schedApply(td, schedPaint.value);
+    });
+    document.addEventListener('pointerup', e => {
+        if (schedPaint && schedPaint.touch) {
+            // chạm (không phải vuốt cuộn) → tô 1 ô
+            if (Math.abs(e.clientX - schedPaint.x) < 10 && Math.abs(e.clientY - schedPaint.y) < 10) schedApply(schedPaint.td, schedPaint.value);
+        }
+        schedPaint = null;
+    });
+    document.addEventListener('pointercancel', () => { schedPaint = null; });
+
+    function schedSetStatus(t) { const el = document.getElementById('sched-status'); if (el) el.textContent = t; }
+    function schedQueueSave(sc) {
+        const key = sc.cohort + '|' + sc.month;
+        clearTimeout(schedTimers[key]);
+        schedSetStatus('Đang lưu…');
+        schedTimers[key] = setTimeout(() => schedSave(sc), 800);
+    }
+    async function schedSave(sc) {
+        const key = sc.cohort + '|' + sc.month; delete schedTimers[key];
+        try {
+            const p = api('saveSchedule', { schedule: { cohort: sc.cohort, month: sc.month, cells: sc.cells || {}, holidays: sc.holidays || [] } });
+            schedSaving[key] = p;
+            const r = await p;
+            if (!r.ok) throw new Error(r.error);
+            LS.set(K_ADMIN_CACHE, adminData);
+            if (!Object.keys(schedTimers).length) schedSetStatus('✓ Đã lưu lúc ' + fmtTime(new Date().toISOString()));
+        } catch (e) { schedSetStatus('🔴 Chưa lưu được: ' + e.message); toast('Chưa lưu được lịch: ' + e.message); }
+        finally { delete schedSaving[key]; }
+    }
+    async function schedFlush() {
+        const keys = Object.keys(schedTimers);
+        keys.forEach(key => { clearTimeout(schedTimers[key]); const [c, m] = key.split('|'); const sc = schedOf(c, m); if (sc) schedSave(sc); });
+        await Promise.all(Object.values(schedSaving));
+    }
+
+    function schedToggleHoliday(c, ym, d) {
+        const sc = schedOf(c, ym); if (!sc) return;
+        const h = new Set(sc.holidays || []); h.has(d) ? h.delete(d) : h.add(d); sc.holidays = [...h].sort((a, b) => a - b);
+        renderSched(); schedQueueSave(sc);
+    }
+    async function schedAddMonth(c) {
+        const ym = (document.getElementById('sched-new-month').value || '').slice(0, 7);
+        if (!/^\d{4}-\d{2}$/.test(ym)) return alert('Hãy chọn tháng.');
+        if (schedOf(c, ym)) return alert('Tháng này đã có lịch.');
+        const sc = { cohort: c, month: ym, cells: {}, holidays: [] };
+        (adminData.schedules = adminData.schedules || []).push(sc);
+        const open = LS.get(K_SCHED_OPEN, {}); open[c + '|' + ym] = true; LS.set(K_SCHED_OPEN, open);
+        renderSched(); await schedSave(sc);
+    }
+    async function schedDeleteMonth(c, ym) {
+        if (!confirm(`Xóa lịch ${ymLabel(ym)} của khóa ${c}?`)) return;
+        try {
+            const r = await api('deleteSchedule', { cohort: c, month: ym });
+            if (!r.ok) return alert(r.error);
+            clearTimeout(schedTimers[c + '|' + ym]); delete schedTimers[c + '|' + ym];
+            adminData.schedules = (adminData.schedules || []).filter(x => !(x.cohort === c && x.month === ym));
+            LS.set(K_ADMIN_CACHE, adminData); renderSched(); toast('Đã xóa lịch');
+        } catch (e) { alert(e.message); }
+    }
+    // sao chép theo thứ trong tuần: thứ Hai thứ 1 của tháng mới ← thứ Hai thứ 1 của tháng trước…
+    function schedCopyPrev(c, ym) {
+        const prevYm = ymAdd(ym, -1), prev = schedOf(c, prevYm), sc = schedOf(c, ym);
+        if (!prev) return alert(`Chưa có lịch ${ymLabel(prevYm)} để sao chép.`);
+        const filled = Object.values(sc.cells || {}).some(r => Object.keys(r).length);
+        if (filled && !confirm(`${ymLabel(ym)} đã có dữ liệu. Ghi đè bằng lịch ${ymLabel(prevYm)}?`)) return;
+        const occ = (m, w) => { const out = []; for (let d = 1; d <= daysIn(m); d++) if (weekday(m, d) === w) out.push(d); return out; };
+        const cells = {};
+        Object.keys(prev.cells || {}).forEach(sid => {
+            const src = prev.cells[sid], row = {};
+            for (let d = 1; d <= daysIn(ym); d++) {
+                if (isRedDay(sc, ym, d)) continue;
+                const w = weekday(ym, d), idx = occ(ym, w).indexOf(d), pd = occ(prevYm, w);
+                const from = pd[Math.min(idx, pd.length - 1)];
+                const v = isRedDay(prev, prevYm, from) ? '' : src[from];
+                if (v && v !== '振出' && v !== '振休') row[d] = v;
+            }
+            if (Object.keys(row).length) cells[sid] = row;
+        });
+        sc.cells = cells;
+        const open = LS.get(K_SCHED_OPEN, {}); open[c + '|' + ym] = true; LS.set(K_SCHED_OPEN, open);
+        renderSched(); schedQueueSave(sc); toast(`Đã sao chép từ ${ymLabel(prevYm)} (theo thứ trong tuần)`);
     }
 
     // ---------- ẢNH HỌC VIÊN ----------
@@ -3291,6 +3584,14 @@
             <label>🔁 Ngày thi lại <input type="date" value="${escHtml(ci.retakeDate || '')}" onchange="saveCohortDate('${k}', 'retakeDate', this.value)"></label>${dayChip(ci.retakeDate)}
         </div>`;
     }
+    function cohortDatesRO(c) {
+        const ci = cohortInfo(c);
+        if (!ci.examDate && !ci.retakeDate) return '';
+        return `<div class="cohort-dates">
+            ${ci.examDate ? `<label>📅 Ngày thi chính <span class="ro-date">${escHtml(ci.examDate.replace(/-/g, '/'))}</span></label>${dayChip(ci.examDate)}` : ''}
+            ${ci.retakeDate ? `<label>🔁 Ngày thi lại <span class="ro-date">${escHtml(ci.retakeDate.replace(/-/g, '/'))}</span></label>${dayChip(ci.retakeDate)}` : ''}
+        </div>`;
+    }
     async function saveCohortDate(c, field, value) {
         const ci = { ...cohortInfo(c) }; ci[field] = value;
         try {
@@ -3342,6 +3643,7 @@
     }
 
     function showStudent(id) {
+        if (!isAdmin()) return;   // học viên không xem chi tiết
         if (typeof avatarPop !== 'undefined') avatarPop.hide();
         const s = adminData.students.find(x => x.id === id); if (!s) return;
         const ev = evaluate(resultsOf(id));
@@ -3652,7 +3954,14 @@
     const I18N_JA = {
   // ---- thanh tab / chung
   "Làm Bài Kiểm Tra": "テスト", "Đề Thi Theo Bộ": "過去問セット", "Thư Viện Câu Hỏi": "問題集", "Từ Vựng & Ngữ Pháp": "語彙・文法",
-  "Kết Quả Của Tôi": "自分の成績", "Quản Lý Học Viên": "実習生管理", "Thoát": "ログアウト", "Đăng xuất": "ログアウト",
+  "Kết Quả Của Tôi": "自分の成績", "Quản Lý Học Viên": "実習生管理", "Bảng Tổng Hợp": "成績一覧", "Lịch Học": "勉強スケジュール", "Hôm nay": "今日", "Lịch học": "勉強スケジュール",
+  "Học": "勉強", "Tăng ca 3 tiếng": "残業3時間", "Không tăng ca": "残業なし", "Đi làm bù": "振替出勤", "Nghỉ bù": "振替休日", "Xóa ô": "消去",
+  "Thêm tháng": "月を追加", "Sao chép từ tháng trước": "前月からコピー", "Tháng này": "今月", "Khóa này chưa có học viên.": "この期生にはまだ実習生がいません。",
+  "Chưa có lịch học.": "スケジュールはまだありません。", "không có lịch": "予定なし", "Bạn chưa được xếp vào khóa nào.": "期生がまだ設定されていません。",
+  "Chọn loại ô ở trên rồi bấm (hoặc kéo chuột) vào lịch. Bấm lại ô đã có cùng loại để xóa. Bấm vào số ngày để đánh dấu ngày nghỉ.": "上の種類を選んでから、表をクリック（またはドラッグ）して入力します。同じ種類のマスをもう一度クリックすると消去。日付をクリックすると休日を設定します。",
+  "Chưa có lịch. Chọn tháng rồi bấm \"＋ Thêm tháng\".": "スケジュールがありません。月を選んで「＋ 月を追加」を押してください。",
+  "Chưa có khóa nào. Hãy xếp khóa cho học viên ở tab Quản lý học viên.": "期生がありません。実習生管理タブで期生を設定してください。",
+  "Đánh dấu / bỏ ngày nghỉ": "休日の設定／解除", "Đang lưu…": "保存中…", "Hãy chọn tháng.": "月を選んでください。", "Tháng này đã có lịch.": "この月のスケジュールはすでにあります。", "Đã xóa lịch": "スケジュールを削除しました", "Bảng tổng hợp": "成績一覧", "Bạn": "あなた", "Chưa có dữ liệu.": "データがありません。", "Thoát": "ログアウト", "Đăng xuất": "ログアウト",
   "Quản trị viên": "管理者", "Đã đồng bộ": "同期済み", "Đang ngoại tuyến": "オフライン",
   // ---- đăng nhập
   "Luyện thi Chuyển giai đoạn": "技能検定 学科試験対策", "Đăng nhập để làm bài & lưu kết quả": "ログインして受験・結果を保存",
@@ -3757,6 +4066,14 @@
   "Học viên sẽ không làm đề này được nữa. Kết quả đã làm vẫn được giữ": "実習生はこのセットを受験できなくなります。受験済みの結果は残ります"
 };
     const I18N_PATTERNS = [
+  [/^Tháng (\d+)\/(\d+)$/, '$2年$1月'],
+  [/^Bạn có (\d+) buổi học$/, '勉強 $1回'], [/^(\d+) buổi học$/, '勉強 合計$1回'],
+  [/^Đã lưu lúc (.+)$/, '保存しました $1'], [/^Chưa lưu được: (.+)$/, '保存できませんでした：$1'],
+  [/^Chưa lưu được lịch: (.+)$/, 'スケジュールを保存できませんでした：$1'],
+  [/^Đã sao chép từ Tháng (\d+)\/(\d+) \(theo thứ trong tuần\)$/, '$2年$1月からコピーしました（曜日に合わせて）'],
+  [/^Chưa có lịch Tháng (\d+)\/(\d+) để sao chép\.$/, '$2年$1月のスケジュールがないためコピーできません。'],
+  [/^Tháng (\d+)\/(\d+) đã có dữ liệu\. Ghi đè bằng lịch Tháng (\d+)\/(\d+)\?$/, '$2年$1月にはすでにデータがあります。$4年$3月の内容で上書きしますか？'],
+  [/^Xóa lịch Tháng (\d+)\/(\d+) của khóa (.+)\?$/, '$3期生の$2年$1月のスケジュールを削除しますか？'],
   [/^Đợt (\d)$/, '$1回目'],
   [/^Đợt (\d) —$/, '$1回目 —'],
   [/^Đậu (\d+)$/, '合格 $1'], [/^Chờ thi lại (\d+)$/, '再受験待ち $1'], [/^Rớt (\d+)$/, '不合格 $1'],
