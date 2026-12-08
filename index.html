@@ -175,7 +175,9 @@
         .ev-gates span { font-size: .72rem; font-weight: 700; border-radius: 9999px; padding: 3px 10px; }
         .ev-gates .ok { background: #dcfce7; color: #15803d; } .ev-gates .no { background: #f1f5f9; color: #64748b; }
         .ev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
-        .ev-crit { border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 10px 12px; font-size: .85rem; }
+        .res-off td { opacity: .55; } .res-off td:last-child { opacity: 1; }
+        .res-tag { font-size: .7rem; font-weight: 800; border-radius: 9999px; padding: 2px 8px; } .res-tag.on { background: #dcfce7; color: #15803d; } .res-tag.off { background: #e2e8f0; color: #475569; } .res-tag.auto { background: #fef3c7; color: #92400e; }
+        .ev-crit.is-ok { border-color: #bbf7d0; background: #f0fdf4; } .ev-crit { border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 10px 12px; font-size: .85rem; }
         .ev-bar { height: 8px; background: #f1f5f9; border-radius: 9999px; overflow: hidden; margin: 6px 0 4px; } .ev-bar i { display: block; height: 100%; border-radius: 9999px; }
         #hist-modal { position: fixed; inset: 0; z-index: 300; background: rgba(15,23,42,.45); display: none; align-items: center; justify-content: center; }
         #hist-modal.show { display: flex; }
@@ -2071,7 +2073,10 @@
     function submitQuiz(force = false) {
         if(!force && Object.keys(answers).length < currentQuiz.length) {
             const count = currentQuiz.length - Object.keys(answers).length;
-            if(!confirm(`Bạn còn ${count} câu chưa chọn. Vẫn muốn nộp bài?`)) return;
+            const msg = count >= Math.ceil(currentQuiz.length / 2)
+                ? `Bạn còn ${count} câu chưa chọn. Bài bỏ trống từ một nửa số câu trở lên sẽ không được tính vào đánh giá. Vẫn muốn nộp bài?`
+                : `Bạn còn ${count} câu chưa chọn. Vẫn muốn nộp bài?`;
+            if(!confirm(msg)) return;
         }
 
         isSubmitted = true;
@@ -3040,8 +3045,9 @@
             rid: session.user.id + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7),
             time: new Date().toISOString(), mode: quizMode.type, examId: quizMode.type === 'exam' ? quizMode.id : 'Ngẫu nhiên',
             score, total, pass: score >= Math.ceil(total * 0.85), durationSec: Math.max(0, 900 - timeLeft), wrong,
-            seen: currentQuiz.map(qkey),   // các câu đã gặp → lần sau ưu tiên câu khác
+            seen: currentQuiz.filter((q, i) => answers[i] !== undefined).map(qkey),   // chỉ tính câu đã trả lời là "đã gặp"
         };
+        if (!Object.keys(answers).length) { toast('Bài không trả lời câu nào nên không được lưu.'); return; }
         const q = LS.get(queueKey(), []); q.push(rec); LS.set(queueKey(), q);
         updateSyncDot(); syncQueue();
     }
@@ -3133,14 +3139,23 @@
         return hist;
     }
 
-    const EVAL_W = { score: 0.15, cover: 0.25, fix: 0.25, practice: 0.35 };   // trọng số "độ sẵn sàng"
-    const PRACTICE_TARGET = 20;   // số lượt làm bài coi là đủ luyện tập
+    // 7 tiêu chí đánh giá — trọng số (tổng 100) và mốc xếp mức theo Độ sẵn sàng
+    const EVAL_W = { exams: 20, avg20: 15, last10: 15, cover: 15, still: 15, repeat: 10, practice: 10 };
+    const EVAL_LEVEL = { ready: 90, good: 70, up: 45 };
+    const PRACTICE_TARGET = 50;   // số lượt làm bài coi là đủ luyện tập
+
+    // Lượt làm KHÔNG tính vào đánh giá: admin đã loại, hoặc bỏ trống từ một nửa số câu trở lên (bỏ dở / sơ ý nộp)
+    function skipCount(r) { return (r.wrong || []).filter(w => w.skip).length; }
+    function isAutoAbandoned(r) { return Number(r.total) > 0 && skipCount(r) >= Math.ceil(Number(r.total) / 2); }
+    function isCounted(r) { return !r.excluded && !isAutoAbandoned(r); }
 
     function evaluate(results) {
         normResults(results);
+        const excludedN = results.filter(r => !isCounted(r)).length;
+        results = results.filter(isCounted);
         const rs = [...results].sort((a, b) => String(a.time).localeCompare(String(b.time)));
         const n = rs.length;
-        const base = { n, avg5: null, best: null, passedExams: 0, label: 'Chưa làm bài', cls: 'eval-none', icon: '⚪', text: 'Học viên chưa làm bài kiểm tra nào.', weak: [], last: null, trend: null, bestByExam: {}, hist: {}, m: null, ready: 0 };
+        const base = { excludedN, n, avg5: null, best: null, passedExams: 0, label: 'Chưa làm bài', cls: 'eval-none', icon: '⚪', text: 'Học viên chưa làm bài kiểm tra nào.', weak: [], last: null, trend: null, bestByExam: {}, hist: {}, m: null, ready: 0 };
         if (!n) return base;
         const last5 = rs.slice(-5), last3 = rs.slice(-3);
         const avg = a => a.reduce((s, r) => s + pct(r), 0) / a.length;
@@ -3165,7 +3180,6 @@
         m.coverPct = m.bank ? m.bankSeen / m.bank * 100 : 0;
         m.fixPct = m.wrong ? m.fixed / m.wrong * 100 : 100;
         m.practicePct = Math.min(n, PRACTICE_TARGET) / PRACTICE_TARGET * 100;
-        const ready = EVAL_W.score * avg5 + EVAL_W.cover * m.coverPct + EVAL_W.fix * m.fixPct + EVAL_W.practice * m.practicePct;
 
         // hạng mục hay sai: chỉ tính các câu VẪN đang sai
         const catOf = {}; rs.forEach(r => (r.wrong || []).forEach(w => { catOf[w.h || k90(w.q)] = w.cat || 'Khác'; }));
@@ -3173,23 +3187,28 @@
         keys.forEach(k => { const h = hist[k]; if (h[h.length - 1] === 0) { const c = catOf[k] || 'Khác'; catCount[c] = (catCount[c] || 0) + 1; } });
         const weak = Object.entries(catCount).sort((a, b) => b[1] - a[1]).map(([cat, c]) => ({ cat, c, share: c / Math.max(1, m.still) }));
 
-        // --- điều kiện "Sẵn sàng thi" ---
-        const avgN = k => n >= k ? avg(rs.slice(-k)) : null;
-        const avg10 = avgN(10), avg20 = avgN(20);
+        // --- 7 tiêu chí: mỗi tiêu chí chấm mức hoàn thành 0–1, nhân trọng số → Độ sẵn sàng ---
+        const k20 = Math.min(n, 20), avg20 = avg(rs.slice(-k20));
+        const last10 = rs.slice(-10), ok10 = last10.filter(r => pct(r) >= 90).length;
         const examsDone = EXAM_DATA.EXAMS.filter(e => bestByExam[e.id] && bestByExam[e.id].pass).length, examsAll = EXAM_DATA.EXAMS.length;
-        const gates = [
-            { ok: examsDone >= examsAll, t: `Đạt tất cả các đề theo bộ (${examsDone}/${examsAll})` },
-            { ok: avg20 !== null && avg20 >= 90, t: 'Điểm TB 20 lần gần nhất ≥ 90%' },
-            { ok: n >= 10 && rs.slice(-10).every(r => pct(r) >= 90), t: '10 lần gần nhất lần nào cũng ≥ 90%' },
-            { ok: m.bankSeen >= m.bank, t: 'Đã gặp toàn bộ câu trong thư viện' },
-            { ok: m.still <= 3, t: 'Tối đa 3 câu sai chưa làm đúng lại' },
-            { ok: m.repeatStill === 0, t: 'Không còn câu sai lặp lại chưa sửa' },
-            { ok: ready >= 90, t: 'Độ sẵn sàng ≥ 90' },
+        const clamp = x => Math.max(0, Math.min(1, x));
+        const crit = [
+            { key: 'exams', t: 'Đạt tất cả các đề theo bộ', p: examsAll ? examsDone / examsAll : 1, ok: examsDone >= examsAll, sub: `Đã đạt ${examsDone}/${examsAll} đề` },
+            { key: 'avg20', t: 'Điểm TB 20 lần gần nhất ≥ 90%', p: clamp(avg20 / 90) * (k20 / 20), ok: n >= 20 && avg20 >= 90, sub: `TB ${avg20.toFixed(0)}% · ${k20}/20 lần` },
+            { key: 'last10', t: '10 lần gần nhất lần nào cũng ≥ 90%', p: ok10 / 10, ok: ok10 >= 10, sub: `${ok10}/10 lần ≥ 90%` },
+            { key: 'cover', t: 'Gặp toàn bộ câu trong thư viện', p: m.bank ? m.bankSeen / m.bank : 1, ok: m.bankSeen >= m.bank, sub: `Đã gặp ${m.bankSeen}/${m.bank} câu` },
+            { key: 'still', t: 'Tối đa 3 câu sai chưa làm đúng lại', p: clamp(1 - Math.max(0, m.still - 3) * 0.1), ok: m.still <= 3, sub: `Còn ${m.still} câu sai chưa sửa` },
+            { key: 'repeat', t: 'Không còn câu sai lặp lại chưa sửa', p: clamp(1 - m.repeatStill * 0.2), ok: m.repeatStill === 0, sub: `Còn ${m.repeatStill} câu sai lặp lại chưa sửa` },
+            { key: 'practice', t: 'Luyện tập', p: Math.min(n, PRACTICE_TARGET) / PRACTICE_TARGET, ok: n >= PRACTICE_TARGET, sub: `${n}/${PRACTICE_TARGET} lượt làm bài` },
         ];
+        crit.forEach(c => c.w = EVAL_W[c.key]);
+        const wSum = crit.reduce((t, c) => t + c.w, 0) || 1;
+        const ready = crit.reduce((t, c) => t + c.p * c.w, 0) / wSum * 100;
+        const gates = crit;
         let label, cls, icon;
-        if (gates.every(g => g.ok)) { label = 'Sẵn sàng thi'; cls = 'eval-ready'; icon = '🟢'; }
-        else if (n >= 10 && avg10 >= 85 && m.coverPct >= 80 && m.still <= 10 && m.repeatStill <= 2 && ready >= 70) { label = 'Khá — sắp đạt'; cls = 'eval-good'; icon = '🔵'; }
-        else if (avg5 >= 75 || (trend !== null && trend >= 10) || (n < 5 && avg5 >= 65)) { label = 'Đang tiến bộ'; cls = 'eval-up'; icon = '🟡'; }
+        if (ready >= EVAL_LEVEL.ready && crit.slice(0, 6).every(c => c.ok)) { label = 'Sẵn sàng thi'; cls = 'eval-ready'; icon = '🟢'; }
+        else if (ready >= EVAL_LEVEL.good) { label = 'Khá — sắp đạt'; cls = 'eval-good'; icon = '🔵'; }
+        else if (ready >= EVAL_LEVEL.up) { label = 'Đang tiến bộ'; cls = 'eval-up'; icon = '🟡'; }
         else { label = 'Cần kèm thêm'; cls = 'eval-weak'; icon = '🔴'; }
 
         const totalExams = EXAM_DATA.EXAMS.length;
@@ -3206,23 +3225,18 @@
         else if (cls === 'eval-ready' && passedExams < totalExams) parts.push('Nên làm nốt các đề theo bộ còn lại.');
         if (cls === 'eval-weak') parts.push('Nên ôn lại Thư viện câu hỏi & Từ vựng trước khi làm đề tiếp.');
         return { n, avg5, best: Math.max(...rs.map(pct)), passedExams, label, cls, icon, text: parts.map(x => `<span>${x}</span>`).join(' '),
-            weak, last: rs[n - 1], trend, bestByExam, sorted: rs, hist, m, ready, gates };
+            weak, last: rs[n - 1], trend, bestByExam, sorted: rs, hist, m, ready, gates, excludedN };
     }
-    // Bảng chi tiết đánh giá: 4 tiêu chí + điều kiện sẵn sàng thi
+    // Bảng chi tiết đánh giá: 7 tiêu chí có trọng số → Độ sẵn sàng
     function evalBreakdown(ev) {
-        if (!ev.m) return '';
-        const m = ev.m;
-        const bar = (label, v, sub, w) => `<div class="ev-crit"><div class="flex justify-between gap-2"><span class="font-bold text-slate-700">${label}</span><span class="font-black">${v.toFixed(0)}%</span></div>
-            <div class="ev-bar"><i style="width:${Math.max(2, Math.min(100, v)).toFixed(0)}%;background:${v >= 85 ? '#16a34a' : v >= 60 ? '#2563eb' : '#f59e0b'}"></i></div>
-            <div class="text-xs text-slate-500">${sub}</div><div class="text-[10px] text-slate-400">Trọng số ${Math.round(w * 100)}%</div></div>`;
+        if (!ev.m || !ev.gates) return '';
+        const row = (c, i) => { const v = c.p * 100;
+            return `<div class="ev-crit ${c.ok ? 'is-ok' : ''}"><div class="flex justify-between gap-2"><span class="font-bold text-slate-700">${c.ok ? '✓' : '✗'} ${i + 1}. <span>${c.t}</span></span><span class="font-black whitespace-nowrap">${(c.p * c.w).toFixed(1)}<small class="text-slate-400">/${c.w}</small></span></div>
+            <div class="ev-bar"><i style="width:${Math.max(2, Math.min(100, v)).toFixed(0)}%;background:${c.ok ? '#16a34a' : v >= 60 ? '#2563eb' : '#f59e0b'}"></i></div>
+            <div class="text-xs text-slate-500">${c.sub}</div></div>`; };
         return `<div class="ev-head"><div><div class="text-xs font-bold text-slate-500 uppercase">Độ sẵn sàng</div><div class="ev-ready">${ev.ready.toFixed(0)}<small>/100</small></div></div>
-                <div class="ev-gates">${ev.gates.map(g => `<span class="${g.ok ? 'ok' : 'no'}">${g.ok ? '✓' : '✗'} ${g.t}</span>`).join('')}</div></div>
-            <div class="ev-grid">
-                ${bar('Điểm gần đây', ev.avg5, `TB 5 lần gần nhất`, EVAL_W.score)}
-                ${bar('Độ phủ câu hỏi', m.coverPct, `Đã gặp ${m.bankSeen}/${m.bank} câu`, EVAL_W.cover)}
-                ${bar('Sửa câu sai', m.fixPct, m.wrong ? `Sửa được ${m.fixed}/${m.wrong} câu · ${m.repeatStill} câu sai lặp lại chưa sửa` : 'Chưa sai câu nào', EVAL_W.fix)}
-                ${bar('Luyện tập', m.practicePct, `${ev.n}/${PRACTICE_TARGET} lượt làm bài`, EVAL_W.practice)}
-            </div>`;
+                <div class="text-xs text-slate-500 flex-1"><span>🟢 Sẵn sàng thi: từ ${EVAL_LEVEL.ready} và đạt đủ tiêu chí 1–6</span> · <span>🔵 Khá: từ ${EVAL_LEVEL.good}</span> · <span>🟡 Đang tiến bộ: từ ${EVAL_LEVEL.up}</span> · <span>🔴 Cần kèm thêm: dưới ${EVAL_LEVEL.up}</span></div></div>
+            <div class="ev-grid">${ev.gates.map(row).join('')}</div>`;
     }
     function evalBadge(ev, withScore) { return `<span class="eval-badge ${ev.cls}">${ev.icon} ${ev.label}</span>${withScore && ev.m ? `<div class="text-[11px] text-slate-500 mt-1 whitespace-nowrap">Sẵn sàng ${ev.ready.toFixed(0)}/100 · ${ev.m.still} câu sai chưa sửa</div>` : ''}`; }
 
@@ -3307,11 +3321,37 @@
     }
     function resultsTable(rs, opts = {}) {
         if (!rs.length) return '<p class="text-sm text-slate-400 p-4">Chưa có kết quả.</p>';
-        return `<table class="adm-table"><thead><tr><th>Thời gian</th><th>Đề</th><th class="num">Điểm</th><th>Kết quả</th><th class="num">Thời gian làm</th><th>Câu sai</th></tr></thead><tbody>
-            ${[...rs].reverse().map(r => `<tr style="cursor:default"><td class="whitespace-nowrap">${fmtTime(r.time)} ${r._pending ? '<span class="pending-pill">chờ gửi</span>' : ''}</td>
+        const adm = opts.admin;
+        return `<table class="adm-table"><thead><tr><th>Thời gian</th><th>Đề</th><th class="num">Điểm</th><th>Kết quả</th><th class="num">Thời gian làm</th><th>Câu sai</th>${adm ? '<th>Đánh giá</th>' : ''}</tr></thead><tbody>
+            ${[...rs].reverse().map(r => `<tr style="cursor:default" class="${adm && !isCounted(r) ? 'res-off' : ''}"><td class="whitespace-nowrap">${fmtTime(r.time)} ${r._pending ? '<span class="pending-pill">chờ gửi</span>' : ''}</td>
                 <td class="font-bold">${escHtml(r.examId)}</td><td class="num font-bold">${r.score}/${r.total}</td>
                 <td><span class="pass-pill ${r.pass ? 'y' : 'n'}">${r.pass ? 'ĐẠT' : 'CHƯA ĐẠT'}</span></td><td class="num">${fmtDur(r.durationSec)}</td>
-                <td class="text-xs text-slate-500">${(r.wrong || []).map(w => w.n).join(', ') || '—'}</td></tr>`).join('')}</tbody></table>`;
+                <td class="text-xs text-slate-500">${(r.wrong || []).map(w => w.n).join(', ') || '—'}${skipCount(r) ? ` <span class="text-slate-400">(${skipCount(r)} câu bỏ trống)</span>` : ''}</td>${adm ? `<td class="whitespace-nowrap">${resActions(adm, r)}</td>` : ''}</tr>`).join('')}</tbody></table>`;
+    }
+    function resActions(sid, r) {
+        const rid = escHtml(r.rid || '');
+        if (!r.rid) return '';
+        const state = r.excluded ? '<span class="res-tag off">Đã loại</span>' : isAutoAbandoned(r) ? '<span class="res-tag auto">Bỏ dở · tự bỏ qua</span>' : '<span class="res-tag on">Được tính</span>';
+        const btn = isAutoAbandoned(r) && !r.excluded ? '' : `<button class="adm-btn adm-btn-sm" onclick="setResultExcluded('${escHtml(sid)}', '${rid}', ${!r.excluded})">${r.excluded ? 'Tính lại' : 'Không tính'}</button>`;
+        return `${state} ${btn} <button class="adm-btn adm-btn-sm adm-btn-danger" title="Xóa hẳn lượt làm bài" onclick="deleteResult('${escHtml(sid)}', '${rid}')">🗑</button>`;
+    }
+    async function setResultExcluded(sid, rid, excluded) {
+        try {
+            const r = await api('setResultExcluded', { rid, excluded });
+            if (!r.ok) return alert(r.error);
+            const x = adminData.results.find(z => z.rid === rid); if (x) x.excluded = excluded;
+            LS.set(K_ADMIN_CACHE, adminData); showStudent(sid); toast(excluded ? 'Đã loại khỏi đánh giá' : 'Đã tính lại vào đánh giá');
+        } catch (e) { alert(e.message); }
+    }
+    async function deleteResult(sid, rid) {
+        const x = adminData.results.find(z => z.rid === rid);
+        if (!confirm(`Xóa hẳn lượt làm bài lúc ${x ? fmtTime(x.time) : ''}? Không khôi phục được.`)) return;
+        try {
+            const r = await api('deleteResults', { rids: [rid] });
+            if (!r.ok) return alert(r.error);
+            adminData.results = adminData.results.filter(z => z.rid !== rid);
+            LS.set(K_ADMIN_CACHE, adminData); showStudent(sid); toast('Đã xóa lượt làm bài');
+        } catch (e) { alert(e.message); }
     }
 
     // ---------- TAB "KẾT QUẢ CỦA TÔI" (học viên) ----------
@@ -3880,7 +3920,9 @@
             <div class="adm-panel"><h2 class="font-black text-slate-800 mb-3">📈 Biểu đồ điểm</h2>${progressChart(ev.sorted)}</div>
             <div class="adm-panel">${examAccessPanel(s, resultsOf(id))}</div>
             <div class="adm-panel"><h2 class="font-black text-slate-800 mb-3">❌ Danh sách các câu sai <span class="text-sm font-semibold text-slate-400">(sai nhiều nhất ở trên)</span></h2>${wrongList(ev)}</div>
-            <div class="adm-panel p-0 overflow-x-auto"><h2 class="font-black text-slate-800 p-4 pb-0">🧾 Lịch sử làm bài</h2>${resultsTable(ev.sorted || [])}</div>
+            <div class="adm-panel p-0 overflow-x-auto"><h2 class="font-black text-slate-800 p-4 pb-0">🧾 Lịch sử làm bài ${ev.excludedN ? `<span class="text-sm font-semibold text-slate-400">· ${ev.excludedN} lượt không tính vào đánh giá</span>` : ''}</h2>
+                <p class="text-xs text-slate-500 px-4 pt-1">Lượt bỏ trống từ một nửa số câu trở lên được tự động bỏ qua khi đánh giá. Admin có thể bấm "Không tính" để loại thêm, hoặc 🗑 để xóa hẳn.</p>
+                ${resultsTable([...resultsOf(id)].sort((a, b) => String(a.time).localeCompare(String(b.time))), { admin: id })}</div>
             <div class="adm-panel">
                 <h2 class="font-black text-slate-800 mb-3">⚙️ Thông tin tài khoản</h2>
                 <div class="adm-form-grid">
@@ -4059,7 +4101,7 @@
         // Ưu tiên đưa lại các câu ĐANG SAI (lần gặp gần nhất làm sai): tối đa 1/4 đề, câu sai nhiều lần trước
         const review = [];
         if (session && session.role === 'student') {
-            const rs = [...myAllResults()].sort((a, b) => String(a.time).localeCompare(String(b.time)));
+            const rs = myAllResults().filter(isCounted).sort((a, b) => String(a.time).localeCompare(String(b.time)));
             const hist = questionHistory(rs);
             const cand = [];
             Object.values(groups).forEach(g => g.forEach(q => {
@@ -4175,8 +4217,13 @@
 //*********************************************************************************************************************************
     // CHUYỂN NGÔN NGỮ VIỆT ⇄ NHẬT cho tiêu đề, nhãn, nút (nội dung câu hỏi / dịch / giải thích / từ vựng giữ nguyên)
     const I18N_JA = {
+  "Bài bỏ trống từ một nửa số câu trở lên sẽ không được tính vào đánh giá": "半分以上未回答の場合は評価に含まれません",
+  "Đã loại": "対象外", "Bỏ dở · tự bỏ qua": "途中放棄・自動除外", "Được tính": "評価対象", "Tính lại": "対象に戻す", "Không tính": "対象外にする", "Đánh giá": "評価",
+  "Đã loại khỏi đánh giá": "評価対象外にしました", "Đã tính lại vào đánh giá": "評価対象に戻しました", "Đã xóa lượt làm bài": "受験記録を削除しました", "Xóa hẳn lượt làm bài": "受験記録を完全に削除",
+  "Bài không trả lời câu nào nên không được lưu.": "回答がないため保存されませんでした。",
+  "Lượt bỏ trống từ một nửa số câu trở lên được tự động bỏ qua khi đánh giá. Admin có thể bấm \"Không tính\" để loại thêm, hoặc 🗑 để xóa hẳn.": "半分以上未回答の受験は評価から自動的に除外されます。「対象外にする」で手動除外、🗑で完全削除できます。",
   "Độ sẵn sàng": "準備度", "Điểm gần đây": "最近の得点", "Độ phủ câu hỏi": "出題カバー率", "Sửa câu sai": "ミスの克服", "Luyện tập": "練習量",
-  "TB 5 lần gần nhất": "直近5回平均", "Chưa sai câu nào": "間違いなし", "Điểm TB 20 lần gần nhất ≥ 90%": "直近20回平均 90%以上", "10 lần gần nhất lần nào cũng ≥ 90%": "直近10回すべて90%以上", "Đã gặp toàn bộ câu trong thư viện": "問題集の全問を出題済み", "Tối đa 3 câu sai chưa làm đúng lại": "未克服の問題 3問以下", "Độ sẵn sàng ≥ 90": "準備度 90以上", "Điểm TB 5 lần gần nhất ≥ 90%": "直近5回平均 90%以上",
+  "TB 5 lần gần nhất": "直近5回平均", "Chưa sai câu nào": "間違いなし", "Điểm TB 20 lần gần nhất ≥ 90%": "直近20回平均 90%以上", "10 lần gần nhất lần nào cũng ≥ 90%": "直近10回すべて90%以上", "Đã gặp toàn bộ câu trong thư viện": "問題集の全問を出題済み", "Tối đa 3 câu sai chưa làm đúng lại": "未克服の問題 3問以下", "Đạt tất cả các đề theo bộ": "全セット合格", "Gặp toàn bộ câu trong thư viện": "問題集の全問を出題済み", "Điểm TB 5 lần gần nhất ≥ 90%": "直近5回平均 90%以上",
   "3 lần gần nhất đều đạt": "直近3回すべて合格", "Đã gặp ≥ 90% câu trong thư viện": "問題集の90%以上を出題済み", "Tối đa 5 câu sai chưa làm đúng lại": "未克服の問題 5問以下",
   "Không còn câu sai lặp lại chưa sửa": "繰り返しミスの未克服なし", "⚠ Vẫn đang sai": "⚠ まだ間違えている", "✓ Đã làm đúng lại": "✓ 克服済み", "Vẫn đang sai": "まだ間違えている", "Đã làm đúng lại": "克服済み",
   "Nên ôn kỹ các câu sai lặp lại trong danh sách câu sai": "間違い一覧の繰り返しミスを重点的に復習しましょう",
@@ -4361,6 +4408,11 @@
   [/^Sửa được (\d+)\/(\d+) câu · (\d+) câu sai lặp lại chưa sửa$/, '克服 $1/$2問 · 繰り返しミス未克服 $3問'],
   [/^(\d+)\/(\d+) lượt làm bài$/, '受験 $1/$2回'],
   [/^Trọng số (\d+)%$/, '比重 $1%'],
+  [/^· (\d+) lượt không tính vào đánh giá$/, '· 評価対象外 $1回'], [/^\((\d+) câu bỏ trống\)$/, '（未回答 $1問）'],
+  [/^Đã đạt (\d+)\/(\d+) đề$/, '合格 $1/$2セット'], [/^TB (\d+)% · (\d+)\/20 lần$/, '平均 $1% · $2/20回'], [/^(\d+)\/10 lần ≥ 90%$/, '90%以上 $1/10回'],
+  [/^Còn (\d+) câu sai chưa sửa$/, '未克服 $1問'], [/^Còn (\d+) câu sai lặp lại chưa sửa$/, '繰り返しミス未克服 $1問'],
+  [/^🟢 Sẵn sàng thi: từ (\d+) và đạt đủ tiêu chí 1–6$/, '🟢 受験準備OK：$1以上かつ項目1〜6をすべて達成'], [/^🔵 Khá: từ (\d+)$/, '🔵 良好：$1以上'],
+  [/^🟡 Đang tiến bộ: từ (\d+)$/, '🟡 上達中：$1以上'], [/^🔴 Cần kèm thêm: dưới (\d+)$/, '🔴 要フォロー：$1未満'],
   [/^Đạt tất cả các đề theo bộ \((\d+)\/(\d+)\)$/, '全セット合格（$1/$2）'],
   [/^🔁 (\d+) câu làm lại \(lần trước sai\)$/, '🔁 前回間違えた問題 $1問'], [/^(\d+) câu làm lại \(lần trước sai\)$/, '前回間違えた問題 $1問'],
   [/^Hay sai nhất: (.+)$/, (m) => '間違いが多い分野：' + m[1].replace(/\s*\([^)]*\)/g, '')],
