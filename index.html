@@ -3133,8 +3133,8 @@
         return hist;
     }
 
-    const EVAL_W = { score: 0.40, cover: 0.25, fix: 0.20, practice: 0.15 };   // trọng số "độ sẵn sàng"
-    const PRACTICE_TARGET = 15;   // số lượt làm bài coi là đủ luyện tập
+    const EVAL_W = { score: 0.15, cover: 0.25, fix: 0.25, practice: 0.35 };   // trọng số "độ sẵn sàng"
+    const PRACTICE_TARGET = 20;   // số lượt làm bài coi là đủ luyện tập
 
     function evaluate(results) {
         normResults(results);
@@ -3174,18 +3174,22 @@
         const weak = Object.entries(catCount).sort((a, b) => b[1] - a[1]).map(([cat, c]) => ({ cat, c, share: c / Math.max(1, m.still) }));
 
         // --- điều kiện "Sẵn sàng thi" ---
+        const avgN = k => n >= k ? avg(rs.slice(-k)) : null;
+        const avg10 = avgN(10), avg20 = avgN(20);
+        const examsDone = EXAM_DATA.EXAMS.filter(e => bestByExam[e.id] && bestByExam[e.id].pass).length, examsAll = EXAM_DATA.EXAMS.length;
         const gates = [
-            { ok: n >= 5, t: 'Làm ít nhất 5 lượt' },
-            { ok: avg5 >= 90, t: 'Điểm TB 5 lần gần nhất ≥ 90%' },
-            { ok: last3.length >= 3 && last3.every(r => r.pass), t: '3 lần gần nhất đều đạt' },
-            { ok: m.coverPct >= 90, t: 'Đã gặp ≥ 90% câu trong thư viện' },
-            { ok: m.still <= 5, t: 'Tối đa 5 câu sai chưa làm đúng lại' },
+            { ok: examsDone >= examsAll, t: `Đạt tất cả các đề theo bộ (${examsDone}/${examsAll})` },
+            { ok: avg20 !== null && avg20 >= 90, t: 'Điểm TB 20 lần gần nhất ≥ 90%' },
+            { ok: n >= 10 && rs.slice(-10).every(r => pct(r) >= 90), t: '10 lần gần nhất lần nào cũng ≥ 90%' },
+            { ok: m.bankSeen >= m.bank, t: 'Đã gặp toàn bộ câu trong thư viện' },
+            { ok: m.still <= 3, t: 'Tối đa 3 câu sai chưa làm đúng lại' },
             { ok: m.repeatStill === 0, t: 'Không còn câu sai lặp lại chưa sửa' },
+            { ok: ready >= 90, t: 'Độ sẵn sàng ≥ 90' },
         ];
         let label, cls, icon;
         if (gates.every(g => g.ok)) { label = 'Sẵn sàng thi'; cls = 'eval-ready'; icon = '🟢'; }
-        else if (n >= 3 && avg5 >= PASS_RATE * 100 && m.coverPct >= 60 && m.repeatStill <= 3) { label = 'Khá — sắp đạt'; cls = 'eval-good'; icon = '🔵'; }
-        else if (avg5 >= 70 || (trend !== null && trend >= 10) || (n < 3 && avg5 >= 60)) { label = 'Đang tiến bộ'; cls = 'eval-up'; icon = '🟡'; }
+        else if (n >= 10 && avg10 >= 85 && m.coverPct >= 80 && m.still <= 10 && m.repeatStill <= 2 && ready >= 70) { label = 'Khá — sắp đạt'; cls = 'eval-good'; icon = '🔵'; }
+        else if (avg5 >= 75 || (trend !== null && trend >= 10) || (n < 5 && avg5 >= 65)) { label = 'Đang tiến bộ'; cls = 'eval-up'; icon = '🟡'; }
         else { label = 'Cần kèm thêm'; cls = 'eval-weak'; icon = '🔴'; }
 
         const totalExams = EXAM_DATA.EXAMS.length;
@@ -4172,7 +4176,7 @@
     // CHUYỂN NGÔN NGỮ VIỆT ⇄ NHẬT cho tiêu đề, nhãn, nút (nội dung câu hỏi / dịch / giải thích / từ vựng giữ nguyên)
     const I18N_JA = {
   "Độ sẵn sàng": "準備度", "Điểm gần đây": "最近の得点", "Độ phủ câu hỏi": "出題カバー率", "Sửa câu sai": "ミスの克服", "Luyện tập": "練習量",
-  "TB 5 lần gần nhất": "直近5回平均", "Chưa sai câu nào": "間違いなし", "Làm ít nhất 5 lượt": "5回以上受験", "Điểm TB 5 lần gần nhất ≥ 90%": "直近5回平均 90%以上",
+  "TB 5 lần gần nhất": "直近5回平均", "Chưa sai câu nào": "間違いなし", "Điểm TB 20 lần gần nhất ≥ 90%": "直近20回平均 90%以上", "10 lần gần nhất lần nào cũng ≥ 90%": "直近10回すべて90%以上", "Đã gặp toàn bộ câu trong thư viện": "問題集の全問を出題済み", "Tối đa 3 câu sai chưa làm đúng lại": "未克服の問題 3問以下", "Độ sẵn sàng ≥ 90": "準備度 90以上", "Điểm TB 5 lần gần nhất ≥ 90%": "直近5回平均 90%以上",
   "3 lần gần nhất đều đạt": "直近3回すべて合格", "Đã gặp ≥ 90% câu trong thư viện": "問題集の90%以上を出題済み", "Tối đa 5 câu sai chưa làm đúng lại": "未克服の問題 5問以下",
   "Không còn câu sai lặp lại chưa sửa": "繰り返しミスの未克服なし", "⚠ Vẫn đang sai": "⚠ まだ間違えている", "✓ Đã làm đúng lại": "✓ 克服済み", "Vẫn đang sai": "まだ間違えている", "Đã làm đúng lại": "克服済み",
   "Nên ôn kỹ các câu sai lặp lại trong danh sách câu sai": "間違い一覧の繰り返しミスを重点的に復習しましょう",
@@ -4357,6 +4361,7 @@
   [/^Sửa được (\d+)\/(\d+) câu · (\d+) câu sai lặp lại chưa sửa$/, '克服 $1/$2問 · 繰り返しミス未克服 $3問'],
   [/^(\d+)\/(\d+) lượt làm bài$/, '受験 $1/$2回'],
   [/^Trọng số (\d+)%$/, '比重 $1%'],
+  [/^Đạt tất cả các đề theo bộ \((\d+)\/(\d+)\)$/, '全セット合格（$1/$2）'],
   [/^🔁 (\d+) câu làm lại \(lần trước sai\)$/, '🔁 前回間違えた問題 $1問'], [/^(\d+) câu làm lại \(lần trước sai\)$/, '前回間違えた問題 $1問'],
   [/^Hay sai nhất: (.+)$/, (m) => '間違いが多い分野：' + m[1].replace(/\s*\([^)]*\)/g, '')],
   [/^ID: (.+) · Ngày sinh: (.+)$/, 'ID：$1 · 生年月日：$2'],
