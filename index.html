@@ -169,6 +169,20 @@
         .adm-table tbody tr { cursor: pointer; } .adm-table tbody tr:hover { background: #f8fafc; }
         .adm-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
         .eval-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 9999px; font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
+        .ev-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 6px 0 12px; }
+        .ev-ready { font-size: 2.2rem; font-weight: 900; color: #0f172a; line-height: 1; } .ev-ready small { font-size: .9rem; color: #94a3b8; }
+        .ev-gates { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+        .ev-gates span { font-size: .72rem; font-weight: 700; border-radius: 9999px; padding: 3px 10px; }
+        .ev-gates .ok { background: #dcfce7; color: #15803d; } .ev-gates .no { background: #f1f5f9; color: #64748b; }
+        .ev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+        .ev-crit { border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 10px 12px; font-size: .85rem; }
+        .ev-bar { height: 8px; background: #f1f5f9; border-radius: 9999px; overflow: hidden; margin: 6px 0 4px; } .ev-bar i { display: block; height: 100%; border-radius: 9999px; }
+        #hist-modal { position: fixed; inset: 0; z-index: 300; background: rgba(15,23,42,.45); display: none; align-items: center; justify-content: center; }
+        #hist-modal.show { display: flex; }
+        #hist-modal .hist-box { background: white; border-radius: 16px; padding: 18px; width: min(300px, calc(100vw - 32px)); box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+        #hist-modal .hist-err { color: #dc2626; font-weight: 800; text-align: center; min-height: 1em; margin-top: 6px; }
+        .review-tag { display: inline-block; background: #fee2e2; color: #b91c1c; font-weight: 800; border-radius: 9999px; padding: 1px 9px; margin-right: 4px; }
+        .wq-st { font-weight: 800; border-radius: 9999px; padding: 1px 8px; } .wq-st.still { background: #fee2e2; color: #b91c1c; } .wq-st.fixed { background: #dcfce7; color: #15803d; }
         .eval-ready { background: #dcfce7; color: #15803d; } .eval-good { background: #dbeafe; color: #1d4ed8; }
         .eval-up { background: #fef3c7; color: #b45309; } .eval-weak { background: #fee2e2; color: #b91c1c; } .eval-none { background: #f1f5f9; color: #64748b; }
         .exam-mini-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
@@ -564,12 +578,13 @@
 
             <div class="adm-panel p-0 overflow-x-auto">
                 <table class="adm-table">
-                    <thead><tr><th class="admin-only">ID</th><th>Họ tên</th><th class="admin-only">Ngày sinh</th><th class="num">Lượt làm</th><th class="num">TB 5 lần gần nhất</th><th class="num">Cao nhất</th><th class="num">Đề đã đạt</th><th class="num">Đề được mở</th><th>Kết quả thi</th><th>Lần gần nhất</th><th>Đánh giá tiến độ</th><th class="admin-only"></th></tr></thead>
+                    <thead><tr><th class="admin-only">ID</th><th>Họ tên</th><th class="admin-only">Ngày sinh</th><th class="num">Lượt làm</th><th class="num">TB 5 lần gần nhất</th><th class="num">Cao nhất</th><th class="num">Đề đã đạt</th><th class="num admin-only">Đề được mở</th><th>Kết quả thi</th><th>Lần gần nhất</th><th>Đánh giá tiến độ</th><th class="admin-only"></th></tr></thead>
                     <tbody id="admin-tbody"></tbody>
                 </table>
             </div>
         </div>
         <div id="admin-detail-pane" class="hidden"></div>
+        <div id="admin-history-pane" class="hidden"></div>
     </div>
 </div>
 
@@ -1896,6 +1911,7 @@
         if(tab === 'me') renderMyResults(true);
         if(tab === 'admin') adminReload();
         if(tab === 'sched') schedReload();
+        logAccess('tab', tab);
     }
 
     function startTimer() {
@@ -2831,6 +2847,103 @@
         return out;
     }
 
+    // ---------- GHI LỊCH SỬ TRUY CẬP (không hiển thị cho ai) ----------
+    let justLoggedIn = false;
+    function deviceInfo() {
+        const u = navigator.userAgent || '';
+        const os = /iPhone/.test(u) ? 'iPhone' : /iPad/.test(u) ? 'iPad' : /Android/.test(u) ? 'Android' : /Windows/.test(u) ? 'Windows' : /Mac OS/.test(u) ? 'Mac' : /Linux/.test(u) ? 'Linux' : 'Khác';
+        const br = /Line\//.test(u) ? 'LINE' : /FBAN|FBAV/.test(u) ? 'Facebook' : /Zalo/i.test(u) ? 'Zalo' : /Edg\//.test(u) ? 'Edge' : /CriOS|Chrome\//.test(u) ? 'Chrome' : /FxiOS|Firefox\//.test(u) ? 'Firefox' : /Safari\//.test(u) ? 'Safari' : '';
+        return os + (br ? ' · ' + br : '') + ' · ' + screen.width + '×' + screen.height;
+    }
+    function logAccess(event, tab) {
+        if (!session || session.offline || !apiUrl()) return;
+        const k = 'lt_log_' + session.user.id + '_' + event + '_' + (tab || '');
+        const lastT = LS.get(k, 0);
+        if (Date.now() - lastT < 10 * 60e3) return;   // mỗi trang ghi tối đa 1 lần / 10 phút
+        LS.set(k, Date.now());
+        api('logVisit', { event, tab: tab || '', device: deviceInfo() }, 15000).catch(() => {});
+    }
+
+    // ---------- XEM LỊCH SỬ TRUY CẬP (ẩn: gõ "history" ở trang quản lý, hoặc chạm tiêu đề 5 lần rồi nhập mã) ----------
+    let histBuf = '', histTaps = [], histData = null, histCode = '', histFilter = { id: '', ev: '' }, histLimit = 300;
+    document.addEventListener('keydown', e => {
+        if (!isAdmin() || currentTab !== 'admin' || !e.key || e.key.length !== 1) return;
+        if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+        histBuf = (histBuf + e.key.toLowerCase()).slice(-7);
+        if (histBuf === 'history') { histBuf = ''; openHistory('history'); }
+    });
+    document.addEventListener('click', e => {
+        if (!isAdmin() || !e.target.closest || !e.target.closest('#admin-title')) return;
+        const now = Date.now(); histTaps = histTaps.filter(t => now - t < 3000); histTaps.push(now);
+        if (histTaps.length >= 5) { histTaps = []; histAskCode(); }
+    });
+    function histAskCode() {
+        let m = document.getElementById('hist-modal');
+        if (!m) {
+            m = document.createElement('div'); m.id = 'hist-modal';
+            m.innerHTML = `<form class="hist-box" onsubmit="event.preventDefault(); openHistory(this.code.value)"><input name="code" type="password" class="login-input" autocomplete="off" placeholder="••••••"><div class="flex gap-2 justify-end mt-3"><button type="button" class="adm-btn" onclick="histCloseModal()">✕</button><button class="adm-btn adm-btn-primary">OK</button></div><p class="hist-err"></p></form>`;
+            m.addEventListener('click', e => { if (e.target === m) histCloseModal(); });
+            document.body.appendChild(m);
+        }
+        m.querySelector('.hist-err').textContent = ''; m.querySelector('input').value = '';
+        m.classList.add('show'); setTimeout(() => m.querySelector('input').focus(), 50);
+    }
+    function histCloseModal() { const m = document.getElementById('hist-modal'); if (m) m.classList.remove('show'); }
+    async function openHistory(code) {
+        code = String(code || '').trim().toLowerCase();
+        try {
+            const r = await api('accessLog', { code });
+            if (!r.ok) { const m = document.getElementById('hist-modal'); if (m && m.classList.contains('show')) m.querySelector('.hist-err').textContent = '✕'; return; }
+            histCloseModal(); histCode = code; histData = r.log || []; histLimit = 300; renderHistory();
+        } catch (e) { toast(e.message); }
+    }
+    const HIST_EV = { login: '🔑 Đăng nhập', 'login-fail': '⛔ Đăng nhập sai', visit: '🌐 Mở trang', tab: '📂 Mở tab' };
+    const HIST_TAB = { quiz: 'Làm bài kiểm tra', exams: 'Đề theo bộ', list: 'Thư viện câu hỏi', vocab: 'Từ vựng & Ngữ pháp', sched: 'Lịch học', admin: 'Bảng tổng hợp / Quản lý', me: 'Kết quả' };
+    function renderHistory() {
+        const pane = document.getElementById('admin-history-pane');
+        ['admin-list-pane', 'admin-detail-pane'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        pane.classList.remove('hidden');
+        const L = histData || [], now = Date.now(), wk = 7 * 864e5;
+        const names = {}; (adminData.students || []).forEach(s => names[s.id.toLowerCase()] = s.name);
+        // tổng hợp theo tài khoản
+        const acc = {};
+        L.forEach(x => {
+            const k = x.id.toLowerCase(), a = acc[k] || (acc[k] = { id: x.id, name: x.name || names[k] || '', last: null, dev: '', n7: 0, fail7: 0, total: 0, known: !!names[k] || k === 'admin' });
+            const t = Date.parse(x.time) || 0;
+            if (x.event === 'login-fail') { if (now - t < wk) a.fail7++; return; }
+            a.total++; if (now - t < wk && x.event !== 'tab') a.n7++;
+            if (!a.last || t > a.last) { a.last = t; a.dev = x.device; }
+        });
+        // học viên chưa từng truy cập
+        (adminData.students || []).forEach(s => { const k = s.id.toLowerCase(); if (!acc[k]) acc[k] = { id: s.id, name: s.name, last: null, dev: '', n7: 0, fail7: 0, total: 0, known: true }; });
+        const accs = Object.values(acc).sort((a, b) => (b.last || 0) - (a.last || 0));
+        const ago = t => { if (!t) return '<span class="text-slate-400">Chưa truy cập</span>'; const d = (now - t) / 60e3; return d < 60 ? `${Math.max(1, Math.round(d))} phút trước` : d < 1440 ? `${Math.round(d / 60)} giờ trước` : `${Math.round(d / 1440)} ngày trước`; };
+        const rows = L.filter(x => (!histFilter.id || x.id.toLowerCase() === histFilter.id) && (!histFilter.ev || x.event === histFilter.ev));
+        pane.innerHTML = `
+            <div class="exam-banner"><span class="text-xl font-black">🕵️ Lịch sử truy cập</span><span class="text-sm opacity-80">${L.length} lượt ghi gần nhất</span>
+                <span class="flex-1"></span><button onclick="openHistory(histCode)">↻ Tải lại</button><button onclick="renderAdmin()">✕ Đóng</button></div>
+            <div class="adm-panel p-0 overflow-x-auto"><table class="adm-table">
+                <thead><tr><th>Tài khoản</th><th>Lần cuối</th><th class="num">Số lần mở (7 ngày)</th><th>Thiết bị gần nhất</th><th class="num">Đăng nhập sai (7 ngày)</th></tr></thead>
+                <tbody>${accs.map(a => `<tr class="cursor-pointer" onclick="histFilter.id='${escHtml(a.id.toLowerCase())}'; renderHistory()">
+                    <td><b class="${a.known ? 'text-blue-700' : 'text-red-600'}">${escHtml(a.id)}</b> <span class="text-slate-600">${escHtml(a.name)}</span>${a.known ? '' : ' <span class="text-xs text-red-500">(không có tài khoản)</span>'}</td>
+                    <td class="whitespace-nowrap">${a.last ? fmtTime(new Date(a.last).toISOString()) + ` <span class="text-xs text-slate-400">· ${ago(a.last)}</span>` : ago(null)}</td>
+                    <td class="num">${a.n7 || '—'}</td><td class="text-xs text-slate-500">${escHtml(a.dev)}</td>
+                    <td class="num">${a.fail7 ? `<b class="text-red-600">${a.fail7}</b>` : '—'}</td></tr>`).join('')}</tbody></table></div>
+            <div class="adm-panel">
+                <div class="flex flex-wrap gap-2 items-center mb-3">
+                    <select class="adm-btn" onchange="histFilter.id=this.value; histLimit=300; renderHistory()"><option value="">Tất cả tài khoản</option>${accs.map(a => `<option value="${escHtml(a.id.toLowerCase())}" ${histFilter.id === a.id.toLowerCase() ? 'selected' : ''}>${escHtml(a.id)} ${escHtml(a.name)}</option>`).join('')}</select>
+                    <select class="adm-btn" onchange="histFilter.ev=this.value; histLimit=300; renderHistory()"><option value="">Tất cả hoạt động</option>${Object.entries(HIST_EV).map(([k, v]) => `<option value="${k}" ${histFilter.ev === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+                    <span class="text-sm text-slate-500">${rows.length} dòng</span>
+                </div>
+                <div class="overflow-x-auto"><table class="adm-table"><thead><tr><th>Thời gian</th><th>Tài khoản</th><th>Hoạt động</th><th>Trang</th><th>Thiết bị</th></tr></thead>
+                <tbody>${rows.slice(0, histLimit).map(x => `<tr class="${x.event === 'login-fail' ? 'bg-red-50' : ''}"><td class="whitespace-nowrap">${fmtTime(x.time)}</td>
+                    <td><b>${escHtml(x.id)}</b> <span class="text-slate-500">${escHtml(x.name || names[x.id.toLowerCase()] || '')}</span></td>
+                    <td class="whitespace-nowrap">${HIST_EV[x.event] || escHtml(x.event)}</td><td>${escHtml(HIST_TAB[x.tab] || x.tab)}</td><td class="text-xs text-slate-500">${escHtml(x.device)}</td></tr>`).join('') || '<tr><td colspan="5" class="text-center text-slate-400 py-6">Chưa có dữ liệu.</td></tr>'}</tbody></table></div>
+                ${rows.length > histLimit ? `<div class="text-center mt-3"><button class="adm-btn" onclick="histLimit += 300; renderHistory()">Xem thêm</button></div>` : ''}
+            </div>`;
+        window.scrollTo(0, 0);
+    }
+
     // ---------- ĐĂNG NHẬP ----------
     function showLoginError(msg) { const el = document.getElementById('login-error'); el.textContent = msg; el.classList.toggle('hidden', !msg); }
 
@@ -2840,7 +2953,7 @@
         if (!id || !pass) return showLoginError('Vui lòng nhập ID và mật khẩu.');
         const btn = document.getElementById('login-btn'); btn.disabled = true; btn.textContent = 'Đang đăng nhập…'; showLoginError('');
         try {
-            const r = await api('login', { id, pass });
+            const r = await api('login', { id, pass, device: deviceInfo() });
             if (!r.ok) return showLoginError(r.error || 'Sai ID hoặc mật khẩu.');
             session = { role: r.role, user: r.user, token: r.token };
             if (r.role === 'student') {   // nhớ mã băm để lần sau đăng nhập được khi không có mạng
@@ -2848,6 +2961,7 @@
                 LS.set(K_CRED + r.user.id.toLowerCase(), { salt, hash: sha256(salt + '|' + pass), user: r.user, token: r.token });
             }
             LS.set(K_SESSION, session);
+            justLoggedIn = true;
             enterApp();
         } catch (err) {
             // Mất mạng: cho học viên đã từng đăng nhập trên máy này vào chế độ offline
@@ -2874,6 +2988,7 @@
 
     function enterApp() {
         document.getElementById('login-screen').classList.add('hidden');
+        if (!justLoggedIn) logAccess('visit'); justLoggedIn = false;
         const isAdmin = session.role === 'admin';
         document.getElementById('user-name').innerHTML = (isAdmin ? '🔑 ' : (session.user.photo ? avatarHtml(session.user, 24) + ' ' : '👤 ')) + escHtml(session.user.name);
         document.getElementById('tab-admin').classList.remove('hidden');   // học viên: bảng tổng hợp (chỉ xem)
@@ -2989,39 +3104,123 @@
         return list;
     }
 
+    // Khóa nhận diện 1 câu hỏi = 90 ký tự đầu, bỏ khoảng trắng (giống cách lưu câu sai)
+    function k90(text) {
+        const t = String(text).slice(0, 90).replace(/[\s　]/g, '');
+        let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0;
+        return 'w' + (h >>> 0).toString(36);
+    }
+    let _k90Map = null, _bankK90 = null;
+    function seenToK90(k) {   // khóa "đã gặp" (toàn văn) → khóa 90 ký tự
+        if (!_k90Map || _k90Map._n !== EXAM_DATA.EXAMS.length) {
+            _k90Map = { _n: EXAM_DATA.EXAMS.length };
+            rawData.forEach(q => _k90Map[qkey(q)] = k90(q.q));
+            EXAM_DATA.EXAMS.forEach(e => e.qs.forEach(q => _k90Map[qkey(q)] = k90(q.q)));
+        }
+        return _k90Map[k] || k;
+    }
+    function bankK90() { return _bankK90 || (_bankK90 = new Set(rawData.map(q => k90(q.q)))); }
+
+    // Lịch sử từng câu: mỗi lần gặp ghi 1 (đúng) / 0 (sai), theo thứ tự thời gian
+    function questionHistory(rs) {
+        const hist = {};
+        rs.forEach(r => {
+            const wrong = new Set((r.wrong || []).map(w => w.h || k90(w.q)));
+            const seen = new Set((r.seen || []).map(seenToK90));
+            wrong.forEach(k => seen.add(k));   // bản ghi cũ chưa có "seen": ít nhất tính các câu sai
+            seen.forEach(k => (hist[k] = hist[k] || []).push(wrong.has(k) ? 0 : 1));
+        });
+        return hist;
+    }
+
+    const EVAL_W = { score: 0.40, cover: 0.25, fix: 0.20, practice: 0.15 };   // trọng số "độ sẵn sàng"
+    const PRACTICE_TARGET = 15;   // số lượt làm bài coi là đủ luyện tập
+
     function evaluate(results) {
         normResults(results);
         const rs = [...results].sort((a, b) => String(a.time).localeCompare(String(b.time)));
         const n = rs.length;
-        const base = { n, avg5: null, best: null, passedExams: 0, label: 'Chưa làm bài', cls: 'eval-none', icon: '⚪', text: 'Học viên chưa làm bài kiểm tra nào.', weak: [], last: null, trend: null, bestByExam: {} };
+        const base = { n, avg5: null, best: null, passedExams: 0, label: 'Chưa làm bài', cls: 'eval-none', icon: '⚪', text: 'Học viên chưa làm bài kiểm tra nào.', weak: [], last: null, trend: null, bestByExam: {}, hist: {}, m: null, ready: 0 };
         if (!n) return base;
         const last5 = rs.slice(-5), last3 = rs.slice(-3);
         const avg = a => a.reduce((s, r) => s + pct(r), 0) / a.length;
         const avg5 = avg(last5);
-        const first3 = rs.slice(0, Math.min(3, n));
-        const trend = n >= 4 ? avg(last3) - avg(first3) : null;
+        const trend = n >= 4 ? avg(last3) - avg(rs.slice(0, 3)) : null;
         const bestByExam = {};
         rs.filter(r => r.mode === 'exam').forEach(r => { const b = bestByExam[r.examId]; if (!b || pct(r) > pct(b)) bestByExam[r.examId] = r; });
         const passedExams = Object.values(bestByExam).filter(r => r.pass).length;
-        const catCount = {}; let wrongTotal = 0;
-        rs.slice(-10).forEach(r => (r.wrong || []).forEach(w => { const c = w.cat || 'Khác'; catCount[c] = (catCount[c] || 0) + 1; wrongTotal++; }));
-        const weak = Object.entries(catCount).sort((a, b) => b[1] - a[1]).map(([cat, c]) => ({ cat, c, share: c / Math.max(1, wrongTotal) }));
-        const recentPass = last3.every(r => r.pass) && last3.length >= 3;
+
+        // --- câu hỏi: đã gặp / sai / sai lặp lại / đã sửa được ---
+        const hist = questionHistory(rs), bank = bankK90();
+        const keys = Object.keys(hist);
+        const m = { seen: keys.length, bankSeen: keys.filter(k => bank.has(k)).length, bank: bank.size, wrong: 0, still: 0, fixed: 0, repeat: 0, repeatStill: 0, everAnswered: 0 };
+        keys.forEach(k => {
+            const h = hist[k], wc = h.filter(x => x === 0).length;
+            if (!wc) return;
+            m.wrong++;
+            const still = h[h.length - 1] === 0;
+            still ? m.still++ : m.fixed++;
+            if (wc >= 2) { m.repeat++; if (still) m.repeatStill++; }
+        });
+        m.coverPct = m.bank ? m.bankSeen / m.bank * 100 : 0;
+        m.fixPct = m.wrong ? m.fixed / m.wrong * 100 : 100;
+        m.practicePct = Math.min(n, PRACTICE_TARGET) / PRACTICE_TARGET * 100;
+        const ready = EVAL_W.score * avg5 + EVAL_W.cover * m.coverPct + EVAL_W.fix * m.fixPct + EVAL_W.practice * m.practicePct;
+
+        // hạng mục hay sai: chỉ tính các câu VẪN đang sai
+        const catOf = {}; rs.forEach(r => (r.wrong || []).forEach(w => { catOf[w.h || k90(w.q)] = w.cat || 'Khác'; }));
+        const catCount = {};
+        keys.forEach(k => { const h = hist[k]; if (h[h.length - 1] === 0) { const c = catOf[k] || 'Khác'; catCount[c] = (catCount[c] || 0) + 1; } });
+        const weak = Object.entries(catCount).sort((a, b) => b[1] - a[1]).map(([cat, c]) => ({ cat, c, share: c / Math.max(1, m.still) }));
+
+        // --- điều kiện "Sẵn sàng thi" ---
+        const gates = [
+            { ok: n >= 5, t: 'Làm ít nhất 5 lượt' },
+            { ok: avg5 >= 90, t: 'Điểm TB 5 lần gần nhất ≥ 90%' },
+            { ok: last3.length >= 3 && last3.every(r => r.pass), t: '3 lần gần nhất đều đạt' },
+            { ok: m.coverPct >= 90, t: 'Đã gặp ≥ 90% câu trong thư viện' },
+            { ok: m.still <= 5, t: 'Tối đa 5 câu sai chưa làm đúng lại' },
+            { ok: m.repeatStill === 0, t: 'Không còn câu sai lặp lại chưa sửa' },
+        ];
         let label, cls, icon;
-        if (avg5 >= 90 && recentPass) { label = 'Sẵn sàng thi'; cls = 'eval-ready'; icon = '🟢'; }
-        else if (avg5 >= PASS_RATE * 100) { label = 'Khá — sắp đạt'; cls = 'eval-good'; icon = '🔵'; }
-        else if ((trend !== null && trend >= 10) || avg5 >= 70) { label = 'Đang tiến bộ'; cls = 'eval-up'; icon = '🟡'; }
+        if (gates.every(g => g.ok)) { label = 'Sẵn sàng thi'; cls = 'eval-ready'; icon = '🟢'; }
+        else if (n >= 3 && avg5 >= PASS_RATE * 100 && m.coverPct >= 60 && m.repeatStill <= 3) { label = 'Khá — sắp đạt'; cls = 'eval-good'; icon = '🔵'; }
+        else if (avg5 >= 70 || (trend !== null && trend >= 10) || (n < 3 && avg5 >= 60)) { label = 'Đang tiến bộ'; cls = 'eval-up'; icon = '🟡'; }
         else { label = 'Cần kèm thêm'; cls = 'eval-weak'; icon = '🔴'; }
+
         const totalExams = EXAM_DATA.EXAMS.length;
         const parts = [`${n} lượt làm bài, điểm TB 5 lần gần nhất ${avg5.toFixed(0)}%.`];
         if (trend !== null) parts.push(trend >= 5 ? `Điểm tăng ${trend.toFixed(0)} điểm % so với các lần đầu.` : trend <= -5 ? `Điểm giảm ${Math.abs(trend).toFixed(0)} điểm % so với các lần đầu — cần chú ý.` : 'Điểm ổn định so với các lần đầu.');
+        parts.push(`Đã gặp ${m.bankSeen}/${m.bank} câu trong thư viện (${m.coverPct.toFixed(0)}%).`);
+        if (m.wrong) parts.push(`Đã từng sai ${m.wrong} câu: sửa được ${m.fixed}, còn ${m.still} câu chưa làm đúng lại.`);
+        if (m.repeat) parts.push(`${m.repeat} câu sai lặp lại (từ 2 lần), ${m.repeatStill ? `trong đó ${m.repeatStill} câu vẫn chưa sửa được` : 'đều đã sửa được'}.`);
         parts.push(`Đã đạt ${passedExams}/${totalExams} đề theo bộ.`);
         if (weak.length) parts.push(`Hay sai nhất: ${weak.slice(0, 2).map(w => w.cat.replace(/^\d+\.\s*/, '')).join(', ')}.`);
-        if (cls === 'eval-ready' && passedExams < totalExams) parts.push('Nên làm nốt các đề theo bộ còn lại.');
+        // lời khuyên theo điều kiện chưa đạt
+        if (m.repeatStill) parts.push('Nên ôn kỹ các câu sai lặp lại trong danh sách câu sai.');
+        else if (m.coverPct < 90) parts.push('Nên làm thêm đề ngẫu nhiên để gặp hết các câu còn lại.');
+        else if (cls === 'eval-ready' && passedExams < totalExams) parts.push('Nên làm nốt các đề theo bộ còn lại.');
         if (cls === 'eval-weak') parts.push('Nên ôn lại Thư viện câu hỏi & Từ vựng trước khi làm đề tiếp.');
-        return { n, avg5, best: Math.max(...rs.map(pct)), passedExams, label, cls, icon, text: parts.map(x => `<span>${x}</span>`).join(' '), weak, last: rs[n - 1], trend, bestByExam, sorted: rs };
+        return { n, avg5, best: Math.max(...rs.map(pct)), passedExams, label, cls, icon, text: parts.map(x => `<span>${x}</span>`).join(' '),
+            weak, last: rs[n - 1], trend, bestByExam, sorted: rs, hist, m, ready, gates };
     }
-    function evalBadge(ev) { return `<span class="eval-badge ${ev.cls}">${ev.icon} ${ev.label}</span>`; }
+    // Bảng chi tiết đánh giá: 4 tiêu chí + điều kiện sẵn sàng thi
+    function evalBreakdown(ev) {
+        if (!ev.m) return '';
+        const m = ev.m;
+        const bar = (label, v, sub, w) => `<div class="ev-crit"><div class="flex justify-between gap-2"><span class="font-bold text-slate-700">${label}</span><span class="font-black">${v.toFixed(0)}%</span></div>
+            <div class="ev-bar"><i style="width:${Math.max(2, Math.min(100, v)).toFixed(0)}%;background:${v >= 85 ? '#16a34a' : v >= 60 ? '#2563eb' : '#f59e0b'}"></i></div>
+            <div class="text-xs text-slate-500">${sub}</div><div class="text-[10px] text-slate-400">Trọng số ${Math.round(w * 100)}%</div></div>`;
+        return `<div class="ev-head"><div><div class="text-xs font-bold text-slate-500 uppercase">Độ sẵn sàng</div><div class="ev-ready">${ev.ready.toFixed(0)}<small>/100</small></div></div>
+                <div class="ev-gates">${ev.gates.map(g => `<span class="${g.ok ? 'ok' : 'no'}">${g.ok ? '✓' : '✗'} ${g.t}</span>`).join('')}</div></div>
+            <div class="ev-grid">
+                ${bar('Điểm gần đây', ev.avg5, `TB 5 lần gần nhất`, EVAL_W.score)}
+                ${bar('Độ phủ câu hỏi', m.coverPct, `Đã gặp ${m.bankSeen}/${m.bank} câu`, EVAL_W.cover)}
+                ${bar('Sửa câu sai', m.fixPct, m.wrong ? `Sửa được ${m.fixed}/${m.wrong} câu · ${m.repeatStill} câu sai lặp lại chưa sửa` : 'Chưa sai câu nào', EVAL_W.fix)}
+                ${bar('Luyện tập', m.practicePct, `${ev.n}/${PRACTICE_TARGET} lượt làm bài`, EVAL_W.practice)}
+            </div>`;
+    }
+    function evalBadge(ev, withScore) { return `<span class="eval-badge ${ev.cls}">${ev.icon} ${ev.label}</span>${withScore && ev.m ? `<div class="text-[11px] text-slate-500 mt-1 whitespace-nowrap">Sẵn sàng ${ev.ready.toFixed(0)}/100 · ${ev.m.still} câu sai chưa sửa</div>` : ''}`; }
 
     function fmtTime(iso) {
         const d = new Date(iso); if (isNaN(d)) return escHtml(iso || '');
@@ -3074,7 +3273,7 @@
         (ev.sorted || []).forEach(r => (r.wrong || []).forEach(w => {
             const info = (r.mode === 'exam' && idx.byExam[r.examId + '#' + w.n]) || idx.byText[w.q] || null;
             const key = w.q + '|' + (info ? info.a : '?');
-            const m = map[key] || (map[key] = { q: info ? info.q : w.q, info, c: 0, skip: 0, exams: {}, last: r.time });
+            const m = map[key] || (map[key] = { q: info ? info.q : w.q, info, c: 0, skip: 0, exams: {}, last: r.time, k: w.h || k90(w.q) });
             m.c++; if (w.skip) m.skip++;
             m.exams[r.mode === 'exam' ? r.examId : 'Ngẫu nhiên'] = true;
             if (String(r.time) > String(m.last)) m.last = r.time;
@@ -3092,6 +3291,7 @@
                         ${m.info ? `<span class="pass-pill ${m.info.a ? 'y' : 'n'}">Đáp án: ${m.info.a ? '○ Đúng' : '× Sai'}</span>` : ''}
                         ${Object.keys(m.exams).map(e => `<span class="exam-alias">${escHtml(e)}</span>`).join('')}
                         ${m.skip ? `<span class="text-slate-400">(${m.skip} lần bỏ trống)</span>` : ''}
+                        ${(() => { const h = (ev.hist || {})[m.k]; if (!h) return ''; return h[h.length - 1] === 0 ? '<span class="wq-st still">⚠ Vẫn đang sai</span>' : `<span class="wq-st fixed">✓ Đã làm đúng lại</span>`; })()}
                     </div>
                 </div>
                 <div class="wq-count"><b>${m.c}</b><span>lần sai</span><i style="width:${(m.c / max * 100).toFixed(0)}%"></i></div>
@@ -3174,6 +3374,7 @@
     function renderAdmin() {
         if (typeof avatarPop !== 'undefined') avatarPop.hide();
         document.getElementById('admin-detail-pane').classList.add('hidden');
+        document.getElementById('admin-history-pane').classList.add('hidden');
         document.getElementById('admin-list-pane').classList.remove('hidden');
         const ro = !isAdmin();
         document.getElementById('view-admin').classList.toggle('adm-ro', ro);
@@ -3216,10 +3417,10 @@
                 <td class="font-bold text-blue-700 admin-only">${escHtml(s.id)}</td><td class="me-first"><div class="name-cell">${avatarHtml(s, 34, true)}<div><div class="font-semibold">${escHtml(s.name)}${s.me ? '<span class="me-tag">Bạn</span>' : ''}</div>${s.nameJa ? `<div class="name-ja japanese-text">${escHtml(s.nameJa)}</div>` : ''}</div></div></td><td class="whitespace-nowrap admin-only">${fmtDob(s.dob)}</td>
                 <td class="num">${ev.n}</td><td class="num">${ev.avg5 === null ? '—' : ev.avg5.toFixed(0) + '%'}</td><td class="num">${ev.best === null ? '—' : ev.best.toFixed(0) + '%'}</td>
                 <td class="num">${ev.passedExams}/${EXAM_DATA.EXAMS.length}</td>
-                <td class="num">${(s.exams || []).length ? `<b class="text-blue-700">${(s.exams || []).length}</b>/${EXAM_DATA.EXAMS.length}` : '<span class="text-slate-400">ẩn</span>'}</td>
+                <td class="num admin-only">${(s.exams || []).length ? `<b class="text-blue-700">${(s.exams || []).length}</b>/${EXAM_DATA.EXAMS.length}` : '<span class="text-slate-400">ẩn</span>'}</td>
                 <td>${ro ? (realBadge(s) || '<span class="text-slate-400">—</span>') : realResultCell(s)}</td>
                 <td class="whitespace-nowrap text-xs">${ev.last ? fmtTime(ev.last.time) + '<br><span class="text-slate-500">' + escHtml(ev.last.examId) + ' · ' + ev.last.score + '/' + ev.last.total + '</span>' : '—'}</td>
-                <td>${evalBadge(ev)}</td><td class="text-right admin-only"><span class="text-blue-600 font-bold text-xs whitespace-nowrap">Chi tiết ›</span></td>
+                <td>${evalBadge(ev, true)}</td><td class="text-right admin-only"><span class="text-blue-600 font-bold text-xs whitespace-nowrap">Chi tiết ›</span></td>
             </tr>`).join('');
         });
         tb.innerHTML = html;
@@ -3649,7 +3850,7 @@
         const ev = evaluate(resultsOf(id));
         const cov = coverage(seenStatsFrom(resultsOf(id)));
         const pane = document.getElementById('admin-detail-pane');
-        document.getElementById('admin-list-pane').classList.add('hidden'); pane.classList.remove('hidden');
+        document.getElementById('admin-list-pane').classList.add('hidden'); document.getElementById('admin-history-pane').classList.add('hidden'); pane.classList.remove('hidden');
         pane.innerHTML = `
             <div class="exam-banner">
                 ${avatarHtml(s, 48, true)}
@@ -3666,6 +3867,7 @@
             </div>
             <div class="adm-panel">
                 <div class="flex flex-wrap items-center gap-3 mb-2"><h2 class="font-black text-slate-800">Đánh giá tiến độ</h2>${evalBadge(ev)}</div>
+                ${evalBreakdown(ev)}
                 <p class="text-sm text-slate-700 mb-4">${ev.text}</p>
                 <label class="login-label" for="d-note">Nhận xét của giáo viên (chỉ admin xem)</label>
                 <textarea id="d-note" class="login-input" rows="3" placeholder="VD: Nắm chắc phần đo lường, cần ôn thêm bản vẽ…">${escHtml(s.note || '')}</textarea>
@@ -3840,6 +4042,7 @@
     }
 
     let randomMeta = null;
+    const REVIEW_SHARE = 0.25;   // tối đa 25% đề ngẫu nhiên (5/20 câu) là câu đang sai
     function pickPersonalized(total) {
         const stats = mySeenStats();
         const pr = q => { const s = stats[qkey(q)]; return s ? [s.c, s.last] : [0, 0]; };
@@ -3849,8 +4052,23 @@
         rawData.forEach(q => { const k = qkey(q); if (uniq.has(k)) return; uniq.add(k); q._r = Math.random(); (groups[q.cat] = groups[q.cat] || []).push(q); });
         // Mỗi lượt chọn: lấy câu "ít gặp nhất" trong toàn thư viện; nếu ngang nhau thì ưu tiên hạng mục đang có ít câu nhất trong đề
         // → câu chưa gặp luôn được dùng hết trước, các hạng mục vẫn được chia đều khi có thể
-        const queues = Object.values(groups).map(g => ({ list: [...g].sort(cmp), taken: 0, r: Math.random() }));
-        const picked = [];
+        // Ưu tiên đưa lại các câu ĐANG SAI (lần gặp gần nhất làm sai): tối đa 1/4 đề, câu sai nhiều lần trước
+        const review = [];
+        if (session && session.role === 'student') {
+            const rs = [...myAllResults()].sort((a, b) => String(a.time).localeCompare(String(b.time)));
+            const hist = questionHistory(rs);
+            const cand = [];
+            Object.values(groups).forEach(g => g.forEach(q => {
+                const h = hist[k90(q.q)];
+                if (h && h[h.length - 1] === 0) cand.push({ q, wc: h.filter(x => x === 0).length });
+            }));
+            cand.sort((a, b) => b.wc - a.wc || a.q._r - b.q._r);
+            cand.slice(0, Math.floor(total * REVIEW_SHARE)).forEach(x => review.push(x.q));
+        }
+        const reviewSet = new Set(review);
+        const queues = Object.values(groups).map(g => ({ list: g.filter(q => !reviewSet.has(q)).sort(cmp), taken: 0, r: Math.random() }));
+        const picked = [...review];
+        review.forEach(q => { const qu = queues.find(x => x.list.length && x.list[0].cat === q.cat); if (qu) qu.taken++; });
         while (picked.length < total) {
             const live = queues.filter(qu => qu.list.length);
             if (!live.length) break;
@@ -3858,16 +4076,17 @@
             const qu = live[0]; picked.push(qu.list.shift()); qu.taken++;
         }
         const before = coverage(stats);
-        randomMeta = { fresh: picked.filter(q => !stats[qkey(q)]).length, ...before, cycleDone: before.seen >= before.total };
+        randomMeta = { fresh: picked.filter(q => !stats[qkey(q)]).length, review: review.length, ...before, cycleDone: before.seen >= before.total };
         return picked.sort(() => Math.random() - 0.5);
     }
 
     function randomBannerInfo() {
         if (!randomMeta) return '20 câu trộn từ thư viện câu hỏi';
         const m = randomMeta;
-        return m.cycleDone
+        const rv = m.review ? `<span class="review-tag">🔁 ${m.review} câu làm lại (lần trước sai)</span> ` : '';
+        return rv + (m.cycleDone
             ? `Bạn đã gặp hết ${m.total} câu trong thư viện 🎉 — đề này ưu tiên các câu gặp ít nhất`
-            : `<b>${m.fresh}</b> câu mới chưa từng gặp · Đã gặp ${m.seen}/${m.total} câu trong thư viện (${m.pct.toFixed(0)}%)`;
+            : `<b>${m.fresh}</b> câu mới chưa từng gặp · Đã gặp ${m.seen}/${m.total} câu trong thư viện (${m.pct.toFixed(0)}%)`);
     }
 
 //*********************************************************************************************************************************
@@ -3952,6 +4171,12 @@
 //*********************************************************************************************************************************
     // CHUYỂN NGÔN NGỮ VIỆT ⇄ NHẬT cho tiêu đề, nhãn, nút (nội dung câu hỏi / dịch / giải thích / từ vựng giữ nguyên)
     const I18N_JA = {
+  "Độ sẵn sàng": "準備度", "Điểm gần đây": "最近の得点", "Độ phủ câu hỏi": "出題カバー率", "Sửa câu sai": "ミスの克服", "Luyện tập": "練習量",
+  "TB 5 lần gần nhất": "直近5回平均", "Chưa sai câu nào": "間違いなし", "Làm ít nhất 5 lượt": "5回以上受験", "Điểm TB 5 lần gần nhất ≥ 90%": "直近5回平均 90%以上",
+  "3 lần gần nhất đều đạt": "直近3回すべて合格", "Đã gặp ≥ 90% câu trong thư viện": "問題集の90%以上を出題済み", "Tối đa 5 câu sai chưa làm đúng lại": "未克服の問題 5問以下",
+  "Không còn câu sai lặp lại chưa sửa": "繰り返しミスの未克服なし", "⚠ Vẫn đang sai": "⚠ まだ間違えている", "✓ Đã làm đúng lại": "✓ 克服済み", "Vẫn đang sai": "まだ間違えている", "Đã làm đúng lại": "克服済み",
+  "Nên ôn kỹ các câu sai lặp lại trong danh sách câu sai": "間違い一覧の繰り返しミスを重点的に復習しましょう",
+  "Nên làm thêm đề ngẫu nhiên để gặp hết các câu còn lại": "ランダム出題で残りの問題にも取り組みましょう",
   // ---- thanh tab / chung
   "Làm Bài Kiểm Tra": "テスト", "Đề Thi Theo Bộ": "過去問セット", "Thư Viện Câu Hỏi": "問題集", "Từ Vựng & Ngữ Pháp": "語彙・文法",
   "Kết Quả Của Tôi": "自分の成績", "Quản Lý Học Viên": "実習生管理", "Bảng Tổng Hợp": "成績一覧", "Lịch Học": "勉強スケジュール", "Hôm nay": "今日", "Lịch học": "勉強スケジュール",
@@ -4123,6 +4348,16 @@
   [/^Điểm tăng (\d+) điểm % so với các lần đầu$/, '初回と比べて$1ポイント上昇'],
   [/^Điểm giảm (\d+) điểm % so với các lần đầu — cần chú ý$/, '初回と比べて$1ポイント低下 — 要注意'],
   [/^Đã đạt (\d+)\/(\d+) đề theo bộ$/, 'セット合格 $1/$2'],
+  [/^Đã gặp (\d+)\/(\d+) câu trong thư viện \((\d+)%\)$/, '問題集の出題済み $1/$2問（$3%）'],
+  [/^Đã từng sai (\d+) câu: sửa được (\d+), còn (\d+) câu chưa làm đúng lại$/, '間違えた問題 $1問：克服 $2問、未克服 $3問'],
+  [/^(\d+) câu sai lặp lại \(từ 2 lần\), trong đó (\d+) câu vẫn chưa sửa được$/, '繰り返し間違えた問題 $1問（2回以上）、うち$2問はまだ克服できていない'],
+  [/^(\d+) câu sai lặp lại \(từ 2 lần\), đều đã sửa được$/, '繰り返し間違えた問題 $1問（2回以上）、すべて克服済み'],
+  [/^Sẵn sàng (\d+)\/100 · (\d+) câu sai chưa sửa$/, '準備度 $1/100 · 未克服 $2問'],
+  [/^Đã gặp (\d+)\/(\d+) câu$/, '出題済み $1/$2問'],
+  [/^Sửa được (\d+)\/(\d+) câu · (\d+) câu sai lặp lại chưa sửa$/, '克服 $1/$2問 · 繰り返しミス未克服 $3問'],
+  [/^(\d+)\/(\d+) lượt làm bài$/, '受験 $1/$2回'],
+  [/^Trọng số (\d+)%$/, '比重 $1%'],
+  [/^🔁 (\d+) câu làm lại \(lần trước sai\)$/, '🔁 前回間違えた問題 $1問'], [/^(\d+) câu làm lại \(lần trước sai\)$/, '前回間違えた問題 $1問'],
   [/^Hay sai nhất: (.+)$/, (m) => '間違いが多い分野：' + m[1].replace(/\s*\([^)]*\)/g, '')],
   [/^ID: (.+) · Ngày sinh: (.+)$/, 'ID：$1 · 生年月日：$2'],
   [/^Đã kết nối Google Sheets · cập nhật lúc (.+)$/, 'Google Sheets 接続済み · 更新 $1'],
